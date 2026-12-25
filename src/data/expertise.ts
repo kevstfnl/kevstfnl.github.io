@@ -42,7 +42,7 @@ export const expertise: ExpertiseContent = {
 		{
 			title: 'Développement',
 			description:
-				'Développer et tester le frontend et le backend, et piloter des workflows agentiques en gardant la maîtrise du code.',
+				'Développer et tester le frontend, les API et les fonctionnalités IA, en gardant la maîtrise du code.',
 		},
 		{
 			title: 'Déploiement & DevOps',
@@ -77,5 +77,6 @@ export const expertise: ExpertiseContent = {
 		{ title: 'Design et versionnement', items: ['Figma', 'Git', 'GitHub'] },
 		{ title: 'Environnements et déploiement', items: ['Linux', 'Docker', 'Docker Compose'] },
 		{ title: 'Données et cache', items: ['PostgreSQL', 'MySQL', 'SQLite', 'Redis'] },
+		{ title: 'IA et recherche', items: ['OpenAI API', 'Vercel AI SDK', 'Qdrant', 'MCP'] },
 	],
 };

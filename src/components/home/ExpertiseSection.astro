@@ -1,6 +1,6 @@
 ---
 import HomeSection from '@/components/home/HomeSection.astro';
-import Tabs from '@/components/ui/Tabs.astro';
+import Tabs from '@/components/ui/tabs/Tabs.astro';
 import ProcessTimeline from '@/components/ui/ProcessTimeline.astro';
 import TechnologyGrid from '@/components/ui/TechnologyGrid.astro';
 import type { ExpertiseContent } from '@/data/expertise';
@@ -18,8 +18,10 @@ const {
 } = Astro.props;
 ---
 
-<HomeSection id={id} label={label}>
-	<h2 id={`${id}-title`}>{title}</h2>
+<HomeSection id={id} label={label} spacious>
+	<h2 id={`${id}-title`} data-scroll-reveal="title">
+		{title}
+	</h2>
 	<Tabs label={tabsLabel} items={tabs}>
 		<ProcessTimeline slot="jobs" steps={steps} />
 		<TechnologyGrid slot="languages" groups={languageGroups} />

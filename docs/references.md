@@ -18,8 +18,9 @@ La résolution du nom échoue dans le bac à sable réseau ; le client local aut
 
 - [`site.ts`](https://github.com/kevstfnl/kevstfnl.github.io/blob/main/src/assets/data/site.ts) : identité, rôle, description et coordonnées repris dans `src/data/profile.ts`.
 - [`Avatar.astro`](https://github.com/kevstfnl/kevstfnl.github.io/blob/main/src/components/design/Avatar.astro) : dessin et comportement de référence.
+- [`WhoSection.astro`](https://github.com/kevstfnl/kevstfnl.github.io/blob/main/src/components/sections/home/WhoSection.astro) : débuts en programmation, formation à Ri7, alternance Symfony/Next.js, outils pédagogiques d’IA et enseignement ; synthétisés dans l’accueil à la demande de Kevin, sans reprendre la biographie détaillée. Les familles IA de `site.ts` complètent les outils existants.
 - [`HeroSection.astro`](https://github.com/kevstfnl/kevstfnl.github.io/blob/main/src/components/sections/home/HeroSection.astro) : contexte de l’avatar dans l’ancien site.
-- [`theme/index.ts`](https://github.com/kevstfnl/kevstfnl.github.io/blob/main/src/assets/scripts/theme/index.ts) et [`ThemeButton.astro`](https://github.com/kevstfnl/kevstfnl.github.io/blob/main/src/components/buttons/ThemeButton.astro) : révélation circulaire depuis la commande et passage soleil/lune, consultés pour la bascule actuelle. Les icônes actuelles restent celles de Lucide.
+- [`theme/index.ts`](https://github.com/kevstfnl/kevstfnl.github.io/blob/main/src/assets/scripts/theme/index.ts) et [`ThemeButton.astro`](https://github.com/kevstfnl/kevstfnl.github.io/blob/main/src/components/buttons/ThemeButton.astro) : révélation circulaire depuis la commande et passage soleil/lune, consultés pour la bascule actuelle. Le bouton actuel reprend aussi leur disque et leur masque SVG, en monochrome, avec des rayons régulièrement espacés et un identifiant de masque unique par instance.
 
 Le dépôt distant ne comportait pas de `README.md` lors de la consultation. Le nouveau README reprend son identité et son intention à partir du code ; il ne prétend pas reprendre un document absent. Les informations du profil restent à confronter au contenu Figcraft avant publication.
 

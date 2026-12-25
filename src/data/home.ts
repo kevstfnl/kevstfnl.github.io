@@ -1,6 +1,6 @@
 export const home = {
 	introduction:
-		'Je développe et fais évoluer des applications web, avec un intérêt croissant pour le DevOps.',
+		'Je conçois des applications web en TypeScript, de l’interface aux API, avec une attention portée à l’accessibilité et à la maintenabilité. J’y intègre des fonctionnalités IA utiles.',
 	contactTitle: 'Parlons de vos projets web.',
 	contactDescription:
 		'Je recherche un premier poste en développement logiciel ou une alternance pour préparer un master.',
@@ -12,8 +12,9 @@ export const home = {
 	projects: {
 		label: 'Mes projets',
 		title: 'Projets de développement web',
-		description: 'Exemples d’interfaces web et de visualisation de données.',
-		emptyMessage: 'Les présentations détaillées des projets seront publiées prochainement.',
+		description: 'Développement full stack et IA appliquée à la pédagogie.',
+		emptyMessage:
+			'J’ai notamment travaillé sur l’explication de cours par IA, la correction de projets GitHub et un éditeur de code pédagogique.',
 		fallbackLabel: 'Consulter mon GitHub',
 	},
 };

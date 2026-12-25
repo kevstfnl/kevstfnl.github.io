@@ -46,7 +46,7 @@ Consulter les guides officiels avant une modification liée à leur sujet. Véri
 - `lib/` : règles pures, accès au contenu, tri, publication et génération des métadonnées. Aucun DOM dans les modules métier.
 - `pages/` : routes et composition, frontmatter limité au chargement/assemblage. Extraire les calculs complexes.
 - `layouts/` : document HTML et gabarits ; `components/` : vues réutilisables, props explicites et slots. Ne pas charger une collection dans une vue ; la règle ESLint l’interdit pour les imports usuels.
-- `src/scripts/<fonctionnalité>/`, lorsqu’un besoin apparaît : contrôleurs navigateur, branchés par un script Astro. `scripts/` à la racine reste de l’outillage Node.
+- Pour un composant interactif, réunir `<component-name>/<ComponentName>.astro` et ses contrôleurs dans `<component-name>/script/`. Conserver les familles existantes comme `navigation/` et `ui/`. Brancher le contrôleur par un script Astro ; ne créer le sous-dossier `script/` que s’il contient une logique existante. `scripts/` à la racine reste de l’outillage Node.
 - Un fichier porte une responsabilité cohérente. Garder markup et CSS scoped ensemble ; extraire la logique comportementale et métier. Ne pas créer de fichiers vides pour une fonctionnalité future.
 - Réutiliser les comportements et vues qui se répètent ; conserver les cas simples explicites. Pas de composant par balise, route universelle configurable, couche service/repository ou abstraction spéculative.
 - Composants/layouts en `PascalCase.astro` ; autres fichiers/dossiers en `kebab-case`. Fonctions/variables en `camelCase`, types en `PascalCase`. Alias `@/` pour le code applicatif, exports nommés, pas de barrels systématiques ni dossiers fourre-tout.
@@ -64,7 +64,8 @@ Consulter les guides officiels avant une modification liée à leur sujet. Véri
 
 ## CSS et animations
 
-- CSS vanilla moderne, scoped par composant, tokens sémantiques dans `styles/tokens.css`, styles globaux minimaux. Grid/Flex, propriétés logiques, responsive mobile d’abord, spécificité faible et améliorations progressives pour les API récentes.
+- CSS vanilla moderne, scoped par composant, tokens sémantiques dans `styles/tokens/`, styles globaux minimaux. Grid/Flex, propriétés logiques, responsive mobile d’abord, spécificité faible et améliorations progressives pour les API récentes.
+- Palette en `light-dark(clair, sombre)` avec `color-scheme` ; nesting CSS natif peu profond pour les états et media queries. `styles/global.css` assemble `tokens/` et `base/` ; `styles/motion/` contient les effets partagés chargés par leur vue.
 - Préférer CSS à TypeScript pour les effets. JS calcule ou pilote seulement un état réellement interactif ; CSS anime cet état.
 - Animer principalement `transform` et `opacity`. Pas de `transition: all`, flou plein écran, layout à chaque frame ou `will-change` permanent. Aucun contenu masqué en attente d’animation/script.
 - Respecter `prefers-reduced-motion` en CSS **et** dans les contrôleurs. Suspendre les effets hors écran/onglet masqué et nettoyer écouteurs, observers et timers. Pas de boucle `requestAnimationFrame` au repos.

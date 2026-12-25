@@ -1,0 +1,33 @@
+:root {
+	--space-1: 0.25rem;
+	--space-2: 0.5rem;
+	--space-3: 0.75rem;
+	--space-4: 1rem;
+	--space-5: 1.5rem;
+	--space-6: 2rem;
+	--space-7: 3rem;
+	--space-8: 5rem;
+	--radius-action: 0.5rem;
+	--radius-field: 0.625rem;
+	--radius-card: 1rem;
+	--radius-section: 0.75rem;
+	--radius-section-projects: 1.125rem;
+	--radius-pill: 999px;
+	--shadow-card: 0 0.5rem 1.5rem rgb(0 0 0 / 8%);
+	--shadow-panel: 0 0.75rem 1.75rem rgb(0 0 0 / 15%);
+	--page-width: 90rem;
+	--container-width: 70.25rem;
+	--content-inset: var(--space-3);
+	--header-glass-blur: 8px;
+	--content-width: 70ch;
+	--page-gutter: clamp(1rem, 3.34vw, 3rem);
+	--space-section: clamp(3rem, 7vw, 7rem);
+	--space-section-spacious: clamp(4rem, 10vw, 10rem);
+	--control-size: 3.25rem;
+	--header-space: 7.625rem;
+	--header-clearance: 6.5rem;
+
+	@media (width < 30rem) {
+		--header-space: 5.5rem;
+	}
+}

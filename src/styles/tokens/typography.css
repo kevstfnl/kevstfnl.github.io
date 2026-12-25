@@ -1,0 +1,30 @@
+:root {
+	--font-body: 'Nunito Sans', system-ui, sans-serif;
+	--font-heading: var(--font-body);
+	--font-code: ui-monospace, 'Cascadia Code', monospace;
+	--font-weight-regular: 400;
+	--font-weight-bold: 700;
+	--text-hero: clamp(2.375rem, 1.4rem + 3.7vw, 4.75rem);
+	--text-contact: clamp(2rem, 1.2rem + 3.3vw, 4.1875rem);
+	--text-section: clamp(1.75rem, 1.2rem + 2.2vw, 3rem);
+	--text-signature: 1.9375rem;
+	--text-project: 1.6875rem;
+	--text-preview: 1.5rem;
+	--text-brand: 1.3125rem;
+	--text-group: 1.25rem;
+	--text-step-title: 1.1875rem;
+	--text-label: 1.125rem;
+	--text-action: 1.0625rem;
+	--text-nav-emphasis: 1rem;
+	--text-introduction: 1.3125rem;
+	--text-lead: 1.1875rem;
+	--text-description: 1.125rem;
+	--text-body: 1.0625rem;
+	--text-step: 1rem;
+	--text-small: 1rem;
+	--text-technology: 0.9375rem;
+	--text-monogram: 0.625rem;
+	--line-height-heading: 1.08;
+	--line-height-body: 1.5;
+	--line-height-introduction: 1.476;
+}

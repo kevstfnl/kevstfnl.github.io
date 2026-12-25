@@ -26,16 +26,16 @@ const {
 ---
 
 <HomeSection id={id} label={label} tone="light" underlay="dark" tabAlign="end">
-	<header>
+	<header data-scroll-reveal="title">
 		<h2 id={`${id}-title`}>{title}</h2>
 		<p>{description}</p>
 	</header>
 	{hasProjects ? (
-		<div class="project-grid">
+		<div class="project-grid" data-scroll-reveal="panel">
 			<slot />
 		</div>
 	) : (
-		<div class="empty-state">
+		<div class="empty-state" data-scroll-reveal="panel">
 			<p>{emptyMessage}</p>
 			<Button href={fallbackHref} variant="secondary">
 				{fallbackLabel}

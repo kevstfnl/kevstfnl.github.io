@@ -38,10 +38,10 @@ const { name, title, introduction, contactHref, contactLabel, socialHref, social
 <style>
 	.hero {
 		display: grid;
+		align-content: center;
 		align-items: center;
-		gap: var(--space-7);
-		min-block-size: 38.75rem;
-		padding: clamp(1.5rem, 6vw, 6.875rem);
+		gap: var(--space-5);
+		padding: clamp(1.5rem, 4vw, 4rem);
 		border-radius: var(--radius-card);
 		color: var(--color-inverse-text);
 		background: var(--color-hero-background);
@@ -70,16 +70,75 @@ const { name, title, introduction, contactHref, contactLabel, socialHref, social
 		flex-wrap: wrap;
 		gap: var(--space-3);
 	}
+	@media (prefers-reduced-motion: no-preference) {
+		.content > * {
+			animation: hero-copy-enter var(--motion-duration-entrance) var(--motion-easing) backwards;
+		}
+		h1 {
+			--entrance-opacity: 1;
+			animation-delay: var(--motion-stagger-entrance);
+		}
+		.introduction {
+			animation-delay: calc(2 * var(--motion-stagger-entrance));
+		}
+		.actions {
+			animation-delay: calc(3 * var(--motion-stagger-entrance));
+		}
+		/* Remplace le flottement initial de l’avatar dans le hero uniquement. */
+		.hero :global(.avatar[data-avatar] .avatar-art) {
+			animation: hero-avatar-enter var(--motion-duration-entrance) var(--motion-easing)
+				var(--motion-stagger-entrance) backwards;
+			transform-origin: 50% 70%;
+		}
+		.hero:focus-within .content > * {
+			animation: none;
+		}
+	}
+	@keyframes hero-copy-enter {
+		from {
+			opacity: var(--entrance-opacity, 0.85);
+			transform: translateY(16px);
+		}
+		to {
+			opacity: 1;
+			transform: none;
+		}
+	}
+	@keyframes hero-avatar-enter {
+		from {
+			opacity: 0.7;
+			transform: translateY(24px) scale(0.94);
+		}
+		to {
+			opacity: 1;
+			transform: none;
+		}
+	}
+	@media print {
+		.content > *,
+		.hero :global(.avatar[data-avatar] .avatar-art) {
+			animation: none;
+		}
+	}
 	@media (width >= 60rem) {
 		.hero {
 			grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
 			gap: var(--space-6);
+			min-block-size: clamp(28rem, calc(100svh - 17.5rem), 38.75rem);
 			padding-inline: clamp(3rem, 6vw, 6.875rem);
+		}
+		.hero :global(.avatar) {
+			inline-size: min(100%, clamp(16rem, calc(100svh - 26rem), 27.5rem));
 		}
 	}
 	@media (width < 60rem) {
 		.hero :global(.avatar) {
-			inline-size: min(100%, 18rem);
+			inline-size: min(100%, 14rem);
+		}
+	}
+	@media (width < 48rem) {
+		.hero :global(.avatar) {
+			inline-size: min(100%, 10rem);
 		}
 	}
 </style>

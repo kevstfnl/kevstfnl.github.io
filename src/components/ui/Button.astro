@@ -40,6 +40,16 @@ const { href, variant = 'primary', class: className, ...attributes } = Astro.pro
 		transition:
 			transform var(--motion-duration-fast) var(--motion-easing),
 			opacity var(--motion-duration-fast);
+
+		&:where(:hover, :focus-visible) {
+			transform: translateY(-2px);
+		}
+
+		&:disabled {
+			cursor: not-allowed;
+			opacity: 0.5;
+			transform: none;
+		}
 	}
 	.primary {
 		color: var(--color-action-text);
@@ -59,14 +69,6 @@ const { href, variant = 'primary', class: className, ...attributes } = Astro.pro
 		color: var(--color-inverse-text);
 		border-color: var(--color-secondary-border);
 		background: transparent;
-	}
-	.button:where(:hover, :focus-visible) {
-		transform: translateY(-2px);
-	}
-	.button:disabled {
-		cursor: not-allowed;
-		opacity: 0.5;
-		transform: none;
 	}
 	:where(.inverse, .inverse-secondary):focus-visible {
 		outline-color: var(--color-inverse-text);

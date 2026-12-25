@@ -19,7 +19,33 @@ Le site est généré en HTML statique avec Astro, sans adaptateur serveur. Son 
 
 Le flux attendu est `pages → lib + data/content → layouts/components`. `data` et `lib` ne dépendent pas des composants. Les calculs de présentation triviaux peuvent rester dans le frontmatter ; extraire ce qui porte une règle, se répète ou mérite un test. Conserver deux routes explicites est préférable à une route universelle configurable.
 
-Pour une interaction, ajouter au besoin `src/scripts/<fonctionnalité>/` : le contrôleur TypeScript pilote l’état, le composant produit la vue et son CSS anime cet état. Charger le contrôleur depuis un `<script>` Astro traité par le bundler. Un composant inerte ne reçoit pas de script vide « pour plus tard ».
+Pour une interaction, ranger le contrôleur TypeScript dans le sous-dossier `script/` du composant : il pilote l’état, le composant produit la vue et son CSS anime cet état. Charger le contrôleur depuis un `<script>` Astro traité par le bundler. Un composant inerte ne reçoit pas de dossier ou de script vide « pour plus tard ». `scripts/` à la racine reste réservé à l’outillage Node.
+
+```text
+components/
+  avatar/
+    Avatar.astro
+    script/
+      eye-tracking.ts
+      facial-motion.ts
+  navigation/
+    site-header/
+      SiteHeader.astro
+      script/
+        header.ts
+  theme-control/
+    ThemeControl.astro
+    script/
+      theme-control.ts
+      preference.ts
+  ui/
+    tabs/
+      Tabs.astro
+      script/
+        tabs.ts
+```
+
+Les dossiers portent le nom du composant en kebab-case ; les vues restent en PascalCase. Les familles `navigation/` et `ui/` sont conservées. Les modules d’un même contrôleur s’importent entre eux localement. `theme-control/script/preference.ts` est aussi importé par `BaseLayout.astro` pour sérialiser l’initialisation du thème dans le `<head>` et par les tests de préférence ; ce module ne dépend pas de la vue Astro.
 
 ## Noms et taille des abstractions
 
@@ -47,6 +73,30 @@ Prettier et son plugin Astro sont retirés des dépendances directes et de la co
 
 CSS vanilla, mobile d’abord. Styles locaux Astro par défaut ; `:global()` seulement pour les éléments réellement globaux ou le HTML généré par Markdown. Le CSS d’un composant reste à proximité de sa vue : le séparer artificiellement rend les styles scoped plus difficiles à suivre.
 
+`styles/global.css` est le point d’entrée commun : il déclare l’ordre des couches `reset, base`, puis importe les fichiers suivants. Les imports CSS sont assemblés au build.
+
+```text
+styles/
+  global.css
+  tokens/
+    colors.css           palette clair/sombre et sélection du thème
+    typography.css       familles, graisses, tailles et interlignes
+    layout.css           espacements, rayons, ombres et dimensions
+    motion.css           durées et courbes
+  base/
+    fonts.css            déclarations des polices locales
+    reset.css            normalisation, couche reset
+    document.css         styles des éléments HTML, couche base
+    accessibility.css    focus, hidden, sr-only et mouvement réduit, couche base
+  motion/
+    theme-transition.css captures du changement de thème, chargées par ThemeControl
+    scroll-reveal.css    apparitions, chargées uniquement par l’accueil
+```
+
+Les couleurs sémantiques utilisent `light-dark(clair, sombre)` sur une racine en `color-scheme: light dark`. Un choix explicite ne change que `color-scheme`, sans recopier la palette. Lightning CSS transforme cette syntaxe et le nesting pour les cibles de production existantes ; aucune dépendance supplémentaire n’est nécessaire. Voir [MDN : `light-dark()`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/light-dark).
+
+Utiliser le nesting CSS natif pour regrouper les états (`&:hover`, `&:disabled`), pseudo-éléments et media queries près de leur règle. Garder une imbrication peu profonde et des sélecteurs indépendants pour les variantes qui n’ont pas besoin d’une spécificité accrue. `&` désigne le sélecteur parent ; la concaténation Sass (`&__element`) n’existe pas en CSS natif. Voir [MDN : nesting CSS](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Nesting/Using).
+
 Utiliser des propriétés personnalisées sémantiques, Grid/Flex, propriétés logiques, `clamp()`, `min()`/`max()`, `:where()` et, lorsque pertinent, les container queries. `@layer` organise le reset et la base globale. Ne pas placer les styles locaux dans une couche plus faible que des règles globales concurrentes. Garder une spécificité faible et une profondeur de sélecteurs limitée. `!important` est réservé aux garde-fous de réduction des animations et de l’attribut `hidden` : ce dernier doit primer sur les styles scoped pour ne jamais afficher un panneau inactif ou un contrôle sans JavaScript.
 
 La compatibilité cible est celle des navigateurs modernes stables. Un effet récent (`@starting-style`, transitions de vue natives, timelines de scroll, etc.) se déclare comme amélioration progressive, avec `@supports` si nécessaire. Son absence ne doit jamais masquer le contenu ou empêcher une action.
@@ -57,8 +107,8 @@ Stylelint couvre actuellement les fichiers `.css` globaux. Le CSS scoped dans le
 
 - Images éditoriales dans `src/assets/` et rendues avec `Image`/`Picture` de `astro:assets` ; `public/` pour les fichiers servis tels quels.
 - Fournir dimensions, `alt` et des tailles adaptées. Images sous la ligne de flottaison en lazy loading ; image LCP en eager, `fetchpriority="high"` uniquement si mesuré utile.
-- Nunito Sans locale issue des maquettes : deux WOFF2 latines, graisses 400/700 et `font-display: swap`, avec repli système. Précharger seulement une police réellement critique après mesure.
-- Icônes de la bibliothèque `@lucide/astro`, importées par nom et rendues en SVG statique au build, selon la préférence du projet. Aucun catalogue complet ni runtime d’icônes n’est envoyé au navigateur. Les SVG personnalisés restent réservés aux illustrations des maquettes, notamment l’avatar, avec des identifiants de masques/gradients uniques par instance.
+- Nunito Sans locale issue des maquettes : deux WOFF2 latines, graisses 400/700 et `font-display: optional`, avec repli système sans remplacement tardif. Les deux graisses visibles au premier écran sont préchargées dans `BaseLayout` ; les imports Vite partagent les URL des déclarations CSS. Ne pas étendre le préchargement à des variantes non critiques.
+- Icônes de la bibliothèque `@lucide/astro`, importées par nom et rendues en SVG statique au build, selon la préférence du projet. Aucun catalogue complet ni runtime d’icônes n’est envoyé au navigateur. Les SVG personnalisés servent les illustrations des maquettes et les éléments d’identité demandés par Kevin ; les identifiants de masques/gradients restent uniques par instance.
 - Pas de framework client, bibliothèque UI, animation générale, routeur SPA ou préchargement spéculatif sans besoin concret et mesure du coût.
 - Ne pas importer de modules de contenu/configuration privés depuis un script navigateur. Les secrets ne vont jamais dans `PUBLIC_*` ou `data/`.
 

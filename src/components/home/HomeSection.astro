@@ -8,6 +8,7 @@ interface Props {
 	underlay?: 'page' | 'dark';
 	tabAlign?: 'start' | 'center' | 'end';
 	tabPosition?: 'top' | 'bottom';
+	spacious?: boolean;
 }
 const {
 	id,
@@ -16,10 +17,15 @@ const {
 	underlay = 'page',
 	tabAlign = 'start',
 	tabPosition = 'top',
+	spacious = false,
 } = Astro.props;
 ---
 
-<section id={id} aria-labelledby={`${id}-title`} class:list={['home-section', tone]}>
+<section
+	id={id}
+	aria-labelledby={`${id}-title`}
+	class:list={['home-section', tone, { spacious, 'inset-tab': tabPosition === 'bottom' }]}
+>
 	<div class:list={['raccord', `underlay-${underlay}`, { bottom: tabPosition === 'bottom' }]}>
 		<div class:list={['tab-row', tabAlign]}>
 			<SectionTab
@@ -31,15 +37,17 @@ const {
 			</SectionTab>
 		</div>
 	</div>
-	<div class="section-content">
-		<slot />
+	<div class="section-surface">
+		<div class="section-content">
+			<slot />
+		</div>
 	</div>
 </section>
 
 <style>
 	.home-section {
 		min-inline-size: 0;
-		background: var(--section-surface);
+		background: var(--color-background);
 	}
 	.dark {
 		--section-surface: var(--color-section-background);
@@ -48,6 +56,18 @@ const {
 	.light {
 		--section-surface: var(--color-projects-background);
 		color: var(--color-text);
+		background: var(--color-section-background);
+	}
+	.section-surface {
+		border-start-start-radius: var(--radius-section);
+		border-start-end-radius: var(--radius-section);
+		background: var(--section-surface);
+	}
+	.light .section-surface {
+		border-radius: var(--radius-section-projects);
+	}
+	.inset-tab .section-surface {
+		border-radius: 0 0 var(--radius-section) var(--radius-section);
 	}
 	.raccord {
 		background: var(--color-background);
@@ -78,5 +98,8 @@ const {
 	.section-content {
 		min-inline-size: 0;
 		padding-block: var(--space-section);
+	}
+	.spacious .section-content {
+		padding-block: var(--space-section-spacious);
 	}
 </style>

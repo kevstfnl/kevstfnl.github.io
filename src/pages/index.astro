@@ -13,6 +13,7 @@ import { expertise } from '@/data/expertise';
 import { education } from '@/data/education';
 import { getPublishedEntries } from '@/lib/content/queries';
 import { entryPath } from '@/lib/content/entry-path';
+import '@/styles/motion/scroll-reveal.css';
 
 const projects = (await getPublishedEntries('projects')).slice(0, 2);
 ---
@@ -67,7 +68,15 @@ const projects = (await getPublishedEntries('projects')).slice(0, 2);
 		inline-size: min(calc(100% - 2 * var(--page-gutter)), var(--page-width));
 		margin-inline: auto;
 	}
+	.introduction,
+	.main-sections {
+		--introduction-gap: calc(var(--space-6) + var(--space-2));
+	}
 	.introduction {
+		display: grid;
+		grid-template-rows: minmax(auto, 1fr) auto;
+		/* Garder 40 px d’encoche visibles, même sur un écran haut. */
+		min-block-size: max(0px, calc(100svh - var(--header-space) - var(--introduction-gap) - 2.5rem));
 		isolation: isolate;
 	}
 	.introduction :global(.hero) {
@@ -76,13 +85,44 @@ const projects = (await getPublishedEntries('projects')).slice(0, 2);
 	}
 	.announcement {
 		position: relative;
+		z-index: 0;
 		inline-size: calc(100% - 2 * var(--content-inset));
 		max-inline-size: var(--container-width);
 		margin-inline: auto;
 		margin-block-start: calc(-1 * var(--space-4));
 	}
-	.main-sections,
+	@media (prefers-reduced-motion: no-preference) {
+		.announcement {
+			animation: status-enter var(--motion-duration-entrance) var(--motion-easing)
+				calc(4 * var(--motion-stagger-entrance)) backwards;
+		}
+		.introduction:focus-within .announcement {
+			animation: none;
+		}
+	}
+	@keyframes status-enter {
+		from {
+			transform: translateY(calc(-100% - var(--space-4)));
+		}
+		to {
+			transform: none;
+		}
+	}
+	@media print {
+		.announcement {
+			animation: none;
+		}
+	}
+	.main-sections {
+		margin-block-start: var(--introduction-gap);
+	}
 	.contact-frame {
 		margin-block-start: var(--space-section);
+	}
+	@media (width >= 48rem) {
+		.introduction,
+		.main-sections {
+			--introduction-gap: calc(var(--space-7) + var(--space-2));
+		}
 	}
 </style>

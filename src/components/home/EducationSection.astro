@@ -4,16 +4,19 @@ import EducationTimeline from '@/components/ui/EducationTimeline.astro';
 import type { EducationContent } from '@/data/education';
 
 type Props = EducationContent & { id?: string };
-const { id = 'parcours', label, title, description, entries } = Astro.props;
+const { id = 'parcours', label, title, description, summary, entries } = Astro.props;
 ---
 
-<HomeSection id={id} label={label} tabAlign="center" tabPosition="bottom">
+<HomeSection id={id} label={label} tabAlign="center" tabPosition="bottom" spacious>
 	<div class="education-content">
-		<header>
+		<header data-scroll-reveal="content">
 			<h2 id={`${id}-title`}>{title}</h2>
 			<p>{description}</p>
+			{summary && <p>{summary}</p>}
 		</header>
-		<EducationTimeline entries={entries} />
+		<div data-scroll-reveal="content">
+			<EducationTimeline entries={entries} />
+		</div>
 	</div>
 </HomeSection>
 
@@ -27,10 +30,13 @@ const { id = 'parcours', label, title, description, entries } = Astro.props;
 		margin-block: 0 var(--space-5);
 	}
 	p {
-		max-inline-size: 24ch;
+		max-inline-size: 38ch;
 		margin: 0;
 		color: var(--color-inverse-text-muted);
-		font-size: var(--text-introduction);
+		font-size: var(--text-lead);
+	}
+	p + p {
+		margin-block-start: var(--space-5);
 	}
 	@media (width >= 48rem) {
 		.education-content {

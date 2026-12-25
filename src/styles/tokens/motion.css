@@ -1,0 +1,9 @@
+:root {
+	--motion-duration-fast: 160ms;
+	--motion-duration-normal: 280ms;
+	--motion-duration-theme: 375ms;
+	--motion-duration-entrance: 640ms;
+	--motion-stagger-entrance: 80ms;
+	--motion-easing: cubic-bezier(0.2, 0.7, 0.2, 1);
+	--motion-easing-scroll: cubic-bezier(0.4, 0, 0.6, 1);
+}

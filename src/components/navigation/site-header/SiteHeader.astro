@@ -1,12 +1,13 @@
 ---
 import { ArrowUpRight } from '@lucide/astro';
 import Button from '@/components/ui/Button.astro';
-import ThemeControl from '@/components/theme/ThemeControl.astro';
+import ThemeControl from '@/components/theme-control/ThemeControl.astro';
 
 interface Props {
+	name: string;
 	contactHref: string;
 }
-const { contactHref } = Astro.props;
+const { name, contactHref } = Astro.props;
 ---
 
 <div class="header-shell" id="page-top" tabindex="-1">
@@ -15,10 +16,16 @@ const { contactHref } = Astro.props;
 		<a
 			class="brand"
 			href="/"
-			aria-label="Portfolio — accueil"
+			aria-label={`${name} — accueil`}
 			aria-current={Astro.url.pathname === '/' ? 'page' : undefined}
 		>
-			Portfolio
+			<svg class="brand-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+				<path
+					d="M6 4a2 2 0 0 0-2 2v20a2 2 0 0 0 2 2h5V18l10 10h8L17 16 29 4h-8L11 14V4Z"
+					fill="currentColor"
+				/>
+			</svg>
+			<span class="brand-name">{name}</span>
 		</a>
 		<nav aria-label="Navigation principale">
 			<Button href={contactHref}>Contact<ArrowUpRight slot="icon" size={18} aria-hidden="true" />
@@ -29,7 +36,7 @@ const { contactHref } = Astro.props;
 </div>
 
 <script>
-	import { initializeHeader } from '@/scripts/navigation/header';
+	import { initializeHeader } from '@/components/navigation/site-header/script/header';
 	initializeHeader();
 </script>
 
@@ -78,7 +85,6 @@ const { contactHref } = Astro.props;
 		inset-block: 0;
 		inset-inline: var(--compact-inset);
 		z-index: -1;
-		border: 1px solid color-mix(in srgb, var(--color-header-border) 46%, transparent);
 		border-radius: 0.75rem;
 		background: var(--color-header-background);
 		box-shadow: 0 6px 18px rgb(36 35 33 / 12.5%);
@@ -87,11 +93,7 @@ const { contactHref } = Astro.props;
 	}
 	@supports (backdrop-filter: blur(1px)) {
 		.site-header::before {
-			background: color-mix(
-				in srgb,
-				var(--color-header-background) var(--header-glass-opacity),
-				transparent
-			);
+			background: var(--color-header-glass);
 			backdrop-filter: blur(var(--header-glass-blur));
 		}
 	}
@@ -102,9 +104,6 @@ const { contactHref } = Astro.props;
 	}
 	[data-compact]::before {
 		opacity: 1;
-	}
-	[data-compact] .brand {
-		font-size: var(--text-step-title);
 	}
 	[data-compact] nav :global(.button) {
 		min-block-size: 2.75rem;
@@ -118,11 +117,29 @@ const { contactHref } = Astro.props;
 	.brand {
 		display: inline-flex;
 		align-items: center;
+		justify-content: center;
+		gap: var(--space-3);
+		min-inline-size: 2.75rem;
 		min-block-size: 2.75rem;
-		font-size: var(--text-brand);
+		font-size: var(--text-label);
 		font-weight: var(--font-weight-bold);
+		line-height: 1;
 		text-decoration: none;
 		transform: translateX(var(--content-offset));
+	}
+	.brand-mark {
+		display: none;
+		flex: none;
+		inline-size: 1.75rem;
+		block-size: 1.75rem;
+	}
+	@media (width < 48rem) {
+		.brand-mark {
+			display: block;
+		}
+		.brand-name {
+			display: none;
+		}
 	}
 	nav {
 		display: flex;

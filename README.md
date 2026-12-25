@@ -56,7 +56,11 @@ tests/                 tests des règles sensibles
 .github/               CI, publication et mises à jour Dependabot
 ```
 
-Les règles applicables aux contributions sont dans [AGENTS.md](AGENTS.md). Les vues reçoivent leurs données par props ; la lecture du contenu et les règles métier appartiennent à `lib/`. Le CSS d’un composant reste dans son `<style>` local, avec les tokens partagés dans `styles/tokens.css`.
+Les règles applicables aux contributions sont dans [AGENTS.md](AGENTS.md). Les vues reçoivent leurs données par props ; la lecture du contenu et les règles métier appartiennent à `lib/`. Le CSS d’un composant reste dans son `<style>` local, avec les tokens partagés dans `styles/tokens/`.
+
+Les contrôleurs navigateur sont rangés avec leur composant : par exemple `components/navigation/site-header/SiteHeader.astro` et `components/navigation/site-header/script/header.ts`. L’avatar, les onglets et la commande de thème suivent la même convention. Le dossier `scripts/` à la racine contient uniquement l’outillage Node.
+
+`styles/global.css` assemble les tokens et les fondations de `styles/base/`. Les effets partagés sont dans `styles/motion/` et chargés par les vues concernées. La palette utilise `light-dark()` ; les états et media queries associés à une règle utilisent le nesting CSS natif. Voir [l’organisation des styles](docs/architecture.md#css-moderne).
 
 ## Administrer le contenu
 

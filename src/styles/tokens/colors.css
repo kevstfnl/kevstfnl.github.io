@@ -1,0 +1,59 @@
+/* Source : palette du fichier Figcraft 28e4664493490238, clair puis sombre. */
+:root {
+	color-scheme: light dark;
+
+	--color-background: light-dark(#faf9f7, #141517); /* Surface/Page */
+	--color-text: light-dark(#242321, #f6f3ef); /* Texte/Principal */
+	--color-action-background: light-dark(#51483f, #e9e4de); /* Action/Fond principal */
+	--color-action-text: light-dark(#fff, #252424); /* Action/Texte principal */
+	--color-announcement-background: light-dark(#efece8, #26282b); /* Surface/Annonce */
+	--color-announcement-border: light-dark(#e3ded8, #37393d); /* Bordure/Annonce */
+	--color-status: light-dark(#75695e, #b6a393); /* Accent/Statut */
+	--color-text-muted: light-dark(#585550, #c4c5c7); /* Texte/Secondaire */
+	--color-accent-warm: light-dark(#dcd5cc, #ddd3c8); /* Accent/Chaud */
+	--color-inverse-text: light-dark(#faf9f7, #f7f4f0); /* Texte sur anthracite/Principal */
+	--color-inverse-introduction: light-dark(
+		#e2dcd5,
+		#dad8d6
+	); /* Texte sur anthracite/Introduction */
+
+	--color-inverse-action-background: light-dark(#f1eeea, #f1ede8); /* Action sur anthracite/Fond */
+	--color-inverse-action-border: light-dark(#f8f5f0, #f8f3ee); /* Action sur anthracite/Bordure */
+	--color-inverse-action-text: light-dark(#282523, #28231f); /* Action sur anthracite/Texte */
+	--color-secondary-border: light-dark(#c0b6ab, #a2a0a0); /* Action secondaire/Bordure */
+	--color-inverse-text-muted: light-dark(#d2ceca, #cbccce); /* Texte sur anthracite/Secondaire */
+	--color-icon-accent: light-dark(#ddd4ca, #ded2c6); /* Accent/Pictogramme */
+	--color-projects-background: light-dark(#f0eeeb, #1b1d20); /* Surface/Projets */
+	--color-card-background: light-dark(#fbfaf8, #27292d); /* Surface/Carte projet */
+	--color-card-border: light-dark(#ddd8d2, #3b3d42); /* Bordure/Carte projet */
+	--color-inverse-contact: light-dark(#d8d3cd, #d4d4d5); /* Texte sur anthracite/Contact */
+	--color-inverse-border: light-dark(#faf9f7, #f8f3ee); /* Action sur anthracite/Bordure claire */
+	--color-footer-background: light-dark(#efedea, #1d1f22); /* Surface/Footer */
+	--color-separator: light-dark(#d6d1cb, #383a3f); /* Bordure/Séparateur */
+	--color-theme-moon: light-dark(#242321, #f2eee9); /* Icône de thème/Lune */
+	--color-theme-sun: light-dark(#242321, #f2eee9); /* Icône de thème/Soleil */
+	--color-section-background: light-dark(#2c2b29, #27292c); /* Surface/Section anthracite */
+	--color-hero-background: light-dark(#35312e, #303032); /* Surface/Introduction */
+	--color-expertise-background: light-dark(#353432, #303236); /* Surface/Carte expertise */
+	--color-expertise-border: light-dark(#484642, #3d4045); /* Bordure/Carte expertise */
+	--color-technology-background: light-dark(#3d3b38, #36393e); /* Surface/Technologies */
+	--color-timeline-border: light-dark(#746e66, #63666b); /* Bordure/Fil de la frise */
+	--color-header-background: light-dark(#faf9f7, #222427); /* Surface/Header translucide */
+	--color-header-border: light-dark(#fff, #777a80); /* Bordure/Header translucide */
+	--color-menu-background: light-dark(#faf9f7, #191b1d); /* Surface/Menu mobile translucide */
+	--color-link: var(--color-text);
+	--color-focus: var(--color-action-background);
+	--color-field-border: var(--color-status);
+	--color-header-glass: light-dark(
+		color-mix(in srgb, var(--color-header-background) 60%, transparent),
+		color-mix(in srgb, var(--color-header-background) 68%, transparent)
+	);
+
+	&[data-theme='light'] {
+		color-scheme: light;
+	}
+
+	&[data-theme='dark'] {
+		color-scheme: dark;
+	}
+}

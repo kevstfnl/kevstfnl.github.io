@@ -8,6 +8,15 @@ const { href, tone = 'dark', position = 'top' } = Astro.props;
 ---
 
 <a href={href} class:list={['section-tab', tone, position]} draggable="false">
+	<svg
+		class="tab-shape"
+		viewBox="0 0 280 52"
+		preserveAspectRatio="none"
+		aria-hidden="true"
+		focusable="false"
+	>
+		<path d="M0 52C8 52 10 48 14 41L32 10C36 3 39 0 47 0H233C241 0 244 3 248 10L266 41C270 48 272 52 280 52H0Z" />
+	</svg>
 	<span>
 		<slot />
 	</span>
@@ -27,15 +36,14 @@ const { href, tone = 'dark', position = 'top' } = Astro.props;
 		text-decoration: none;
 		isolation: isolate;
 	}
-	.section-tab::before {
-		content: '';
+	.tab-shape {
 		position: absolute;
 		inset: 0;
 		/* Recouvrir la jonction pour éviter un filet d’anticrénelage au zoom. */
-		inset-block-end: -1px;
+		inline-size: 100%;
+		block-size: calc(100% + 1px);
 		z-index: -1;
-		background: var(--tab-background);
-		clip-path: polygon(0 100%, 13% 10%, 16% 0, 84% 0, 87% 10%, 100% 100%);
+		fill: var(--tab-background);
 	}
 	.dark {
 		--tab-background: var(--color-section-background);
@@ -54,9 +62,8 @@ const { href, tone = 'dark', position = 'top' } = Astro.props;
 		align-items: center;
 		gap: var(--space-1);
 	}
-	.bottom::before {
+	.bottom .tab-shape {
 		inset-block-start: -1px;
-		inset-block-end: 0;
 		transform: scaleY(-1);
 	}
 	.section-tab:focus-visible {

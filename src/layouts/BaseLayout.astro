@@ -4,11 +4,13 @@ import SkipLink from '@/components/navigation/SkipLink.astro';
 import { site } from '@/config/site';
 import type { PageMetadata } from '@/lib/seo/metadata';
 import '@/styles/global.css';
-import { initializeTheme, themeStorageKey } from '@/scripts/theme/preference';
-import SiteHeader from '@/components/navigation/SiteHeader.astro';
+import { initializeTheme, themeStorageKey } from '@/components/theme-control/script/preference';
+import SiteHeader from '@/components/navigation/site-header/SiteHeader.astro';
 import SiteFooter from '@/components/navigation/SiteFooter.astro';
 import { footer } from '@/data/navigation';
 import { profile } from '@/data/profile';
+import regularFont from '@/assets/fonts/nunito-sans-latin-400-normal.woff2?url';
+import boldFont from '@/assets/fonts/nunito-sans-latin-700-normal.woff2?url';
 
 type Props = PageMetadata & { contentWidth?: 'reading' | 'page' | 'full' };
 const themeInitialization = `(${initializeTheme.toString()})(${JSON.stringify(themeStorageKey)});`;
@@ -18,11 +20,13 @@ const themeInitialization = `(${initializeTheme.toString()})(${JSON.stringify(th
 <html lang={site.language}>
 	<head>
 		<Seo {...Astro.props} />
+		<link rel="preload" href={regularFont} as="font" type="font/woff2" crossorigin="anonymous" />
+		<link rel="preload" href={boldFont} as="font" type="font/woff2" crossorigin="anonymous" />
 		<script is:inline set:html={themeInitialization} />
 	</head>
 	<body>
 		<SkipLink />
-		<SiteHeader contactHref={`mailto:${profile.email}`} />
+		<SiteHeader name={profile.name} contactHref={`mailto:${profile.email}`} />
 		<main id="main-content" tabindex="-1" class={Astro.props.contentWidth ?? 'reading'}>
 			<slot />
 		</main>

@@ -5,7 +5,7 @@ import {
 	initializeTheme,
 	parseThemePreference,
 	themeStorageKey,
-} from '../src/scripts/theme/preference.ts';
+} from '../src/components/theme-control/script/preference.ts';
 
 test('seuls les choix clair et sombre sont mémorisés comme préférences explicites', () => {
 	for (const value of ['light', 'dark']) assert.equal(parseThemePreference(value), value);

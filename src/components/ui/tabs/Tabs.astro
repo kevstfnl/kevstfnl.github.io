@@ -44,15 +44,17 @@ const prefix = `tabs-${randomUUID()}`;
 		))}
 	</nav>
 	{items.map((item) => (
-		<section id={`${prefix}-${item.id}`} class="tab-panel" data-tab-panel>
-			<h3 class="panel-heading">{item.label}</h3>
-			<slot name={item.id} />
-		</section>
+		<div class="panel-motion" data-scroll-reveal="panel">
+			<section id={`${prefix}-${item.id}`} class="tab-panel" data-tab-panel>
+				<h3 class="panel-heading">{item.label}</h3>
+				<slot name={item.id} />
+			</section>
+		</div>
 	))}
 </div>
 
 <script>
-	import { initializeTabs } from '@/scripts/tabs/tabs';
+	import { initializeTabs } from '@/components/ui/tabs/script/tabs';
 	initializeTabs();
 </script>
 
@@ -143,6 +145,9 @@ const prefix = `tabs-${randomUUID()}`;
 	}
 	.indicator-label[data-selected] {
 		font-weight: var(--font-weight-bold);
+	}
+	.panel-motion {
+		display: flow-root;
 	}
 	.tab-panel {
 		margin-block-start: var(--space-6);
