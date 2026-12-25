@@ -1,0 +1,40 @@
+---
+import HomeSection from '@/components/home/HomeSection.astro';
+import EducationTimeline from '@/components/ui/EducationTimeline.astro';
+import type { EducationContent } from '@/data/education';
+
+type Props = EducationContent & { id?: string };
+const { id = 'parcours', label, title, description, entries } = Astro.props;
+---
+
+<HomeSection id={id} label={label} tabAlign="center" tabPosition="bottom">
+	<div class="education-content">
+		<header>
+			<h2 id={`${id}-title`}>{title}</h2>
+			<p>{description}</p>
+		</header>
+		<EducationTimeline entries={entries} />
+	</div>
+</HomeSection>
+
+<style>
+	.education-content {
+		display: grid;
+		gap: var(--space-7);
+		align-items: start;
+	}
+	h2 {
+		margin-block: 0 var(--space-5);
+	}
+	p {
+		max-inline-size: 24ch;
+		margin: 0;
+		color: var(--color-inverse-text-muted);
+		font-size: var(--text-introduction);
+	}
+	@media (width >= 48rem) {
+		.education-content {
+			grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+		}
+	}
+</style>

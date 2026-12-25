@@ -1,0 +1,74 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type SharedProps = { variant?: 'primary' | 'secondary' | 'inverse' | 'inverse-secondary' };
+type Props = SharedProps &
+	(
+		| (HTMLAttributes<'a'> & { href: string; type?: never; disabled?: never })
+		| (HTMLAttributes<'button'> & { href?: never })
+	);
+const { href, variant = 'primary', class: className, ...attributes } = Astro.props;
+---
+
+{href !== undefined ? (
+	<a href={href} class:list={['button', variant, className]} {...attributes}>
+		<slot />
+		<slot name="icon" />
+	</a>
+) : (
+	<button type="button" class:list={['button', variant, className]} {...attributes}>
+		<slot />
+		<slot name="icon" />
+	</button>
+)}
+
+<style>
+	.button {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: var(--space-2);
+		min-block-size: var(--control-size);
+		padding: var(--space-3) var(--space-6);
+		border: 1px solid transparent;
+		border-radius: var(--radius-action);
+		font-size: var(--text-nav-emphasis);
+		font-weight: var(--font-weight-bold);
+		line-height: 1.4;
+		text-align: center;
+		text-decoration: none;
+		transition:
+			transform var(--motion-duration-fast) var(--motion-easing),
+			opacity var(--motion-duration-fast);
+	}
+	.primary {
+		color: var(--color-action-text);
+		background: var(--color-action-background);
+	}
+	.secondary {
+		color: var(--color-text);
+		border-color: var(--color-card-border);
+		background: transparent;
+	}
+	.inverse {
+		color: var(--color-inverse-action-text);
+		border-color: var(--color-inverse-action-border);
+		background: var(--color-inverse-action-background);
+	}
+	.inverse-secondary {
+		color: var(--color-inverse-text);
+		border-color: var(--color-secondary-border);
+		background: transparent;
+	}
+	.button:where(:hover, :focus-visible) {
+		transform: translateY(-2px);
+	}
+	.button:disabled {
+		cursor: not-allowed;
+		opacity: 0.5;
+		transform: none;
+	}
+	:where(.inverse, .inverse-secondary):focus-visible {
+		outline-color: var(--color-inverse-text);
+	}
+</style>

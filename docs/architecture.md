@@ -47,7 +47,7 @@ Prettier et son plugin Astro sont retirés des dépendances directes et de la co
 
 CSS vanilla, mobile d’abord. Styles locaux Astro par défaut ; `:global()` seulement pour les éléments réellement globaux ou le HTML généré par Markdown. Le CSS d’un composant reste à proximité de sa vue : le séparer artificiellement rend les styles scoped plus difficiles à suivre.
 
-Utiliser des propriétés personnalisées sémantiques, Grid/Flex, propriétés logiques, `clamp()`, `min()`/`max()`, `:where()` et, lorsque pertinent, les container queries. `@layer` organise le reset et la base globale. Ne pas placer les styles locaux dans une couche plus faible que des règles globales concurrentes. Garder une spécificité faible et une profondeur de sélecteurs limitée. `!important` est réservé au garde-fou de réduction des animations, sauf justification documentée.
+Utiliser des propriétés personnalisées sémantiques, Grid/Flex, propriétés logiques, `clamp()`, `min()`/`max()`, `:where()` et, lorsque pertinent, les container queries. `@layer` organise le reset et la base globale. Ne pas placer les styles locaux dans une couche plus faible que des règles globales concurrentes. Garder une spécificité faible et une profondeur de sélecteurs limitée. `!important` est réservé aux garde-fous de réduction des animations et de l’attribut `hidden` : ce dernier doit primer sur les styles scoped pour ne jamais afficher un panneau inactif ou un contrôle sans JavaScript.
 
 La compatibilité cible est celle des navigateurs modernes stables. Un effet récent (`@starting-style`, transitions de vue natives, timelines de scroll, etc.) se déclare comme amélioration progressive, avec `@supports` si nécessaire. Son absence ne doit jamais masquer le contenu ou empêcher une action.
 
@@ -57,8 +57,8 @@ Stylelint couvre actuellement les fichiers `.css` globaux. Le CSS scoped dans le
 
 - Images éditoriales dans `src/assets/` et rendues avec `Image`/`Picture` de `astro:assets` ; `public/` pour les fichiers servis tels quels.
 - Fournir dimensions, `alt` et des tailles adaptées. Images sous la ligne de flottaison en lazy loading ; image LCP en eager, `fetchpriority="high"` uniquement si mesuré utile.
-- Polices système tant que les maquettes ne sont pas intégrées. Ensuite WOFF2 locales, sous-ensemble utile, peu de graisses et `font-display: swap` ; précharger seulement une police réellement critique.
-- SVG locaux ciblés plutôt qu’une bibliothèque entière d’icônes. Les SVG inline réutilisés doivent avoir des identifiants de masques/gradients uniques par instance.
+- Nunito Sans locale issue des maquettes : deux WOFF2 latines, graisses 400/700 et `font-display: swap`, avec repli système. Précharger seulement une police réellement critique après mesure.
+- Icônes de la bibliothèque `@lucide/astro`, importées par nom et rendues en SVG statique au build, selon la préférence du projet. Aucun catalogue complet ni runtime d’icônes n’est envoyé au navigateur. Les SVG personnalisés restent réservés aux illustrations des maquettes, notamment l’avatar, avec des identifiants de masques/gradients uniques par instance.
 - Pas de framework client, bibliothèque UI, animation générale, routeur SPA ou préchargement spéculatif sans besoin concret et mesure du coût.
 - Ne pas importer de modules de contenu/configuration privés depuis un script navigateur. Les secrets ne vont jamais dans `PUBLIC_*` ou `data/`.
 

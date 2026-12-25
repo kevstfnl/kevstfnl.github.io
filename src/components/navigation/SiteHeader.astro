@@ -1,0 +1,157 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+import Button from '@/components/ui/Button.astro';
+import ThemeControl from '@/components/theme/ThemeControl.astro';
+
+interface Props {
+	contactHref: string;
+}
+const { contactHref } = Astro.props;
+---
+
+<div class="header-shell" id="page-top" tabindex="-1">
+	<span class="header-sentinel" data-header-sentinel aria-hidden="true"></span>
+	<header class="site-header" data-site-header>
+		<a
+			class="brand"
+			href="/"
+			aria-label="Portfolio — accueil"
+			aria-current={Astro.url.pathname === '/' ? 'page' : undefined}
+		>
+			Portfolio
+		</a>
+		<nav aria-label="Navigation principale">
+			<Button href={contactHref}>Contact<ArrowUpRight slot="icon" size={18} aria-hidden="true" />
+			</Button>
+			<ThemeControl />
+		</nav>
+	</header>
+</div>
+
+<script>
+	import { initializeHeader } from '@/scripts/navigation/header';
+	initializeHeader();
+</script>
+
+<style>
+	.header-shell {
+		position: relative;
+		display: grid;
+		align-items: center;
+		min-block-size: var(--header-space);
+	}
+	.header-sentinel {
+		position: absolute;
+		inset-block-start: var(--space-4);
+		inline-size: 1px;
+		block-size: 1px;
+		pointer-events: none;
+	}
+	.site-header {
+		--header-width: min(calc(100vw - 2 * var(--page-gutter)), var(--page-width));
+		--compact-inset: max(var(--content-inset), (var(--header-width) - var(--container-width)) / 2);
+		--content-offset: 0px;
+
+		position: relative;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-4);
+		inline-size: min(calc(100% - 2 * var(--page-gutter)), var(--page-width));
+		min-block-size: 4.5rem;
+		margin-inline: auto;
+		padding-inline: clamp(0rem, 2vw, 1.75rem);
+		isolation: isolate;
+	}
+	.site-header[data-header-ready] {
+		position: fixed;
+		inset-block-start: 1.5rem;
+		inset-inline: 0;
+		z-index: 20;
+		pointer-events: none;
+		transition: transform var(--motion-duration-normal) var(--motion-easing);
+	}
+	.site-header::before {
+		content: '';
+		position: absolute;
+		inset-block: 0;
+		inset-inline: var(--compact-inset);
+		z-index: -1;
+		border: 1px solid color-mix(in srgb, var(--color-header-border) 46%, transparent);
+		border-radius: 0.75rem;
+		background: var(--color-header-background);
+		box-shadow: 0 6px 18px rgb(36 35 33 / 12.5%);
+		opacity: 0;
+		transition: opacity var(--motion-duration-fast) var(--motion-easing);
+	}
+	@supports (backdrop-filter: blur(1px)) {
+		.site-header::before {
+			background: color-mix(
+				in srgb,
+				var(--color-header-background) var(--header-glass-opacity),
+				transparent
+			);
+			backdrop-filter: blur(var(--header-glass-blur));
+		}
+	}
+	.site-header[data-compact] {
+		--content-offset: var(--compact-inset);
+		min-block-size: 4rem;
+		transform: translateY(-0.5rem);
+	}
+	[data-compact]::before {
+		opacity: 1;
+	}
+	[data-compact] .brand {
+		font-size: var(--text-step-title);
+	}
+	[data-compact] nav :global(.button) {
+		min-block-size: 2.75rem;
+		padding-block: var(--space-2);
+	}
+	.brand,
+	nav {
+		pointer-events: auto;
+		transition: transform var(--motion-duration-normal) var(--motion-easing);
+	}
+	.brand {
+		display: inline-flex;
+		align-items: center;
+		min-block-size: 2.75rem;
+		font-size: var(--text-brand);
+		font-weight: var(--font-weight-bold);
+		text-decoration: none;
+		transform: translateX(var(--content-offset));
+	}
+	nav {
+		display: flex;
+		align-items: center;
+		gap: var(--space-4);
+		transform: translateX(calc(-1 * var(--content-offset)));
+	}
+	@media (width < 30rem) {
+		.header-sentinel {
+			inset-block-start: var(--space-2);
+		}
+		.site-header {
+			gap: var(--space-2);
+			padding-inline: var(--space-2);
+		}
+		.site-header[data-header-ready] {
+			inset-block-start: var(--space-2);
+		}
+		.site-header[data-compact] {
+			transform: none;
+		}
+		nav {
+			gap: var(--space-2);
+		}
+		nav :global(.button) {
+			padding-inline: var(--space-3);
+		}
+		[data-compact] nav :global(.button) {
+			padding-inline: var(--space-2);
+		}
+	}
+</style>

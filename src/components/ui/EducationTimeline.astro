@@ -1,0 +1,61 @@
+---
+import type { EducationEntry } from '@/data/education';
+
+interface Props {
+	entries: readonly EducationEntry[];
+}
+const { entries } = Astro.props;
+---
+
+<ol class="education-timeline">
+	{entries.map((entry) => (
+		<li>
+			<h3>{entry.title}</h3>
+			<p>{entry.description}</p>
+		</li>
+	))}
+</ol>
+
+<style>
+	.education-timeline {
+		display: grid;
+		gap: var(--space-7);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	li {
+		position: relative;
+		min-inline-size: 0;
+		padding-inline-start: var(--space-6);
+	}
+	li::before {
+		content: '';
+		position: absolute;
+		inset-block-start: 0.6rem;
+		inset-inline-start: 0;
+		inline-size: 0.875rem;
+		block-size: 0.875rem;
+		border-radius: var(--radius-pill);
+		background: var(--color-icon-accent);
+	}
+	li:not(:last-child)::after {
+		content: '';
+		position: absolute;
+		inset-block-start: 1rem;
+		inset-block-end: calc(-1 * var(--space-7) - 0.65rem);
+		inset-inline-start: 0.4rem;
+		inline-size: 1px;
+		background: var(--color-icon-accent);
+	}
+	h3 {
+		margin: 0;
+		font-size: clamp(var(--text-step-title), 2vw, var(--text-project));
+		line-height: 1.35;
+	}
+	p {
+		margin-block: var(--space-2) 0;
+		color: var(--color-inverse-text-muted);
+		font-size: var(--text-lead);
+	}
+</style>

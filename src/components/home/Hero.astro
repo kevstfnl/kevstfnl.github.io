@@ -1,0 +1,85 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+import Avatar from '@/components/avatar/Avatar.astro';
+import Button from '@/components/ui/Button.astro';
+
+interface Props {
+	name: string;
+	title: string;
+	introduction: string;
+	contactHref: string;
+	contactLabel: string;
+	socialHref: string;
+	socialLabel: string;
+}
+const { name, title, introduction, contactHref, contactLabel, socialHref, socialLabel } =
+	Astro.props;
+---
+
+<section class="hero">
+	<div class="content">
+		<p class="name">{name}</p>
+		<h1>{title}</h1>
+		<p class="introduction">{introduction}</p>
+		<div class="actions">
+			<Button href={contactHref} variant="inverse">
+				{contactLabel}
+				<ArrowUpRight slot="icon" size={18} aria-hidden="true" />
+			</Button>
+			<Button href={socialHref} variant="inverse-secondary">
+				{socialLabel}
+				<ArrowUpRight slot="icon" size={18} aria-hidden="true" />
+			</Button>
+		</div>
+	</div>
+	<Avatar />
+</section>
+
+<style>
+	.hero {
+		display: grid;
+		align-items: center;
+		gap: var(--space-7);
+		min-block-size: 38.75rem;
+		padding: clamp(1.5rem, 6vw, 6.875rem);
+		border-radius: var(--radius-card);
+		color: var(--color-inverse-text);
+		background: var(--color-hero-background);
+		box-shadow: var(--shadow-panel);
+	}
+	.name {
+		margin: 0;
+		color: var(--color-accent-warm);
+		font-size: var(--text-step-title);
+		font-weight: var(--font-weight-bold);
+	}
+	h1 {
+		margin-block: var(--space-5);
+		font-size: clamp(2.375rem, 1.2rem + 4vw, 4.25rem);
+		line-height: 1.118;
+	}
+	.introduction {
+		max-inline-size: 41rem;
+		margin-block: 0 var(--space-5);
+		color: var(--color-inverse-introduction);
+		font-size: clamp(1rem, 0.9rem + 0.5vw, var(--text-introduction));
+		line-height: var(--line-height-introduction);
+	}
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-3);
+	}
+	@media (width >= 60rem) {
+		.hero {
+			grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+			gap: var(--space-6);
+			padding-inline: clamp(3rem, 6vw, 6.875rem);
+		}
+	}
+	@media (width < 60rem) {
+		.hero :global(.avatar) {
+			inline-size: min(100%, 18rem);
+		}
+	}
+</style>

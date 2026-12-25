@@ -1,0 +1,96 @@
+---
+import { ArrowRight } from '@lucide/astro';
+import { interfaceText } from '@/data/interface';
+
+interface Props {
+	title: string;
+	description: string;
+	href: string;
+	publishedAt: Date;
+	headingLevel?: 'h2' | 'h3';
+}
+const { title, description, href, publishedAt, headingLevel: Heading = 'h3' } = Astro.props;
+const dateLabel = new Intl.DateTimeFormat('fr-FR', {
+	dateStyle: 'long',
+	timeZone: 'Europe/Paris',
+}).format(publishedAt);
+---
+
+<article class="article-card">
+	{Astro.slots.has('image') && (
+		<div class="preview">
+			<slot name="image" />
+		</div>
+	)}
+	<div class="content">
+		<time datetime={publishedAt.toISOString()}>{dateLabel}</time>
+		<Heading>{title}</Heading>
+		<p>{description}</p>
+		<a href={href} aria-label={`${interfaceText.articleLink} : ${title}`}>
+			{interfaceText.articleLink}
+			<ArrowRight size={18} aria-hidden="true" />
+		</a>
+	</div>
+</article>
+
+<style>
+	.article-card {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: start;
+		gap: var(--space-5);
+		min-inline-size: 0;
+		padding: var(--space-4);
+		border: 1px solid var(--color-card-border);
+		border-radius: var(--radius-card);
+		background: var(--color-card-background);
+	}
+	.preview {
+		flex: 1 1 16rem;
+		overflow: hidden;
+		border-radius: var(--radius-field);
+	}
+	.preview :global(img) {
+		inline-size: 100%;
+		aspect-ratio: 16 / 9;
+		object-fit: cover;
+	}
+	.content {
+		display: grid;
+		min-inline-size: 0;
+		flex: 2 1 18rem;
+		gap: var(--space-3);
+	}
+	h2,
+	h3,
+	p {
+		margin: 0;
+	}
+	h2,
+	h3 {
+		font-size: clamp(var(--text-preview), 2vw, var(--text-signature));
+		line-height: 1.2;
+	}
+	time,
+	p {
+		color: var(--color-text-muted);
+	}
+	time {
+		font-size: var(--text-small);
+	}
+	a {
+		display: inline-flex;
+		align-items: center;
+		justify-self: start;
+		gap: var(--space-2);
+		min-block-size: 2.75rem;
+		font-weight: var(--font-weight-bold);
+		text-decoration: none;
+	}
+	a :global(svg) {
+		transition: transform var(--motion-duration-fast);
+	}
+	a:where(:hover, :focus-visible) :global(svg) {
+		transform: translateX(3px);
+	}
+</style>

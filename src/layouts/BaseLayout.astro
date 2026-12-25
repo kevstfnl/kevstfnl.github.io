@@ -4,19 +4,41 @@ import SkipLink from '@/components/navigation/SkipLink.astro';
 import { site } from '@/config/site';
 import type { PageMetadata } from '@/lib/seo/metadata';
 import '@/styles/global.css';
+import { initializeTheme, themeStorageKey } from '@/scripts/theme/preference';
+import SiteHeader from '@/components/navigation/SiteHeader.astro';
+import SiteFooter from '@/components/navigation/SiteFooter.astro';
+import { footer } from '@/data/navigation';
+import { profile } from '@/data/profile';
 
-type Props = PageMetadata;
+type Props = PageMetadata & { contentWidth?: 'reading' | 'page' | 'full' };
+const themeInitialization = `(${initializeTheme.toString()})(${JSON.stringify(themeStorageKey)});`;
 ---
 
 <!doctype html>
 <html lang={site.language}>
 	<head>
 		<Seo {...Astro.props} />
+		<script is:inline set:html={themeInitialization} />
 	</head>
 	<body>
 		<SkipLink />
-		<main id="main-content" tabindex="-1">
+		<SiteHeader contactHref={`mailto:${profile.email}`} />
+		<main id="main-content" tabindex="-1" class={Astro.props.contentWidth ?? 'reading'}>
 			<slot />
 		</main>
+		<SiteFooter name={profile.name} {...footer} year={new Date().getFullYear()} />
 	</body>
 </html>
+
+<style>
+	.page {
+		inline-size: min(calc(100% - 2 * var(--page-gutter)), var(--page-width));
+	}
+	.full {
+		inline-size: 100%;
+	}
+	.page,
+	.full {
+		padding-block-start: 0;
+	}
+</style>

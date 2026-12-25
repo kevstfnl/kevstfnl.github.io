@@ -1,0 +1,178 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Button from '@/components/ui/Button.astro';
+import Badge from '@/components/ui/Badge.astro';
+import SectionTab from '@/components/ui/SectionTab.astro';
+import FormField from '@/components/ui/FormField.astro';
+import ExpertiseSection from '@/components/home/ExpertiseSection.astro';
+import EducationSection from '@/components/home/EducationSection.astro';
+import ProjectsSection from '@/components/home/ProjectsSection.astro';
+import { expertise } from '@/data/expertise';
+import { education } from '@/data/education';
+import ProjectCard from '@/components/ui/ProjectCard.astro';
+import ArticleCard from '@/components/ui/ArticleCard.astro';
+import ContactBanner from '@/components/ui/ContactBanner.astro';
+import StatusBanner from '@/components/ui/StatusBanner.astro';
+import Avatar from '@/components/avatar/Avatar.astro';
+import { ArrowUpRight } from '@lucide/astro';
+import { designSystem } from '@/data/design-system';
+import { home } from '@/data/home';
+import { profile } from '@/data/profile';
+
+export function getStaticPaths() {
+	return import.meta.env.DEV ? [{ params: { page: 'composants' } }] : [];
+}
+---
+
+<BaseLayout title={designSystem.title} description={designSystem.description} contentWidth="page">
+	<div class="workshop">
+		<h1>{designSystem.title}</h1>
+		<p>{designSystem.notice}</p>
+		<section>
+			<h2>Actions et étiquettes</h2>
+			<div class="row">
+				<Button href={profile.github}>Action principale<ArrowUpRight
+						slot="icon"
+						size={18}
+						aria-hidden="true"
+					/>
+				</Button>
+				<Button href="/" variant="secondary">Action secondaire</Button>
+				<Button disabled>Indisponible</Button>
+				<Badge>TypeScript</Badge>
+			</div>
+		</section>
+		<section class="inverse">
+			<h2>Actions sur anthracite</h2>
+			<div class="row">
+				<Button href={profile.github} variant="inverse">Me contacter</Button>
+				<Button href="/" variant="inverse-secondary">Me suivre</Button>
+				<Badge inverse>Astro</Badge>
+			</div>
+		</section>
+		<section>
+			<h2>Raccords de sections</h2>
+			<div class="row">
+				<SectionTab href="#tabs">Mon expertise</SectionTab>
+				<SectionTab href="#cards" tone="light" position="bottom">Mes projets</SectionTab>
+			</div>
+		</section>
+		<section id="cards">
+			<h2>Cartes</h2>
+			<div class="cards">
+				<ProjectCard
+					{...designSystem.project}
+					href="https://github.com/kevstfnl/kevstfnl.github.io"
+				/>
+				<ArticleCard
+					{...designSystem.article}
+					href="https://github.com/kevstfnl/kevstfnl.github.io/blob/new/docs/seo.md"
+				/>
+			</div>
+		</section>
+		<section>
+			<h2>Champs de formulaire</h2>
+			<div class="fields">
+				<FormField
+					id="preview-name"
+					name="name"
+					label="Nom"
+					autocomplete="name"
+					placeholder="Votre nom"
+				/>
+				<FormField
+					id="preview-email"
+					name="email"
+					label="E-mail"
+					type="email"
+					autocomplete="email"
+					hint="Pour vous répondre."
+					required
+				/>
+				<FormField
+					id="preview-message"
+					name="message"
+					label="Message"
+					multiline
+					placeholder="Votre message"
+				/>
+				<FormField
+					id="preview-error"
+					name="error"
+					label="Champ avec erreur"
+					error="Renseignez ce champ pour continuer."
+				/>
+			</div>
+		</section>
+		<div id="tabs">
+			<ExpertiseSection id="preview-expertise" {...expertise} />
+		</div>
+		<ProjectsSection
+			id="preview-projects"
+			{...home.projects}
+			hasProjects={false}
+			fallbackHref={profile.github}
+		/>
+		<EducationSection id="preview-education" {...education} />
+		<section class="inverse">
+			<h2>Avatars indépendants</h2>
+			<div class="avatars">
+				<Avatar />
+				<Avatar />
+			</div>
+		</section>
+		<section>
+			<h2>Annonce et contact</h2>
+			<StatusBanner label={home.availability} detail={home.availabilityDetail} />
+			<ContactBanner
+				title={home.contactTitle}
+				description={home.contactDescription}
+				href={`mailto:${profile.email}`}
+				actionLabel={home.contactAction}
+			/>
+		</section>
+	</div>
+</BaseLayout>
+
+<style>
+	.workshop {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-6);
+		max-inline-size: var(--container-width);
+		margin-inline: auto;
+	}
+	.workshop > section {
+		min-inline-size: 0;
+		padding-block: var(--space-5);
+	}
+	.row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-3);
+	}
+	.inverse {
+		padding: var(--space-5);
+		border-radius: var(--radius-card);
+		color: var(--color-inverse-text);
+		background: var(--color-section-background);
+	}
+	.cards,
+	.fields {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-5);
+	}
+	.avatars {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--space-6);
+	}
+	@media (width >= 48rem) {
+		.cards,
+		.fields {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+</style>

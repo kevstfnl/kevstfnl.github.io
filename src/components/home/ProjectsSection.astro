@@ -1,0 +1,78 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+import HomeSection from '@/components/home/HomeSection.astro';
+import Button from '@/components/ui/Button.astro';
+
+interface Props {
+	id?: string;
+	label: string;
+	title: string;
+	description: string;
+	hasProjects: boolean;
+	emptyMessage: string;
+	fallbackHref: string;
+	fallbackLabel: string;
+}
+const {
+	id = 'projets',
+	label,
+	title,
+	description,
+	hasProjects,
+	emptyMessage,
+	fallbackHref,
+	fallbackLabel,
+} = Astro.props;
+---
+
+<HomeSection id={id} label={label} tone="light" underlay="dark" tabAlign="end">
+	<header>
+		<h2 id={`${id}-title`}>{title}</h2>
+		<p>{description}</p>
+	</header>
+	{hasProjects ? (
+		<div class="project-grid">
+			<slot />
+		</div>
+	) : (
+		<div class="empty-state">
+			<p>{emptyMessage}</p>
+			<Button href={fallbackHref} variant="secondary">
+				{fallbackLabel}
+				<ArrowUpRight slot="icon" size={18} aria-hidden="true" />
+			</Button>
+		</div>
+	)}
+</HomeSection>
+
+<style>
+	header {
+		margin-block-end: var(--space-6);
+	}
+	h2 {
+		margin-block: 0 var(--space-4);
+	}
+	p {
+		margin: 0;
+		color: var(--color-text-muted);
+		font-size: var(--text-lead);
+	}
+	.project-grid {
+		display: grid;
+		gap: var(--space-5);
+	}
+	.empty-state {
+		display: grid;
+		justify-items: start;
+		gap: var(--space-5);
+		padding: var(--space-5);
+		border: 1px solid var(--color-card-border);
+		border-radius: var(--radius-card);
+		background: var(--color-card-background);
+	}
+	@media (width >= 48rem) {
+		.project-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+</style>

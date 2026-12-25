@@ -10,6 +10,16 @@ Animer en priorité `transform` et `opacity`. Éviter les variations de layout �
 
 Les tokens de durée/courbe sont centralisés dans `styles/tokens.css`. Ils sont des points de départ, à ajuster aux maquettes et aux observations. Les apparitions ne doivent jamais retarder l’image LCP, masquer un texte utile en attendant un script ou créer un décalage de mise en page. Ne pas appliquer un effet à chaque élément simplement pour « animer tout le site ».
 
+## Changement de thème
+
+Le bouton soleil/lune reprend la révélation circulaire du [contrôleur de l’ancien portfolio](https://github.com/kevstfnl/kevstfnl.github.io/blob/main/src/assets/scripts/theme/index.ts). `document.startViewTransition` capture la page avant et après le choix ; CSS anime le `clip-path` de la nouvelle capture depuis le centre du bouton jusqu’au coin le plus éloigné du viewport, en 375 ms. Aucun routeur client ni dépendance n’est ajouté. Le thème initial est toujours appliqué avant le premier rendu, sans animation.
+
+Les icônes Lucide soleil/lune utilisent rotation, échelle et opacité. Chaque instance possède un nom de capture unique : ses deux états s’animent au-dessus de la révélation, sans figer la transition du pictogramme dans la capture de page. Sans View Transitions, les icônes conservent leur transition CSS locale et les couleurs changent immédiatement. Le mouvement réduit désactive la révélation et les animations d’icônes.
+
+Un clic répété interrompt la capture précédente et conserve le dernier choix. Les mises à jour système, la synchronisation entre onglets et la restauration du cache navigateur s’appliquent sans révélation. Le passage en arrière-plan ou en mouvement réduit interrompt un effet en cours ; les captures et variables temporaires sont nettoyées à sa fin.
+
+Référence : [API View Transitions native](https://developer.mozilla.org/en-US/docs/Web/API/Document/startViewTransition).
+
 ## Navigation et onglets
 
 - La navigation reste composée de vrais liens. L’état actif utilise `aria-current="page"`. L’indicateur de fond/soulignement se déplace par transformation ; si sa géométrie nécessite JS, mesurer sur changement d’état ou redimensionnement, jamais en boucle au repos.
@@ -48,3 +58,29 @@ Le chargement du contrôleur doit rester léger et différé par le module Astro
 ## Vérification
 
 Tester clavier, souris, tactile, mouvement réduit, onglet masqué, avatar hors viewport et plusieurs instances. Vérifier avec les outils de performance qu’aucune frame n’est demandée au repos ou hors écran et qu’aucun layout n’est recalculé en continu. Comparer les interactions sur un appareil modeste et le build de production, pas uniquement sur le serveur de développement.
+
+## Intégration actuelle
+
+`components/avatar/Avatar.astro` reprend l’export Figcraft `21474836961`, avec ses masques, gradients et dimensions réservées. Les filtres SVG d’export ont été retirés pour limiter le coût ; les tracés et couleurs sont conservés. Un préfixe aléatoire produit au build rend les identifiants uniques pour chaque instance. Un flottement d’entrée CSS de 3,8 secondes reste fini, avec au plus 6 px de déplacement ; le mouvement réduit et la sortie du viewport l’arrêtent également. Aucun bouton de pause n’est ajouté au dessin.
+
+`src/scripts/avatar/eye-tracking.ts` borne le regard à 9 × 5 unités SVG, lisse le mouvement puis arrête les frames après convergence. La géométrie est invalidée sur scroll/resize et lue dans la frame avant les écritures. Le suivi et le flottement d’entrée exigent une souris fine.
+
+À la demande de Kevin, les expressions du visage sont désormais récurrentes, y compris sur tactile, en conservant le dessin Figcraft et sans réintroduire de bouton sur l’avatar. `src/scripts/avatar/facial-motion.ts` gère un seul réveil programmé pour le prochain geste :
+
+- Premier clignement après 2,2 à 4,4 secondes, puis espacements irréguliers de 2,8 à 6,2 secondes. Fermeture rapide, réouverture plus lente, décalage de 12 ms entre les deux yeux. Un clignement sur environ sept est double ; chaque geste dure moins d’une demi-seconde.
+- Sourcils toutes les 9 à 16 secondes, après un premier délai de 7,5 à 12,5 secondes. Le côté du regard monte davantage, ou un côté aléatoire lorsque le regard est neutre. Le geste dure 1,8 seconde : montée progressive, pose maintenue environ 670 ms puis retour doux. Le sourcil principal monte de 7,5 unités SVG avec une rotation de 4° ; l’autre accompagne de 2,5 unités et 1,5°.
+- Moustache après 22 à 36 secondes, puis toutes les 28 à 44 secondes : deux mouvements amortis en 1,7 seconde, autour de son attache sous le nez. La première courbure atteint 6° et reste posée environ 300 ms ; la seconde, plus légère à 3°, accompagne le retour au repos. Cette expression et les sourcils ne se chevauchent pas.
+
+CSS anime uniquement les transformations des groupes SVG, sans altérer leurs tracés, leurs masques ou les matrices de positionnement. Les événements de fin d’animation retirent les états temporaires. Hors viewport, dans un onglet masqué ou en mouvement réduit, le contrôleur annule le réveil, les frames et toutes les expressions, avec les yeux ouverts au repos. Le retour repart sur de nouveaux délais, sans rattrapage des gestes manqués. Les écouteurs et observers sont nettoyés en quittant la page, avec reprise après restauration du cache navigateur.
+
+`components/ui/Tabs.astro` et `src/scripts/tabs/tabs.ts` enrichissent des liens d’ancre en onglets WAI-ARIA avec flèches, Home/End et barre d’espace. Toutes les sections restent lisibles sans JavaScript. L’indicateur se déplace par `transform` ; sa largeur est mesurée sur sélection ou redimensionnement, sans boucle permanente. Les libellés visuels sombres sont contenus dans la pastille, masqués hors de ses bords et translatés en sens inverse : le texte garde le bon contraste pendant tout le trajet, y compris si une nouvelle sélection interrompt le mouvement. Ces copies sont `aria-hidden` et ne reçoivent aucun événement ; les trois vrais onglets conservent leurs noms accessibles et leur focus visible. Les mesures conservent les sous-pixels et tiennent compte du défilement horizontal. Le CSS conserve les titres de panneau accessibles même lorsqu’ils sont visuellement masqués.
+
+## Header au défilement
+
+La référence initiale est le composant Figcraft `21474837910` (« Header / Compact »). À la demande de Kevin, la surface compacte reprend désormais exactement la largeur du bandeau de statut et des contenus de section : 1124 px au maximum, avec le même retrait sur petit écran. Sa hauteur reste de 64 px et son rayon de 12 px. Le fond est plus transparent : 60 % en clair, 68 % en sombre pour conserver le contraste sur fond très clair ; le flou passe à 8 px. Le header complet réserve sa place dans le document.
+
+`src/scripts/navigation/header.ts` observe une sentinelle située à 16 px du haut (8 px sur mobile), pour activer le fond avant que le contenu ne passe sous les liens. Un `ResizeObserver` mesure la largeur réelle de la barre pour calculer son retrait, y compris avec une scrollbar ou du zoom. Il ne maintient aucun listener de scroll ni boucle de frames. L’état `data-compact` est réversible, initialisé au chargement et relu au retour depuis le cache navigateur. La surface apparaît par opacité et les groupes marque/actions se rapprochent par transformations ; ni la largeur ni les marges du document ne sont animées. Le fond opaque sert de repli sans `backdrop-filter`.
+
+Sans JavaScript, le header reste dans le flux normal et la navigation est utilisable. Les marges de défilement et de focus réservent la place de la barre fixe. En mouvement réduit, les transitions sont supprimées par le garde-fou global ; le contrôleur ne lance aucune animation JavaScript.
+
+Les silhouettes de `SectionTab` recouvrent leur surface adjacente de 1 px, côté haut ou bas selon le raccord. Ce débordement purement visuel évite un filet d’anticrénelage aux coordonnées fractionnaires sans déplacer les sections.

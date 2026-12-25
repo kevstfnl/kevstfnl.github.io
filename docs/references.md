@@ -8,7 +8,9 @@
 - Le lien d’invitation complet a été fourni dans la conversation. Son jeton n’est pas conservé dans ce dépôt public.
 - Source de vérité pour les écrans, breakpoints, tokens, textes et visuels ; les corps d’articles/projets restent à rédiger.
 
-Au 25 décembre 2026, `figcraft.home` n’était pas résolu depuis l’environnement de préparation et aucun connecteur Figcraft n’était disponible. Les maquettes n’ont donc pas été inspectées. Avant l’intégration visuelle, ouvrir le projet dans un environnement autorisé ou obtenir des exports : écrans desktop/mobile, états interactifs, tokens, textes et SVG/images. Ne pas traiter les outils Figma comme compatibles avec cette URL Figcraft.
+Le 25 décembre 2026, le fichier a été ouvert avec `figcraft-cli mcp --headless`, autorisé uniquement pour ce serveur, puis sauvegardé dans une copie temporaire hors dépôt. Les pages Portfolio et Composants, les formats desktop/tablette/mobile, les 35 variables de couleur dans leurs deux modes et les 20 styles typographiques ont été inspectés. L’avatar intégré est exporté du calque `21474836961` de la page Portfolio. Aucun jeton ni fichier de collaboration n’est ajouté au dépôt.
+
+La résolution du nom échoue dans le bac à sable réseau ; le client local autorisé peut joindre le serveur. L’absence de connecteur Figcraft n’empêche donc plus cette consultation. Figcraft reste distinct de Figma.
 
 ## Ancien portfolio
 
@@ -17,6 +19,7 @@ Au 25 décembre 2026, `figcraft.home` n’était pas résolu depuis l’environn
 - [`site.ts`](https://github.com/kevstfnl/kevstfnl.github.io/blob/main/src/assets/data/site.ts) : identité, rôle, description et coordonnées repris dans `src/data/profile.ts`.
 - [`Avatar.astro`](https://github.com/kevstfnl/kevstfnl.github.io/blob/main/src/components/design/Avatar.astro) : dessin et comportement de référence.
 - [`HeroSection.astro`](https://github.com/kevstfnl/kevstfnl.github.io/blob/main/src/components/sections/home/HeroSection.astro) : contexte de l’avatar dans l’ancien site.
+- [`theme/index.ts`](https://github.com/kevstfnl/kevstfnl.github.io/blob/main/src/assets/scripts/theme/index.ts) et [`ThemeButton.astro`](https://github.com/kevstfnl/kevstfnl.github.io/blob/main/src/components/buttons/ThemeButton.astro) : révélation circulaire depuis la commande et passage soleil/lune, consultés pour la bascule actuelle. Les icônes actuelles restent celles de Lucide.
 
 Le dépôt distant ne comportait pas de `README.md` lors de la consultation. Le nouveau README reprend son identité et son intention à partir du code ; il ne prétend pas reprendre un document absent. Les informations du profil restent à confronter au contenu Figcraft avant publication.
 

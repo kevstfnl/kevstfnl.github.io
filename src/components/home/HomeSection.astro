@@ -1,0 +1,82 @@
+---
+import SectionTab from '@/components/ui/SectionTab.astro';
+
+interface Props {
+	id: string;
+	label: string;
+	tone?: 'dark' | 'light';
+	underlay?: 'page' | 'dark';
+	tabAlign?: 'start' | 'center' | 'end';
+	tabPosition?: 'top' | 'bottom';
+}
+const {
+	id,
+	label,
+	tone = 'dark',
+	underlay = 'page',
+	tabAlign = 'start',
+	tabPosition = 'top',
+} = Astro.props;
+---
+
+<section id={id} aria-labelledby={`${id}-title`} class:list={['home-section', tone]}>
+	<div class:list={['raccord', `underlay-${underlay}`, { bottom: tabPosition === 'bottom' }]}>
+		<div class:list={['tab-row', tabAlign]}>
+			<SectionTab
+				href={`#${id}`}
+				tone={tabPosition === 'bottom' ? 'light' : tone}
+				position={tabPosition}
+			>
+				{label}
+			</SectionTab>
+		</div>
+	</div>
+	<div class="section-content">
+		<slot />
+	</div>
+</section>
+
+<style>
+	.home-section {
+		min-inline-size: 0;
+		background: var(--section-surface);
+	}
+	.dark {
+		--section-surface: var(--color-section-background);
+		color: var(--color-inverse-text);
+	}
+	.light {
+		--section-surface: var(--color-projects-background);
+		color: var(--color-text);
+	}
+	.raccord {
+		background: var(--color-background);
+	}
+	.underlay-dark {
+		background: var(--color-section-background);
+	}
+	.bottom {
+		background: var(--section-surface);
+	}
+	.tab-row,
+	.section-content {
+		inline-size: min(
+			calc(100% - 2 * var(--page-gutter) - 2 * var(--content-inset)),
+			var(--container-width)
+		);
+		margin-inline: auto;
+	}
+	.tab-row {
+		display: flex;
+	}
+	.center {
+		justify-content: center;
+	}
+	.end {
+		justify-content: end;
+	}
+	.section-content {
+		min-inline-size: 0;
+		padding-block: var(--space-section);
+	}
+</style>

@@ -1,0 +1,81 @@
+---
+import { Moon, Sun } from '@lucide/astro';
+import { randomUUID } from 'node:crypto';
+import { interfaceText } from '@/data/interface';
+import '@/styles/theme-transition.css';
+
+const iconName = `theme-icon-${randomUUID()}`;
+---
+
+<button
+	type="button"
+	class="theme-control"
+	data-theme-control
+	aria-label={interfaceText.theme}
+	aria-pressed="false"
+	data-light-label={interfaceText.activateLightTheme}
+	data-dark-label={interfaceText.activateDarkTheme}
+	hidden
+>
+	<span class="theme-icon" style={`--theme-icon-name: ${iconName}`} aria-hidden="true">
+		<Sun class="sun-icon" size={24} />
+		<Moon class="moon-icon" size={24} />
+	</span>
+</button>
+
+<script>
+	import { initializeThemeControls } from '@/scripts/theme/theme-control';
+	initializeThemeControls();
+</script>
+
+<style>
+	.theme-control {
+		flex: none;
+		display: grid;
+		place-items: center;
+		inline-size: var(--control-size);
+		block-size: var(--control-size);
+		padding: 0;
+		border: 1px solid var(--color-card-border);
+		border-radius: var(--radius-field);
+		color: var(--color-text);
+		background: var(--color-background);
+	}
+	.theme-control:where(:hover, :focus-visible) {
+		background: var(--color-announcement-background);
+	}
+	.theme-icon {
+		display: grid;
+		inline-size: 1.5rem;
+		block-size: 1.5rem;
+	}
+	.theme-icon :global(svg) {
+		grid-area: 1 / 1;
+		transition:
+			transform var(--motion-duration-normal) var(--motion-easing),
+			opacity var(--motion-duration-fast) var(--motion-easing);
+	}
+	.sun-icon {
+		color: var(--color-theme-sun);
+	}
+	.moon-icon {
+		color: var(--color-theme-moon);
+		opacity: 0;
+		transform: rotate(-90deg) scale(0.5);
+	}
+	[aria-pressed='true'] .sun-icon {
+		opacity: 0;
+		transform: rotate(90deg) scale(0.5);
+	}
+	[aria-pressed='true'] .moon-icon {
+		opacity: 1;
+		transform: none;
+	}
+	:global([data-theme-transition]) .theme-icon {
+		view-transition-name: var(--theme-icon-name);
+	}
+	/* Les captures animent l’icône ; elles doivent saisir ses deux états finaux. */
+	:global([data-theme-transition]) .theme-icon :global(svg) {
+		transition: none;
+	}
+</style>

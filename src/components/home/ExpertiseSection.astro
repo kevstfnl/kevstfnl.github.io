@@ -1,0 +1,34 @@
+---
+import HomeSection from '@/components/home/HomeSection.astro';
+import Tabs from '@/components/ui/Tabs.astro';
+import ProcessTimeline from '@/components/ui/ProcessTimeline.astro';
+import TechnologyGrid from '@/components/ui/TechnologyGrid.astro';
+import type { ExpertiseContent } from '@/data/expertise';
+
+type Props = ExpertiseContent & { id?: string };
+const {
+	id = 'expertise',
+	label,
+	title,
+	tabsLabel,
+	tabs,
+	steps,
+	languageGroups,
+	toolGroups,
+} = Astro.props;
+---
+
+<HomeSection id={id} label={label}>
+	<h2 id={`${id}-title`}>{title}</h2>
+	<Tabs label={tabsLabel} items={tabs}>
+		<ProcessTimeline slot="jobs" steps={steps} />
+		<TechnologyGrid slot="languages" groups={languageGroups} />
+		<TechnologyGrid slot="tools" groups={toolGroups} />
+	</Tabs>
+</HomeSection>
+
+<style>
+	h2 {
+		margin-block: 0 var(--space-7);
+	}
+</style>

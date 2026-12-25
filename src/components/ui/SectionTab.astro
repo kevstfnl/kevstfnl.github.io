@@ -1,0 +1,75 @@
+---
+interface Props {
+	href: string;
+	tone?: 'dark' | 'light' | 'footer';
+	position?: 'top' | 'bottom';
+}
+const { href, tone = 'dark', position = 'top' } = Astro.props;
+---
+
+<a href={href} class:list={['section-tab', tone, position]} draggable="false">
+	<span>
+		<slot />
+	</span>
+</a>
+
+<style>
+	.section-tab {
+		position: relative;
+		display: grid;
+		place-items: center;
+		inline-size: min(100%, 17.5rem);
+		min-block-size: 3.25rem;
+		padding: var(--space-2) var(--space-6);
+		font-size: var(--text-group);
+		font-weight: var(--font-weight-bold);
+		text-align: center;
+		text-decoration: none;
+		isolation: isolate;
+	}
+	.section-tab::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		/* Recouvrir la jonction pour éviter un filet d’anticrénelage au zoom. */
+		inset-block-end: -1px;
+		z-index: -1;
+		background: var(--tab-background);
+		clip-path: polygon(0 100%, 13% 10%, 16% 0, 84% 0, 87% 10%, 100% 100%);
+	}
+	.dark {
+		--tab-background: var(--color-section-background);
+		color: var(--color-inverse-text);
+	}
+	.light {
+		--tab-background: var(--color-projects-background);
+		color: var(--color-text);
+	}
+	.footer {
+		--tab-background: var(--color-footer-background);
+		color: var(--color-text);
+	}
+	.section-tab > span {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-1);
+	}
+	.bottom::before {
+		inset-block-start: -1px;
+		inset-block-end: 0;
+		transform: scaleY(-1);
+	}
+	.section-tab:focus-visible {
+		outline-offset: -5px;
+	}
+	.dark:focus-visible {
+		outline-color: var(--color-inverse-text);
+	}
+	@media (width < 48rem) {
+		.section-tab {
+			inline-size: min(100%, 13.75rem);
+			min-block-size: 2.75rem;
+			font-size: var(--text-small);
+		}
+	}
+</style>

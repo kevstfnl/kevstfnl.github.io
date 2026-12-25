@@ -1,12 +1,14 @@
 # Kevin Stefanelli — Portfolio
 
-Portfolio personnel de Kevin Stefanelli, développeur TypeScript & IA. Le projet repose sur Astro en génération statique, du CSS natif et une priorité à l’accessibilité et aux performances.
+Portfolio personnel de Kévin Stefanelli, développeur web full stack. Le projet repose sur Astro en génération statique, du CSS natif et une priorité à l’accessibilité et aux performances.
 
 Adresse de publication : [kevstfnl.github.io](https://kevstfnl.github.io/).
 
 ## État du projet
 
-Le socle technique est prêt pour l’intégration des maquettes. L’accueil et les textes du profil sont provisoires. Les maquettes Figcraft et leur contenu restent la référence pour la version finale. Leur serveur privé n’était pas accessible lors de cette préparation. Les animations de navigation, les onglets et l’avatar sont spécifiés, pas encore intégrés.
+Les maquettes Figcraft ont été consultées. Les tokens clair/sombre, Nunito Sans locale, les composants de base et l’avatar animé sont intégrés. L’accueil assemble l’introduction, l’annonce, l’expertise à onglets, les projets publiés, le parcours et le contact des maquettes. Les pages de biographie, listes et mentions légales restent à intégrer. La collection de projets étant vide, un message et un lien GitHub sont affichés en attendant les présentations réelles. Le changement de thème suit le système ou le choix mémorisé, appliqué avant le premier rendu. Le header se compacte au défilement et le footer est commun à toutes les pages.
+
+L’atelier local [`/dev/composants/`](http://localhost:4321/dev/composants/) présente les actions, étiquettes, cartes, champs, raccords de sections, onglets accessibles et plusieurs avatars. Il existe uniquement avec `pnpm dev` et n’est jamais généré en production. Voir le [guide des tokens et composants](docs/design-system.md).
 
 L’indexation est volontairement désactivée par `site.indexable: false` dans `src/config/site.ts`. Après intégration du contenu et validation de la [procédure de lancement](docs/seo.md), passer cette valeur à `true` : les pages deviennent indexables et le sitemap est généré automatiquement. La 404 reste exclue.
 
@@ -39,7 +41,7 @@ Lighthouse nécessite Chrome/Chromium ; définir `CHROME_PATH` si le navigateur 
 
 ```text
 src/
-  assets/              images et polices traitées au build, à ajouter avec les maquettes
+  assets/              images et polices locales traitées au build
   config/              configuration du site et politique d’indexation
   data/                textes courts, profil, navigation et données éditoriales typées
   content/             articles/ et projects/ en Markdown
@@ -59,7 +61,8 @@ Les règles applicables aux contributions sont dans [AGENTS.md](AGENTS.md). Les 
 ## Administrer le contenu
 
 - Profil et contact : `src/data/profile.ts`.
-- Textes de l’accueil provisoire : `src/data/home.ts`.
+- Textes de l’accueil : `src/data/home.ts`.
+- Compétences et parcours : `src/data/expertise.ts` et `src/data/education.ts`.
 - URL, langue et ouverture à l’indexation : `src/config/site.ts`.
 - Articles : `src/content/articles/mon-article.md` → `/blog/mon-article/`.
 - Projets : `src/content/projects/mon-projet.md` → `/projets/mon-projet/`.
@@ -81,6 +84,7 @@ Dependabot propose chaque semaine les mises à jour des paquets et des actions. 
 - [Architecture et conventions](docs/architecture.md)
 - [Contenu et automatisation future](docs/content.md)
 - [SEO gratuit et mise en ligne](docs/seo.md)
+- [Tokens, thèmes et composants](docs/design-system.md)
 - [Animations, avatar et accessibilité](docs/motion.md)
 - [Références et état de leur consultation](docs/references.md)
 - [Documentation officielle Astro](https://docs.astro.build/)
