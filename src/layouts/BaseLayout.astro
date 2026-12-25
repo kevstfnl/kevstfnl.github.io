@@ -1,0 +1,22 @@
+---
+import Seo from '@/components/seo/Seo.astro';
+import SkipLink from '@/components/navigation/SkipLink.astro';
+import { site } from '@/config/site';
+import type { PageMetadata } from '@/lib/seo/metadata';
+import '@/styles/global.css';
+
+type Props = PageMetadata;
+---
+
+<!doctype html>
+<html lang={site.language}>
+	<head>
+		<Seo {...Astro.props} />
+	</head>
+	<body>
+		<SkipLink />
+		<main id="main-content" tabindex="-1">
+			<slot />
+		</main>
+	</body>
+</html>

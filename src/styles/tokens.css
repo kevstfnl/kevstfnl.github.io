@@ -1,0 +1,13 @@
+/* Valeurs de départ accessibles ; remplacer par les tokens Figcraft validés. */
+:root {
+	--color-background: #fff;
+	--color-text: #17212b;
+	--color-link: #134e9b;
+	--color-focus: #134e9b;
+	--font-body: system-ui, sans-serif;
+	--content-width: 70ch;
+	--space-section: clamp(2rem, 6vw, 5rem);
+	--motion-duration-fast: 160ms;
+	--motion-duration-normal: 280ms;
+	--motion-easing: cubic-bezier(0.2, 0.7, 0.2, 1);
+}

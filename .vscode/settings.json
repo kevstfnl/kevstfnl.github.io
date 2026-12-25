@@ -1,0 +1,19 @@
+{
+	"editor.formatOnSave": true,
+	"editor.insertSpaces": false,
+	"editor.tabSize": 2,
+	"editor.detectIndentation": false,
+	"[yaml]": {
+		"editor.insertSpaces": true
+	},
+	"[markdown]": {
+		"editor.insertSpaces": true
+	},
+	"editor.defaultFormatter": "oxc.oxc-vscode",
+	"eslint.validate": ["astro"],
+	"stylelint.validate": ["css"],
+	"files.exclude": {
+		".astro": true,
+		"dist": true
+	}
+}

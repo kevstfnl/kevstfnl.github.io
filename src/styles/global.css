@@ -1,0 +1,78 @@
+@import url('./tokens.css');
+
+@layer reset, base;
+
+@layer reset {
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+	}
+
+	body {
+		margin: 0;
+	}
+
+	img,
+	svg,
+	video {
+		display: block;
+		max-inline-size: 100%;
+		block-size: auto;
+	}
+
+	button,
+	input,
+	textarea,
+	select {
+		font: inherit;
+	}
+}
+
+@layer base {
+	html {
+		color-scheme: light;
+		font-family: var(--font-body);
+		line-height: 1.6;
+		color: var(--color-text);
+		background: var(--color-background);
+		overflow-wrap: break-word;
+	}
+
+	main {
+		inline-size: min(calc(100% - 2rem), var(--content-width));
+		margin-inline: auto;
+		padding-block: var(--space-section);
+	}
+
+	h1 {
+		font-size: clamp(2rem, 1.4rem + 3vw, 3.5rem);
+		line-height: 1.15;
+	}
+
+	a {
+		color: var(--color-link);
+		text-underline-offset: 0.2em;
+	}
+
+	:focus-visible {
+		outline: 3px solid var(--color-focus);
+		outline-offset: 4px;
+	}
+
+	pre {
+		padding: 1rem;
+		overflow-x: auto;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		*,
+		*::before,
+		*::after {
+			animation-duration: 0.01ms !important;
+			animation-iteration-count: 1 !important;
+			transition-duration: 0.01ms !important;
+			scroll-behavior: auto !important;
+		}
+	}
+}

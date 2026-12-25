@@ -1,0 +1,23 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import { render } from 'astro:content';
+import EntryLayout from '@/layouts/EntryLayout.astro';
+import { getPublishedEntries } from '@/lib/content/queries';
+import { entryPath } from '@/lib/content/entry-path';
+
+export const getStaticPaths = (async () => {
+	const entries = await getPublishedEntries('articles');
+	return entries.map((entry) => {
+		entryPath('articles', entry.id);
+		return { params: { id: entry.id }, props: { entry } };
+	});
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<EntryLayout entry={entry} kind="article">
+	<Content />
+</EntryLayout>

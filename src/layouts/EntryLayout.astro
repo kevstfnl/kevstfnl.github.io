@@ -1,0 +1,55 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+interface Props {
+	entry: CollectionEntry<'articles' | 'projects'>;
+	kind: 'article' | 'project';
+}
+
+const { entry, kind } = Astro.props;
+const { title, description, cover, publishedAt, updatedAt } = entry.data;
+const displayDate = new Intl.DateTimeFormat('fr-FR', {
+	dateStyle: 'long',
+	timeZone: 'UTC',
+}).format(publishedAt);
+---
+
+<BaseLayout
+	title={title}
+	description={description}
+	image={
+		cover
+			? {
+					url: cover.src.src,
+					alt: cover.alt,
+					width: cover.src.width,
+					height: cover.src.height,
+				}
+			: undefined
+	}
+	article={kind === 'article' ? { publishedAt, updatedAt } : undefined}
+>
+	<a href="/">Retour à l’accueil</a>
+	<article>
+		<header>
+			<h1>{title}</h1>
+			<p>{description}</p>
+			<p>
+				Publié le <time datetime={publishedAt.toISOString()}>{displayDate}</time>
+			</p>
+			{cover && (
+				<Image
+					src={cover.src}
+					alt={cover.alt}
+					widths={[480, 960, 1440]}
+					sizes="(max-width: 48rem) 100vw, 70ch"
+					loading="eager"
+					decoding="async"
+				/>
+			)}
+		</header>
+		<slot />
+	</article>
+</BaseLayout>
