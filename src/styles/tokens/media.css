@@ -1,0 +1,9 @@
+/* Seuils responsive : chaque largeur se modifie uniquement ici. */
+@custom-media --compact (width < 30rem);
+@custom-media --tablet-up (width >= 48rem);
+@custom-media --desktop (width >= 64rem);
+
+/* Intervalles complémentaires, sans recopier les valeurs. */
+@custom-media --mobile not (--tablet-up);
+@custom-media --tablet (--tablet-up) and (not (--desktop));
+@custom-media --below-desktop not (--desktop);

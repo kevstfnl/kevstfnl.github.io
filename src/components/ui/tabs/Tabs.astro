@@ -59,6 +59,7 @@ const prefix = `tabs-${randomUUID()}`;
 </script>
 
 <style>
+	@import url('../../../styles/tokens/media.css');
 	.tabs {
 		min-inline-size: 0;
 		color: var(--color-inverse-text);
@@ -181,7 +182,7 @@ const prefix = `tabs-${randomUUID()}`;
 			transform: translateY(0);
 		}
 	}
-	@media (width < 48rem) {
+	@media (--mobile) {
 		.full-label {
 			display: none;
 		}

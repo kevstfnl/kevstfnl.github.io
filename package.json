@@ -41,6 +41,7 @@
 		"eslint": "^10.17.0",
 		"eslint-plugin-astro": "^3.2.3",
 		"eslint-plugin-jsx-a11y-x": "^0.2.1",
+		"lightningcss": "1.33.0",
 		"linkedom": "^0.18.15",
 		"oxfmt": "^0.84.0",
 		"oxlint": "^1.99.0",

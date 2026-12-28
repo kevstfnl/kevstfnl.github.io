@@ -64,6 +64,7 @@ const projects = (await getPublishedEntries('projects')).slice(0, 2);
 </BaseLayout>
 
 <style>
+	@import url('../styles/tokens/media.css');
 	.page-frame {
 		inline-size: min(calc(100% - 2 * var(--page-gutter)), var(--page-width));
 		margin-inline: auto;
@@ -119,7 +120,7 @@ const projects = (await getPublishedEntries('projects')).slice(0, 2);
 	.contact-frame {
 		margin-block-start: var(--space-section);
 	}
-	@media (width >= 48rem) {
+	@media (--tablet-up) {
 		.introduction,
 		.main-sections {
 			--introduction-gap: calc(var(--space-7) + var(--space-2));

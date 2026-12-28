@@ -16,6 +16,7 @@ const { label, detail, attached = false } = Astro.props;
 </aside>
 
 <style>
+	@import url('../../styles/tokens/media.css');
 	.status-banner {
 		display: flex;
 		align-items: center;
@@ -51,7 +52,7 @@ const { label, detail, attached = false } = Astro.props;
 		border-radius: var(--radius-pill);
 		background: var(--color-status);
 	}
-	@media (width < 48rem) {
+	@media (--mobile) {
 		.status-banner {
 			display: grid;
 			gap: var(--space-1);

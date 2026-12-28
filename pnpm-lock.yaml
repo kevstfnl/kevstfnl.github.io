@@ -140,6 +140,9 @@ importers:
       eslint-plugin-jsx-a11y-x:
         specifier: ^0.2.1
         version: 0.2.1(eslint@10.17.0(supports-color@7.2.0))
+      lightningcss:
+        specifier: 1.33.0
+        version: 1.33.0
       linkedom:
         specifier: ^0.18.15
         version: 0.18.15

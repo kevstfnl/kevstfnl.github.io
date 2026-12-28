@@ -2,6 +2,7 @@ html {
 	scroll-padding-block-start: var(--header-clearance);
 	font-family: var(--font-body);
 	line-height: var(--line-height-body);
+	text-align: start;
 	color: var(--color-text);
 	background: var(--color-background);
 	overflow-wrap: break-word;

@@ -3,31 +3,47 @@ interface Props {
 	href: string;
 	tone?: 'dark' | 'light' | 'footer';
 	position?: 'top' | 'bottom';
+	motion?: 'from-start' | 'from-end' | 'none';
 }
-const { href, tone = 'dark', position = 'top' } = Astro.props;
+const { href, tone = 'dark', position = 'top', motion = 'from-start' } = Astro.props;
 ---
 
-<a href={href} class:list={['section-tab', tone, position]} draggable="false">
-	<svg
-		class="tab-shape"
-		viewBox="0 0 280 52"
-		preserveAspectRatio="none"
-		aria-hidden="true"
-		focusable="false"
-	>
-		<path d="M0 52C8 52 10 48 14 41L32 10C36 3 39 0 47 0H233C241 0 244 3 248 10L266 41C270 48 272 52 280 52H0Z" />
-	</svg>
-	<span>
-		<slot />
-	</span>
-</a>
+<div class="tab-track">
+	<a href={href} class:list={['section-tab', tone, position, motion]} draggable="false">
+		<svg
+			class="tab-shape"
+			viewBox="0 0 280 52"
+			preserveAspectRatio="none"
+			aria-hidden="true"
+			focusable="false"
+		>
+			<path d="M0 52C8 52 10 48 14 41L32 10C36 3 39 0 47 0H233C241 0 244 3 248 10L266 41C270 48 272 52 280 52H0Z" />
+		</svg>
+		<span>
+			<slot />
+		</span>
+	</a>
+</div>
 
 <style>
+	@import url('../../styles/tokens/media.css');
+	.tab-track {
+		flex: none;
+		inline-size: min(100%, 17.5rem);
+	}
 	.section-tab {
+		--tab-travel: clamp(
+			1.5rem,
+			calc((100vw - var(--container-width)) / 2 - var(--page-gutter)),
+			10rem
+		);
+		--tab-offset-x: calc(-1 * var(--tab-travel));
+		--tab-offset-y: 0%;
+
 		position: relative;
 		display: grid;
 		place-items: center;
-		inline-size: min(100%, 17.5rem);
+		inline-size: 100%;
 		min-block-size: 3.25rem;
 		padding: var(--space-2) var(--space-6);
 		font-size: var(--text-group);
@@ -35,6 +51,10 @@ const { href, tone = 'dark', position = 'top' } = Astro.props;
 		text-align: center;
 		text-decoration: none;
 		isolation: isolate;
+
+		&.from-end {
+			--tab-offset-x: var(--tab-travel);
+		}
 	}
 	.tab-shape {
 		position: absolute;
@@ -72,11 +92,53 @@ const { href, tone = 'dark', position = 'top' } = Astro.props;
 	.dark:focus-visible {
 		outline-color: var(--color-inverse-text);
 	}
-	@media (width < 48rem) {
-		.section-tab {
+	@media (--mobile) {
+		.tab-track {
 			inline-size: min(100%, 13.75rem);
+			/* L’encoche émerge de la surface sans déborder sur son contenu. */
+			overflow: clip;
+			overflow-clip-margin: 1px;
+		}
+		.section-tab {
+			--tab-offset-y: 100%;
+
 			min-block-size: 2.75rem;
 			font-size: var(--text-small);
+
+			&.from-start,
+			&.from-end {
+				--tab-offset-x: 0px;
+			}
+
+			&.bottom {
+				--tab-offset-y: -100%;
+			}
+		}
+	}
+	@media screen and (prefers-reduced-motion: no-preference) {
+		@supports (animation-timeline: view()) and (animation-range: entry 0% cover 25%) {
+			/* La timeline mesure le support immobile, jamais le lien animé. */
+			.tab-track {
+				view-timeline: --section-tab-entry block;
+			}
+
+			.section-tab:not(.none) {
+				animation: section-tab-enter auto var(--motion-easing-scroll) both;
+				animation-timeline: --section-tab-entry;
+				animation-range: entry 0% cover 25%;
+			}
+
+			.tab-track:focus-within .section-tab {
+				animation: none;
+			}
+		}
+	}
+	@keyframes section-tab-enter {
+		from {
+			transform: translate(var(--tab-offset-x), var(--tab-offset-y));
+		}
+		to {
+			transform: none;
 		}
 	}
 </style>

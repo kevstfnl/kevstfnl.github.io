@@ -32,6 +32,7 @@ const {
 				href={`#${id}`}
 				tone={tabPosition === 'bottom' ? 'light' : tone}
 				position={tabPosition}
+				motion={tabAlign === 'end' ? 'from-end' : 'from-start'}
 			>
 				{label}
 			</SectionTab>
@@ -45,6 +46,7 @@ const {
 </section>
 
 <style>
+	@import url('../../styles/tokens/media.css');
 	.home-section {
 		min-inline-size: 0;
 		background: var(--color-background);
@@ -88,12 +90,17 @@ const {
 	}
 	.tab-row {
 		display: flex;
+		justify-content: var(--tab-align, start);
+
+		@media (--mobile) {
+			justify-content: center;
+		}
 	}
 	.center {
-		justify-content: center;
+		--tab-align: center;
 	}
 	.end {
-		justify-content: end;
+		--tab-align: end;
 	}
 	.section-content {
 		min-inline-size: 0;

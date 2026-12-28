@@ -97,9 +97,19 @@ Sans JavaScript, le header reste dans le flux normal et la navigation est utilis
 
 Les silhouettes de `SectionTab` reprennent le tracé courbe du calque Figcraft `21474836996`, également employé pour les raccords projets, parcours et footer. Le SVG s’adapte à la largeur du lien et recouvre sa surface adjacente de 1 px, côté haut ou bas selon le raccord. Ce débordement purement visuel évite un filet d’anticrénelage aux coordonnées fractionnaires sans déplacer les sections.
 
+## Déplacement des encoches
+
+`SectionTab` anime son lien à l’entrée dans le viewport. Son support `.tab-track` reste immobile et porte la timeline nommée `--section-tab-entry` : la transformation du lien ne peut donc pas modifier la progression de sa propre animation. Le trajet va de `entry 0%` à `cover 25%`, avec la courbe `--motion-easing-scroll`, puis conserve la position finale. Le retour en arrière suit le défilement en sens inverse.
+
+À partir de 768 px, le déplacement est horizontal, de 24 à 160 px selon la largeur disponible. La prop `motion` choisit `from-start` (défaut), `from-end` ou `none`. `HomeSection` choisit le départ à droite pour une encoche alignée à droite ; les autres viennent de la gauche. Le footer vient de la gauche pour rester dans la largeur de la page.
+
+Sous 768 px, les raccords de `HomeSection` et du footer sont centrés. L’encoche émerge verticalement sur une hauteur de lien : depuis le bas pour `position="top"`, depuis le haut pour `position="bottom"`. Le support découpe ce déplacement, avec un débordement visuel de 1 px pour la jonction SVG. Aucune hauteur, marge ou position de section n’est animée.
+
+L’effet est limité à l’écran, au mouvement non réduit et à la prise en charge conjointe de `animation-timeline` et `animation-range`. Sinon, le lien reste statique et visible à sa position finale. Le focus dans le support retire immédiatement l’animation et présente une cible stable. Le comportement est partagé avec les futures pages, sans contrôleur, écouteur de scroll ni dépendance supplémentaire. Vérifier les deux orientations, le centrage, le scroll inverse, le clavier, l’impression et le changement de préférence de mouvement. Référence : [MDN : `animation-range`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/animation-range).
+
 ## Apparitions au défilement
 
-À la demande de Kevin, l’accueil charge uniquement `styles/motion/scroll-reveal.css` pour animer les blocs marqués `data-scroll-reveal`. Les titres, panneaux d’expertise, présentations de projets, blocs du parcours et contenus de contact passent progressivement du flou au net à leur entrée dans le viewport, puis redeviennent flous à leur sortie. Les fonds et les encoches restent fixes afin de conserver les repères de navigation. Le hero et le contenu initial sont immédiatement visibles.
+À la demande de Kevin, l’accueil charge uniquement `styles/motion/scroll-reveal.css` pour animer les blocs marqués `data-scroll-reveal`. Les titres, panneaux d’expertise, présentations de projets, blocs du parcours et contenus de contact passent progressivement du flou au net à leur entrée dans le viewport, puis redeviennent flous à leur sortie. Les fonds et les supports d’encoche restent fixes ; le déplacement des liens de raccord est indépendant de cet effet. Le hero et le contenu initial sont immédiatement visibles.
 
 À la demande de Kevin, le flou est fortement atténué pour préserver la lecture pendant le défilement. `animation-timeline: view(block 0)` suit le passage de chaque bloc dans le viewport ; `--motion-easing-scroll` conserve sa courbe symétrique commune à tous les blocs. Les titres, textes et commandes atteignent au maximum 1 px de flou sur desktop et 0,5 px sur mobile, sans variation de taille. Les panneaux d’expertise et de projets atteignent 2 px sur desktop et 1,5 px sur mobile. Le zoom conserve exactement son amplitude et son rythme : échelle de 0,88 à 1 sur desktop et de 0,90 à 1 sur mobile, avec les mêmes paliers de keyframes.
 

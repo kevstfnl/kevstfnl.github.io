@@ -21,6 +21,7 @@ const { id = 'parcours', label, title, description, summary, entries } = Astro.p
 </HomeSection>
 
 <style>
+	@import url('../../styles/tokens/media.css');
 	.education-content {
 		display: grid;
 		gap: var(--space-7);
@@ -38,7 +39,7 @@ const { id = 'parcours', label, title, description, summary, entries } = Astro.p
 	p + p {
 		margin-block-start: var(--space-5);
 	}
-	@media (width >= 48rem) {
+	@media (--tablet-up) {
 		.education-content {
 			grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
 		}

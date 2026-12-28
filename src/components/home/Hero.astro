@@ -32,12 +32,16 @@ const { name, title, introduction, contactHref, contactLabel, socialHref, social
 			</Button>
 		</div>
 	</div>
-	<Avatar />
+	<div class="portrait">
+		<Avatar />
+	</div>
 </section>
 
 <style>
+	@import url('../../styles/tokens/media.css');
 	.hero {
 		display: grid;
+		grid-template-areas: 'copy' 'portrait';
 		align-content: center;
 		align-items: center;
 		gap: var(--space-5);
@@ -46,6 +50,16 @@ const { name, title, introduction, contactHref, contactLabel, socialHref, social
 		color: var(--color-inverse-text);
 		background: var(--color-hero-background);
 		box-shadow: var(--shadow-panel);
+	}
+	.content {
+		grid-area: copy;
+		min-inline-size: 0;
+		text-align: start;
+	}
+	.portrait {
+		grid-area: portrait;
+		justify-self: center;
+		min-inline-size: 0;
 	}
 	.name {
 		margin: 0;
@@ -120,10 +134,11 @@ const { name, title, introduction, contactHref, contactLabel, socialHref, social
 			animation: none;
 		}
 	}
-	@media (width >= 60rem) {
+	@media (--desktop) {
 		.hero {
+			grid-template-areas: 'copy portrait';
 			grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-			gap: var(--space-6);
+			column-gap: var(--space-6);
 			min-block-size: clamp(28rem, calc(100svh - 17.5rem), 38.75rem);
 			padding-inline: clamp(3rem, 6vw, 6.875rem);
 		}
@@ -131,14 +146,35 @@ const { name, title, introduction, contactHref, contactLabel, socialHref, social
 			inline-size: min(100%, clamp(16rem, calc(100svh - 26rem), 27.5rem));
 		}
 	}
-	@media (width < 60rem) {
+	@media (--below-desktop) {
+		.hero {
+			grid-template-areas: 'portrait' 'copy';
+		}
+		.content {
+			inline-size: 100%;
+			max-inline-size: 38rem;
+			margin-inline: auto;
+		}
+		h1 {
+			margin-block: var(--space-4);
+			font-size: clamp(2rem, 1rem + 5vw, 2.75rem);
+		}
+		.introduction {
+			max-inline-size: 38ch;
+		}
+		.actions {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+			max-inline-size: 28rem;
+			margin-inline: 0;
+		}
 		.hero :global(.avatar) {
-			inline-size: min(100%, 14rem);
+			inline-size: clamp(6.5rem, 28vw, 8rem);
 		}
 	}
-	@media (width < 48rem) {
+	@media (--tablet) {
 		.hero :global(.avatar) {
-			inline-size: min(100%, 10rem);
+			inline-size: clamp(8rem, 18vw, 11rem);
 		}
 	}
 </style>

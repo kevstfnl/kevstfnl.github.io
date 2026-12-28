@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { Features } from 'lightningcss';
 import { site, isIndexablePath } from './src/config/site.ts';
 
 // Navigateurs modernes largement disponibles ; cible commune aux transformations JS/CSS.
@@ -14,6 +15,13 @@ export default defineConfig({
 	build: { format: 'directory' },
 	compressHTML: true,
 	vite: {
+		css: {
+			transformer: 'lightningcss',
+			lightningcss: {
+				drafts: { customMedia: true },
+				include: Features.CustomMediaQueries,
+			},
+		},
 		build: {
 			target: browserTargets,
 			cssTarget: browserTargets,

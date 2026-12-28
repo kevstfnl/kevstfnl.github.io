@@ -78,6 +78,7 @@ const {
 </footer>
 
 <style>
+	@import url('../../styles/tokens/media.css');
 	.site-footer {
 		padding-block-start: var(--space-6);
 	}
@@ -86,6 +87,10 @@ const {
 		justify-content: end;
 		inline-size: min(calc(100% - 2 * var(--page-gutter)), var(--page-width));
 		margin-inline: auto;
+
+		@media (--mobile) {
+			justify-content: center;
+		}
 	}
 	.back-to-top :global(.section-tab) {
 		font-size: var(--text-action);
@@ -161,7 +166,7 @@ const {
 		color: var(--color-text-muted);
 		font-size: var(--text-technology);
 	}
-	@media (width >= 48rem) {
+	@media (--tablet-up) {
 		.columns {
 			grid-template-columns: minmax(0, 1fr) 9.375rem 11.375rem;
 			gap: 2.5625rem;

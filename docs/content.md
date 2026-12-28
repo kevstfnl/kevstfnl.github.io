@@ -4,7 +4,7 @@ Les textes courts sont des exports TypeScript dans `src/data/`. Les corps d’ar
 
 ## Synthèse de l’accueil
 
-L’accueil reprend une synthèse de la branche distante `main` de l’ancien portfolio, consultée le 25 décembre 2026 : `src/assets/data/site.ts` et `src/components/sections/home/WhoSection.astro`. L’introduction présente le développement TypeScript et l’intégration d’IA ; la section parcours résume les débuts, Ri7, l’alternance Symfony/Next.js et la transmission. Les titres de formation et le projet de master issus des maquettes sont conservés.
+L’accueil reprend une synthèse de la branche distante `main` de l’ancien portfolio, consultée le 25 décembre 2026 : `src/assets/data/site.ts` et `src/components/sections/home/WhoSection.astro`. L’introduction présente le développement TypeScript et l’intégration d’IA ; la section parcours résume en une phrase la formation, l’alternance et l’enseignement du développement web. Les titres de formation et le projet de master issus des maquettes sont conservés.
 
 Le contenu reste bref : les détails chronologiques, le parcours en photographie et le contexte personnel sont réservés à la future page dédiée. Aucune route ni lien vers cette page n’est créé avant son intégration. Les exemples pédagogiques (explication de cours, correction de projets GitHub et éditeur de code) proviennent de l’ancien site ; ils sont présentés collectivement, sans créer de fiches de projets, de dates ou de dépôts fictifs. L’ancienne disponibilité commerciale ne remplace pas la recherche de poste ou d’alternance affichée dans la maquette.
 

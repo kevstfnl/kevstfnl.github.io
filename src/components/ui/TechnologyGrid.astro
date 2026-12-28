@@ -24,6 +24,7 @@ const { groups } = Astro.props;
 </div>
 
 <style>
+	@import url('../../styles/tokens/media.css');
 	.technology-grid {
 		display: grid;
 		gap: var(--space-6);
@@ -43,7 +44,7 @@ const { groups } = Astro.props;
 		padding: 0;
 		list-style: none;
 	}
-	@media (width >= 64rem) {
+	@media (--desktop) {
 		.technology-grid {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}

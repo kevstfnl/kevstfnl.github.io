@@ -83,6 +83,7 @@ styles/
     typography.css       familles, graisses, tailles et interlignes
     layout.css           espacements, rayons, ombres et dimensions
     motion.css           durées et courbes
+    media.css            seuils responsive partagés, compilés avant livraison
   base/
     fonts.css            déclarations des polices locales
     reset.css            normalisation, couche reset
@@ -96,6 +97,33 @@ styles/
 Les couleurs sémantiques utilisent `light-dark(clair, sombre)` sur une racine en `color-scheme: light dark`. Un choix explicite ne change que `color-scheme`, sans recopier la palette. Lightning CSS transforme cette syntaxe et le nesting pour les cibles de production existantes ; aucune dépendance supplémentaire n’est nécessaire. Voir [MDN : `light-dark()`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/light-dark).
 
 Utiliser le nesting CSS natif pour regrouper les états (`&:hover`, `&:disabled`), pseudo-éléments et media queries près de leur règle. Garder une imbrication peu profonde et des sélecteurs indépendants pour les variantes qui n’ont pas besoin d’une spécificité accrue. `&` désigne le sélecteur parent ; la concaténation Sass (`&__element`) n’existe pas en CSS natif. Voir [MDN : nesting CSS](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Nesting/Using).
+
+### Seuils responsive
+
+`styles/tokens/media.css` est la source unique des largeurs de media query. Les variables CSS `var()` ne sont pas utilisables dans leurs conditions : les seuils sont des `@custom-media`, transformées en requêtes CSS ordinaires par Lightning CSS, en développement comme en production.
+
+| Alias             | Plage par défaut          | Usage                                    |
+| ----------------- | ------------------------- | ---------------------------------------- |
+| `--compact`       | moins de 30 rem (480 px)  | retraits et header sur petit écran       |
+| `--mobile`        | moins de 48 rem (768 px)  | encoches centrées, libellés compacts     |
+| `--tablet-up`     | à partir de 48 rem        | grilles et navigation plus larges        |
+| `--tablet`        | de 48 à moins de 64 rem   | adaptation intermédiaire du hero         |
+| `--below-desktop` | moins de 64 rem (1024 px) | hero centré sur une colonne              |
+| `--desktop`       | à partir de 64 rem        | hero sur deux colonnes et grilles denses |
+
+Les équivalences en pixels supposent une taille initiale de 16 px. Chaque largeur n’est déclarée qu’une fois ; les plages complémentaires réutilisent les alias. Importer ce fichier au début de chaque feuille qui utilise ces conditions, y compris les styles scoped Astro :
+
+```css
+@import url('../../styles/tokens/media.css');
+
+@media (--desktop) {
+	/* Adaptation du composant. */
+}
+```
+
+Le chemin CSS reste relatif à la feuille. Vite utilise `css.transformer: 'lightningcss'`, avec `drafts.customMedia` et `Features.CustomMediaQueries` pour compiler systématiquement ces conditions. `lightningcss` est une dépendance de développement explicite à la version déjà utilisée par Vite ; aucun parseur ni polyfill n’est livré au navigateur. Les imports de tokens ne contiennent aucune règle visuelle et le graphe de dépendances permet le rechargement à chaud lors d’un changement de seuil. `audit:build` refuse les media queries personnalisées non compilées dans le CSS externe ou inline. Voir [les custom media de Lightning CSS](https://lightningcss.dev/transpilation.html#custom-media-queries) et [la configuration CSS de Vite](https://vite.dev/config/shared-options.html#css-lightningcss).
+
+Les requêtes de préférences (`prefers-reduced-motion`, thème, pointeur) et l’impression restent explicites : elles ne définissent pas de seuil de mise en page. Les contrôleurs actuels ne recopient aucune largeur d’écran.
 
 Utiliser des propriétés personnalisées sémantiques, Grid/Flex, propriétés logiques, `clamp()`, `min()`/`max()`, `:where()` et, lorsque pertinent, les container queries. `@layer` organise le reset et la base globale. Ne pas placer les styles locaux dans une couche plus faible que des règles globales concurrentes. Garder une spécificité faible et une profondeur de sélecteurs limitée. `!important` est réservé aux garde-fous de réduction des animations et de l’attribut `hidden` : ce dernier doit primer sur les styles scoped pour ne jamais afficher un panneau inactif ou un contrôle sans JavaScript.
 

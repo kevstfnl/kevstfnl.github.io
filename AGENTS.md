@@ -65,7 +65,9 @@ Consulter les guides officiels avant une modification liée à leur sujet. Véri
 ## CSS et animations
 
 - CSS vanilla moderne, scoped par composant, tokens sémantiques dans `styles/tokens/`, styles globaux minimaux. Grid/Flex, propriétés logiques, responsive mobile d’abord, spécificité faible et améliorations progressives pour les API récentes.
+- Aligner les titres et textes de lecture sur le début de ligne (`text-align: start`), y compris sur mobile et tablette ; aucun paragraphe centré ou justifié. Le centrage reste adapté aux libellés courts des boutons, onglets et encoches.
 - Palette en `light-dark(clair, sombre)` avec `color-scheme` ; nesting CSS natif peu profond pour les états et media queries. `styles/global.css` assemble `tokens/` et `base/` ; `styles/motion/` contient les effets partagés chargés par leur vue.
+- Largeurs responsive centralisées dans `styles/tokens/media.css` avec `@custom-media`. Importer ces définitions dans chaque feuille concernée et utiliser les alias partagés ; ne pas recopier les seuils ni utiliser `var()` dans une condition de media query. Lightning CSS les compile en développement et en production.
 - Préférer CSS à TypeScript pour les effets. JS calcule ou pilote seulement un état réellement interactif ; CSS anime cet état.
 - Animer principalement `transform` et `opacity`. Pas de `transition: all`, flou plein écran, layout à chaque frame ou `will-change` permanent. Aucun contenu masqué en attente d’animation/script.
 - Respecter `prefers-reduced-motion` en CSS **et** dans les contrôleurs. Suspendre les effets hors écran/onglet masqué et nettoyer écouteurs, observers et timers. Pas de boucle `requestAnimationFrame` au repos.

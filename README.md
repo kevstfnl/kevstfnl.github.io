@@ -62,6 +62,8 @@ Les contrôleurs navigateur sont rangés avec leur composant : par exemple `comp
 
 `styles/global.css` assemble les tokens et les fondations de `styles/base/`. Les effets partagés sont dans `styles/motion/` et chargés par les vues concernées. La palette utilise `light-dark()` ; les états et media queries associés à une règle utilisent le nesting CSS natif. Voir [l’organisation des styles](docs/architecture.md#css-moderne).
 
+Les seuils responsive se modifient dans `styles/tokens/media.css` : 30 rem pour les petits écrans, 48 rem pour les adaptations tablette et 64 rem pour le desktop. Les composants utilisent des alias `@custom-media`, compilés par Lightning CSS ; les valeurs ne sont pas recopiées dans leurs styles. Voir [les seuils responsive](docs/architecture.md#seuils-responsive).
+
 ## Administrer le contenu
 
 - Profil et contact : `src/data/profile.ts`.

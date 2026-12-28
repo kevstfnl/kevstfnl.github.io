@@ -1,3 +1,5 @@
+@import url('../tokens/media.css');
+
 /* Amélioration progressive : le contenu reste visible sans timeline CSS. */
 @media (prefers-reduced-motion: no-preference) {
 	@supports (animation-timeline: view()) and (animation-range: cover 0% cover 100%) {
@@ -9,7 +11,7 @@
 			animation-timeline: view(block 0);
 			animation-range: cover 0% cover 100%;
 
-			@media (width < 48rem) {
+			@media (--mobile) {
 				--reveal-blur: 0.5px;
 			}
 		}
@@ -18,7 +20,7 @@
 			--reveal-blur: 2px;
 			--reveal-scale: 0.88;
 
-			@media (width < 48rem) {
+			@media (--mobile) {
 				--reveal-blur: 1.5px;
 				--reveal-scale: 0.9;
 			}

@@ -24,6 +24,14 @@ function fileForUrl(url) {
 	return path.join(root, pathname, pathname.endsWith('/') ? 'index.html' : '');
 }
 
+function assertResolvedMedia(source, label) {
+	assert.doesNotMatch(
+		source,
+		/@custom-media\b|@media[^{};]*\(\s*--[a-z][\w-]*\s*\)/i,
+		`${label} : media query personnalisée non compilée.`,
+	);
+}
+
 const files = await walk(root);
 const htmlFiles = files.filter((file) => file.endsWith('.html'));
 assert.ok(htmlFiles.length > 0, 'Le build doit contenir au moins une page HTML.');
@@ -122,9 +130,15 @@ for (const [extension, limit] of [
 	['.css', 20],
 ]) {
 	let bytes = 0;
-	for (const source of inlineSources[extension]) bytes += gzipSync(source).length;
-	for (const file of files.filter((file) => file.endsWith(extension)))
-		bytes += gzipSync(await readFile(file)).length;
+	for (const source of inlineSources[extension]) {
+		if (extension === '.css') assertResolvedMedia(source, 'CSS inline');
+		bytes += gzipSync(source).length;
+	}
+	for (const file of files.filter((file) => file.endsWith(extension))) {
+		const source = await readFile(file, 'utf8');
+		if (extension === '.css') assertResolvedMedia(source, path.relative(root, file));
+		bytes += gzipSync(source).length;
+	}
 	assert.ok(
 		bytes <= limit * 1024,
 		`${extension} : ${bytes} octets gzip > ${limit} Kio pour l’ensemble du build.`,

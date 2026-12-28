@@ -41,6 +41,7 @@ const { name, contactHref } = Astro.props;
 </script>
 
 <style>
+	@import url('../../../styles/tokens/media.css');
 	.header-shell {
 		position: relative;
 		display: grid;
@@ -133,7 +134,7 @@ const { name, contactHref } = Astro.props;
 		inline-size: 1.75rem;
 		block-size: 1.75rem;
 	}
-	@media (width < 48rem) {
+	@media (--mobile) {
 		.brand-mark {
 			display: block;
 		}
@@ -147,7 +148,7 @@ const { name, contactHref } = Astro.props;
 		gap: var(--space-4);
 		transform: translateX(calc(-1 * var(--content-offset)));
 	}
-	@media (width < 30rem) {
+	@media (--compact) {
 		.header-sentinel {
 			inset-block-start: var(--space-2);
 		}
