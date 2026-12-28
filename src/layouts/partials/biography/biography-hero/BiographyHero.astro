@@ -1,0 +1,84 @@
+---
+import Avatar from '@/components/avatar/Avatar.astro';
+
+interface Props {
+	label: string;
+	title: string;
+	description: string;
+}
+const { label, title, description } = Astro.props;
+---
+
+<header class="biography-hero">
+	<div class="copy">
+		<p class="label">{label}</p>
+		<h1>{title}</h1>
+		<p class="introduction">{description}</p>
+	</div>
+	<div class="portrait">
+		<Avatar />
+	</div>
+</header>
+
+<style>
+	@import url('../../../../styles/tokens/media.css');
+	.biography-hero {
+		display: grid;
+		align-items: center;
+		gap: var(--space-5);
+		padding: clamp(1.5rem, 4vw, 4rem);
+		border-radius: var(--radius-card);
+		color: var(--color-inverse-text);
+		background: var(--color-hero-background);
+		box-shadow: var(--shadow-panel);
+	}
+	.copy {
+		min-inline-size: 0;
+		max-inline-size: 44.5rem;
+	}
+	.label {
+		margin: 0;
+		color: var(--color-accent-warm);
+		font-size: var(--text-step-title);
+		font-weight: var(--font-weight-bold);
+	}
+	h1 {
+		margin-block: var(--space-5);
+		font-size: clamp(2rem, 1rem + 3vw, 3.5rem);
+		line-height: 1.118;
+	}
+	.introduction {
+		max-inline-size: 41rem;
+		margin: 0;
+		color: var(--color-inverse-introduction);
+		font-size: clamp(1rem, 0.9rem + 0.5vw, var(--text-description));
+		line-height: var(--line-height-introduction);
+	}
+	.portrait {
+		justify-self: center;
+		min-inline-size: 0;
+	}
+	@media (--below-desktop) {
+		.portrait {
+			grid-row: 1;
+		}
+		.copy {
+			max-inline-size: 38rem;
+			margin-inline: auto;
+		}
+		.portrait :global(.avatar) {
+			inline-size: clamp(6.5rem, 22vw, 11rem);
+		}
+	}
+	@media (--desktop) {
+		.biography-hero {
+			grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+			gap: var(--space-6);
+			min-block-size: 31.25rem;
+			padding-inline: clamp(3rem, 6vw, 6.875rem);
+		}
+		.portrait :global(.avatar) {
+			inline-size: min(100%, 23rem);
+		}
+	}
+</style>

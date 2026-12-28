@@ -12,10 +12,9 @@ const maskId = `${iconName}-mask`;
 	class="theme-control"
 	data-theme-control
 	aria-label={interfaceText.theme}
-	aria-pressed="false"
 	data-light-label={interfaceText.activateLightTheme}
 	data-dark-label={interfaceText.activateDarkTheme}
-	hidden
+	disabled
 >
 	<span class="theme-icon" style={`--theme-icon-name: ${iconName}`} aria-hidden="true">
 		<svg viewBox="0 0 32 32" width="36" height="36" focusable="false">
@@ -42,6 +41,8 @@ const maskId = `${iconName}-mask`;
 
 <style>
 	.theme-control {
+		--theme-icon-dark: 0;
+
 		flex: none;
 		display: grid;
 		place-items: center;
@@ -52,6 +53,10 @@ const maskId = `${iconName}-mask`;
 		border-radius: var(--radius-pill);
 		color: var(--color-theme-sun);
 		background: transparent;
+
+		&:disabled {
+			cursor: default;
+		}
 
 		&:where(:hover, :focus-visible) {
 			background: var(--color-announcement-background);
@@ -75,32 +80,26 @@ const maskId = `${iconName}-mask`;
 		stroke-width: 2;
 		stroke-linecap: round;
 		transform-origin: 16px 16px;
-		transition:
-			transform var(--motion-duration-normal) var(--motion-easing),
-			opacity var(--motion-duration-fast) var(--motion-easing);
+		opacity: calc(1 - var(--theme-icon-dark));
+		transform: rotate(calc(var(--theme-icon-dark) * 45deg))
+			scale(calc(1 - var(--theme-icon-dark) * 0.35));
 	}
 	.moon-cutout {
-		transform: translate(8px, -8px);
-		transition: transform var(--motion-duration-normal) var(--motion-easing);
+		transform: translate(
+			calc((1 - var(--theme-icon-dark)) * 8px),
+			calc((1 - var(--theme-icon-dark)) * -8px)
+		);
 	}
-	[aria-pressed='true'] {
-		color: var(--color-theme-moon);
-
-		.sun-rays {
-			opacity: 0;
-			transform: rotate(45deg) scale(0.65);
-		}
-
-		.moon-cutout {
-			transform: translate(0, 0);
+	/* Le head restaure le thème avant le premier rendu, sans attendre le contrôleur. */
+	:global(:root[data-theme='dark']) .theme-control {
+		--theme-icon-dark: 1;
+	}
+	@media (prefers-color-scheme: dark) {
+		:global(:root:not([data-theme='light'])) .theme-control {
+			--theme-icon-dark: 1;
 		}
 	}
 	:global([data-theme-transition]) .theme-icon {
 		view-transition-name: var(--theme-icon-name);
-	}
-	/* Les captures animent l’icône ; elles doivent saisir ses deux états finaux. */
-	:global([data-theme-transition]) .sun-rays,
-	:global([data-theme-transition]) .moon-cutout {
-		transition: none;
 	}
 </style>

@@ -6,6 +6,8 @@
 		[data-scroll-reveal] {
 			--reveal-blur: 1px;
 			--reveal-scale: 1;
+			--reveal-offset: 0px;
+			--reveal-opacity: 1;
 
 			animation: section-reveal var(--motion-easing-scroll) both;
 			animation-timeline: view(block 0);
@@ -13,6 +15,16 @@
 
 			@media (--mobile) {
 				--reveal-blur: 0.5px;
+			}
+		}
+
+		[data-scroll-reveal='prose'] {
+			--reveal-blur: 0px;
+			--reveal-offset: 18px;
+			--reveal-opacity: 0.85;
+
+			@media (--mobile) {
+				--reveal-offset: 12px;
 			}
 		}
 
@@ -37,12 +49,14 @@
 @keyframes section-reveal {
 	0%,
 	100% {
+		opacity: var(--reveal-opacity);
 		filter: blur(var(--reveal-blur));
-		transform: scale(var(--reveal-scale));
+		transform: translateY(var(--reveal-offset)) scale(var(--reveal-scale));
 	}
 
 	35%,
 	70% {
+		opacity: 1;
 		filter: none;
 		transform: none;
 	}

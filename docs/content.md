@@ -1,7 +1,7 @@
 # Contenu et publication
 
-- Textes courts dans `src/data/`, corps éditoriaux dans `src/content/`. Les vues reçoivent leurs contenus par props/slots.
-- Collections définies dans `src/content.config.ts`, contraintes communes dans `src/lib/content/editorial-schema.ts`. Lire ces schémas avant de créer ou modifier une entrée ; ne pas recopier leurs champs et limites dans la documentation.
+- Les contenus de pages sont des modules TypeScript dans `src/content/home/` et `src/content/biography/` ; `src/content/shared/` regroupe l’identité et les textes éditoriaux communs. Les vues reçoivent leurs contenus par props/slots. La navigation, les libellés d’interface et les spécimens de l’atelier restent dans `src/data/`.
+- Les articles et projets Markdown utilisent les collections définies dans `src/content.config.ts`, avec leurs contraintes communes dans `src/lib/content/editorial-schema.ts`. Les modules TypeScript de pages sont importés directement. Lire les schémas avant de créer ou modifier une entrée de collection ; ne pas recopier leurs champs et limites dans la documentation.
 - Fichiers de collection à plat, identifiants stables en `kebab-case`, sans accent ni espace. Le nom du fichier devient l’URL ; aucun `slug` de contournement. Une URL publiée ne change qu’avec un plan de migration des liens.
 - Le layout produit le `h1` ; le Markdown commence à `##` et respecte la hiérarchie. Titres/descriptions fidèles, dates réelles, couverture locale existante avec alternative utile.
 - Charger routes, listes, recommandations et flux via `getPublishedEntries`. La politique commune `isPublished` exclut brouillons et dates futures ; conserver le tri par date décroissante.

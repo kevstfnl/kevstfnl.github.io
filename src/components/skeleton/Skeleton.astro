@@ -1,0 +1,58 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = Omit<HTMLAttributes<'div'>, 'aria-hidden'>;
+const { class: className, ...attributes } = Astro.props;
+---
+
+<loading-skeleton class:list={['skeleton', className]} {...attributes} aria-hidden="true">
+	<span class="sheen"></span>
+</loading-skeleton>
+
+<script>
+	import { LoadingSkeleton } from './script/loading-skeleton';
+	if (!customElements.get('loading-skeleton'))
+		customElements.define('loading-skeleton', LoadingSkeleton);
+</script>
+
+<style>
+	.skeleton {
+		position: relative;
+		display: block;
+		inline-size: 100%;
+		block-size: 100%;
+		min-block-size: var(--space-4);
+		overflow: hidden;
+		border-radius: inherit;
+		background: var(--skeleton-background, var(--color-projects-background));
+		pointer-events: none;
+	}
+	@media screen and (prefers-reduced-motion: no-preference) {
+		.sheen {
+			position: absolute;
+			inset: 0;
+			background: linear-gradient(
+				105deg,
+				transparent 20%,
+				var(--skeleton-highlight, var(--color-skeleton-highlight)) 50%,
+				transparent 80%
+			);
+			transform: translateX(-100%);
+			animation: skeleton-sweep var(--motion-duration-skeleton) linear infinite;
+			animation-play-state: paused;
+		}
+		[data-animate] .sheen {
+			animation-play-state: running;
+		}
+	}
+	@keyframes skeleton-sweep {
+		to {
+			transform: translateX(100%);
+		}
+	}
+	@media print {
+		.skeleton {
+			display: none;
+		}
+	}
+</style>

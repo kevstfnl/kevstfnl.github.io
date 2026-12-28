@@ -1,16 +1,17 @@
 ---
+import { contact } from '@/content/shared/contact';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Hero from '@/components/home/Hero.astro';
-import ExpertiseSection from '@/components/home/ExpertiseSection.astro';
-import ProjectsSection from '@/components/home/ProjectsSection.astro';
-import EducationSection from '@/components/home/EducationSection.astro';
-import ProjectCard from '@/components/ui/ProjectCard.astro';
-import StatusBanner from '@/components/ui/StatusBanner.astro';
-import ContactBanner from '@/components/ui/ContactBanner.astro';
-import { profile } from '@/data/profile';
-import { home } from '@/data/home';
-import { expertise } from '@/data/expertise';
-import { education } from '@/data/education';
+import Hero from '@/layouts/partials/home/hero/Hero.astro';
+import ExpertiseSection from '@/layouts/partials/home/expertise-section/ExpertiseSection.astro';
+import ProjectsSection from '@/layouts/partials/home/projects-section/ProjectsSection.astro';
+import EducationSection from '@/layouts/partials/home/education-section/EducationSection.astro';
+import ProjectCard from '@/components/project-card/ProjectCard.astro';
+import StatusBanner from '@/components/status-banner/StatusBanner.astro';
+import ContactBanner from '@/components/contact-banner/ContactBanner.astro';
+import { profile } from '@/content/shared/profile';
+import { home } from '@/content/home/page';
+import { expertise } from '@/content/home/expertise';
+import { education } from '@/content/home/education';
 import { getFeaturedProjects } from '@/lib/content/queries';
 import { entryPath } from '@/lib/content/entry-path';
 import '@/styles/motion/scroll-reveal.css';
@@ -55,10 +56,10 @@ const projects = await getFeaturedProjects();
 	<div class="contact-frame page-frame">
 		<ContactBanner
 			id="contact"
-			title={home.contactTitle}
-			description={home.contactDescription}
+			title={contact.title}
+			description={contact.description}
 			href={`mailto:${profile.email}`}
-			actionLabel={home.contactAction}
+			actionLabel={contact.actionLabel}
 		/>
 	</div>
 </BaseLayout>

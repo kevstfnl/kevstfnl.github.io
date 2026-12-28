@@ -1,33 +1,91 @@
 ---
+import { contact } from '@/content/shared/contact';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Button from '@/components/ui/Button.astro';
-import Badge from '@/components/ui/Badge.astro';
-import SectionTab from '@/components/ui/SectionTab.astro';
-import FormField from '@/components/ui/FormField.astro';
-import ExpertiseSection from '@/components/home/ExpertiseSection.astro';
-import EducationSection from '@/components/home/EducationSection.astro';
-import ProjectsSection from '@/components/home/ProjectsSection.astro';
-import { expertise } from '@/data/expertise';
-import { education } from '@/data/education';
-import ProjectCard from '@/components/ui/ProjectCard.astro';
-import ArticleCard from '@/components/ui/ArticleCard.astro';
-import ContactBanner from '@/components/ui/ContactBanner.astro';
-import StatusBanner from '@/components/ui/StatusBanner.astro';
+import { getImage } from 'astro:assets';
+import Image from '@/components/image/Image.astro';
+import Skeleton from '@/components/skeleton/Skeleton.astro';
+import Button from '@/components/button/Button.astro';
+import Badge from '@/components/badge/Badge.astro';
+import SectionTab from '@/components/section-tab/SectionTab.astro';
+import FormField from '@/components/form-field/FormField.astro';
+import ExpertiseSection from '@/layouts/partials/home/expertise-section/ExpertiseSection.astro';
+import EducationSection from '@/layouts/partials/home/education-section/EducationSection.astro';
+import ProjectsSection from '@/layouts/partials/home/projects-section/ProjectsSection.astro';
+import { expertise } from '@/content/home/expertise';
+import { education } from '@/content/home/education';
+import ProjectCard from '@/components/project-card/ProjectCard.astro';
+import ArticleCard from '@/components/article-card/ArticleCard.astro';
+import ContactBanner from '@/components/contact-banner/ContactBanner.astro';
+import StatusBanner from '@/components/status-banner/StatusBanner.astro';
 import Avatar from '@/components/avatar/Avatar.astro';
 import { ArrowRight } from '@lucide/astro';
 import { designSystem } from '@/data/design-system';
-import { home } from '@/data/home';
-import { profile } from '@/data/profile';
+import { home } from '@/content/home/page';
+import { profile } from '@/content/shared/profile';
 
 export function getStaticPaths() {
 	return import.meta.env.DEV ? [{ params: { page: 'composants' } }] : [];
 }
+
+const previewFormats = await Promise.all(
+	['avif', 'webp', 'png'].map((format) =>
+		getImage({ src: designSystem.image.src, width: 320, format }),
+	),
+);
+const [avifPreview, webpPreview, fallbackPreview] = previewFormats;
 ---
 
 <BaseLayout title={designSystem.title} description={designSystem.description} contentWidth="page">
 	<div class="workshop">
 		<h1>{designSystem.title}</h1>
 		<p>{designSystem.notice}</p>
+		<section>
+			<h2>{designSystem.skeleton.title}</h2>
+			<p>{designSystem.skeleton.description}</p>
+			<div class="skeleton-preview">
+				<Skeleton class="skeleton-line" />
+				<Skeleton class="skeleton-line" style="inline-size: 88%" />
+				<Skeleton class="skeleton-line" style="inline-size: 64%" />
+			</div>
+		</section>
+		<section>
+			<h2>{designSystem.image.title}</h2>
+			<div class="images">
+				<div data-image-demo="optimized">
+					<h3>{designSystem.image.optimizedLabel}</h3>
+					<Image
+						src={designSystem.image.src}
+						alt={designSystem.image.alt}
+						width={320}
+						widths={[160, 320]}
+						sizes="(min-width: 48rem) 320px, 80vw"
+						skeleton
+					/>
+				</div>
+				{avifPreview && webpPreview && fallbackPreview && (
+					<div data-image-demo="prepared">
+						<h3>{designSystem.image.preparedLabel}</h3>
+						<Image
+							src={fallbackPreview.src}
+							width={320}
+							height={Math.round(
+								(320 * designSystem.image.src.height) / designSystem.image.src.width,
+							)}
+							alt={designSystem.image.alt}
+							sources={[
+								{ srcset: avifPreview.src, type: 'image/avif' },
+								{ srcset: webpPreview.src, type: 'image/webp' },
+							]}
+							skeleton
+						/>
+					</div>
+				)}
+				<div data-image-demo="missing">
+					<h3>{designSystem.image.placeholderLabel}</h3>
+					<Image alt={designSystem.image.placeholder} width={320} height={340} skeleton />
+				</div>
+			</div>
+		</section>
 		<section>
 			<h2>Actions et étiquettes</h2>
 			<div class="row">
@@ -125,10 +183,10 @@ export function getStaticPaths() {
 			<h2>Annonce et contact</h2>
 			<StatusBanner label={home.availability} detail={home.availabilityDetail} />
 			<ContactBanner
-				title={home.contactTitle}
-				description={home.contactDescription}
+				title={contact.title}
+				description={contact.description}
 				href={`mailto:${profile.email}`}
-				actionLabel={home.contactAction}
+				actionLabel={contact.actionLabel}
 			/>
 		</section>
 	</div>
@@ -169,6 +227,25 @@ export function getStaticPaths() {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: var(--space-6);
+	}
+	.images {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+		gap: var(--space-5);
+	}
+	.skeleton-preview {
+		display: grid;
+		gap: var(--space-3);
+		max-inline-size: 24rem;
+		margin-block-start: var(--space-5);
+	}
+	.skeleton-line {
+		block-size: var(--space-4);
+		border-radius: var(--radius-action);
+	}
+	.images > div {
+		min-inline-size: 0;
+		max-inline-size: 20rem;
 	}
 	@media (--tablet-up) {
 		.cards,

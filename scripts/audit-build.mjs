@@ -5,7 +5,7 @@ import { gzipSync } from 'node:zlib';
 import { parseHTML } from 'linkedom';
 import { site, isIndexablePath } from '../src/config/site.ts';
 import { markdownUrl, markdownText } from '../src/lib/content/markdown.ts';
-import { profile } from '../src/data/profile.ts';
+import { profile } from '../src/content/shared/profile.ts';
 
 const root = path.resolve('dist');
 
@@ -61,6 +61,11 @@ for (const file of htmlFiles) {
 	assert.ok(
 		document.querySelector('a[href="#main-content"]'),
 		`${label} : lien d’évitement manquant.`,
+	);
+	const themeControl = document.querySelector('[data-theme-control]');
+	assert.ok(
+		themeControl && !themeControl.hasAttribute('hidden') && themeControl.hasAttribute('disabled'),
+		`${label} : le bouton de thème doit réserver sa place avant l’initialisation.`,
 	);
 	const title = document.querySelector('title')?.textContent?.trim();
 	assert.ok(title, `${label} : titre manquant.`);

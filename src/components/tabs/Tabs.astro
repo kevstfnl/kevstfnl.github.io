@@ -1,0 +1,200 @@
+---
+import { randomUUID } from 'node:crypto';
+
+interface Props {
+	label: string;
+	items: readonly { id: string; label: string; compactLabel?: string }[];
+}
+const { label, items } = Astro.props;
+const prefix = `tabs-${randomUUID()}`;
+---
+
+<div class="tabs" data-tabs>
+	<nav class="tab-list" aria-label={label} data-tab-list>
+		<span class="indicator" aria-hidden="true" data-tab-indicator>
+			<span class="indicator-labels" data-tab-indicator-labels>
+				{items.map((item) => (
+					<span class="indicator-label" data-tab-label-copy>
+						<span class:list={{ 'full-label': !!item.compactLabel }}>{item.label}</span>
+						{item.compactLabel && <span class="compact-label">{item.compactLabel}</span>}
+					</span>
+				))}
+			</span>
+		</span>
+		{items.map((item) => (
+			<a
+				id={`${prefix}-tab-${item.id}`}
+				href={`#${prefix}-${item.id}`}
+				data-tab
+				aria-label={item.compactLabel ? item.label : undefined}
+				draggable="false"
+			>
+				<span
+					class:list={{ 'full-label': !!item.compactLabel }}
+					aria-hidden={item.compactLabel ? 'true' : undefined}
+				>
+					{item.label}
+				</span>
+				{item.compactLabel && (
+					<span class="compact-label" aria-hidden="true">
+						{item.compactLabel}
+					</span>
+				)}
+			</a>
+		))}
+	</nav>
+	{items.map((item) => (
+		<div class="panel-motion" data-scroll-reveal="panel">
+			<section id={`${prefix}-${item.id}`} class="tab-panel" data-tab-panel>
+				<h3 class="panel-heading">{item.label}</h3>
+				<slot name={item.id} />
+			</section>
+		</div>
+	))}
+</div>
+
+<script>
+	import { initializeTabs } from '@/components/tabs/script/tabs';
+	initializeTabs();
+</script>
+
+<style>
+	@import url('../../styles/tokens/media.css');
+	.tabs {
+		min-inline-size: 0;
+		color: var(--color-inverse-text);
+	}
+	.compact-label {
+		display: none;
+	}
+	.tab-list {
+		position: relative;
+		display: flex;
+		gap: var(--space-1);
+		max-inline-size: 100%;
+		inline-size: max-content;
+		padding: var(--space-1);
+		overflow-x: auto;
+		border: 1px solid var(--color-expertise-border);
+		border-radius: var(--radius-pill);
+		background: var(--color-expertise-background);
+		isolation: isolate;
+	}
+	[data-tab] {
+		position: relative;
+		flex: none;
+		display: grid;
+		place-items: center;
+		min-block-size: 2.75rem;
+		padding: var(--space-2) var(--space-6);
+		border-radius: var(--radius-pill);
+		color: var(--color-inverse-text-muted);
+		font-size: var(--text-action);
+		text-decoration: none;
+		white-space: nowrap;
+	}
+	[data-tab]:focus-visible {
+		outline: none;
+	}
+	[data-tab]:focus-visible::after {
+		content: '';
+		position: absolute;
+		inset: 3px;
+		z-index: 2;
+		border: 2px solid var(--color-inverse-text);
+		border-radius: inherit;
+		pointer-events: none;
+	}
+	[data-tab][aria-selected='true'] {
+		font-weight: var(--font-weight-bold);
+	}
+	[data-tab][aria-selected='true']:focus-visible::after {
+		border-color: var(--color-inverse-action-text);
+	}
+	.indicator {
+		position: absolute;
+		inset-block: var(--space-1);
+		inset-inline-start: 0;
+		z-index: 1;
+		display: none;
+		overflow: hidden;
+		border-radius: var(--radius-pill);
+		background: var(--color-inverse-action-background);
+		pointer-events: none;
+	}
+	[data-enhanced] .indicator {
+		display: block;
+	}
+	.indicator,
+	.indicator-labels {
+		transition: transform var(--motion-duration-normal) var(--motion-easing);
+	}
+	.indicator-labels {
+		position: absolute;
+		inset-block: 0;
+		inset-inline-start: 0;
+		inline-size: 100%;
+		color: var(--color-inverse-action-text);
+	}
+	.indicator-label {
+		position: absolute;
+		inset-block: 0;
+		display: grid;
+		place-items: center;
+		font-size: var(--text-action);
+		white-space: nowrap;
+	}
+	.indicator-label[data-selected] {
+		font-weight: var(--font-weight-bold);
+	}
+	.panel-motion {
+		display: flow-root;
+	}
+	.tab-panel {
+		margin-block-start: var(--space-6);
+		padding: var(--space-5);
+		border: 1px solid var(--color-expertise-border);
+		border-radius: var(--radius-card);
+		background: var(--color-expertise-background);
+		scroll-margin-block: var(--header-clearance) var(--space-6);
+	}
+	.panel-heading {
+		margin-block: 0 var(--space-5);
+	}
+	[data-enhanced] .panel-heading {
+		position: absolute;
+		inline-size: 1px;
+		block-size: 1px;
+		margin: -1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+	[data-enhanced] .tab-panel:not([hidden]) {
+		animation: panel-enter var(--motion-duration-fast) var(--motion-easing);
+	}
+	@keyframes panel-enter {
+		from {
+			opacity: 0.6;
+			transform: translateY(3px);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+	@media (--mobile) {
+		.full-label {
+			display: none;
+		}
+		.compact-label {
+			display: inline;
+		}
+		[data-tab],
+		.indicator-label {
+			font-size: var(--text-technology);
+		}
+		[data-tab] {
+			padding-inline: var(--space-3);
+		}
+	}
+</style>

@@ -85,7 +85,7 @@ export function initializeThemeControls() {
 	render();
 	for (const control of controls) {
 		control.addEventListener('click', () => toggle(control), { signal });
-		control.hidden = false;
+		control.disabled = false;
 	}
 	systemTheme.addEventListener(
 		'change',

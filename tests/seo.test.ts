@@ -3,7 +3,7 @@ import test from 'node:test';
 import { site, isIndexablePath } from '../src/config/site.ts';
 import { buildMetadata, canonicalUrl } from '../src/lib/seo/metadata.ts';
 import { buildStructuredData, serializeStructuredData } from '../src/lib/seo/structured-data.ts';
-import { profile } from '../src/data/profile.ts';
+import { profile } from '../src/content/shared/profile.ts';
 
 test('les canoniques gardent le domaine public et retirent les paramètres de suivi', () => {
 	assert.equal(canonicalUrl('/blog/bonjour?utm_source=test#titre'), `${site.url}/blog/bonjour/`);

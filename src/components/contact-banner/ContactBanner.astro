@@ -1,0 +1,78 @@
+---
+import { ArrowRight } from '@lucide/astro';
+import Button from '@/components/button/Button.astro';
+
+interface Props {
+	title: string;
+	description: string;
+	href: string;
+	actionLabel: string;
+	label?: string;
+	id?: string;
+}
+const { title, description, href, actionLabel, label = 'Contact', id } = Astro.props;
+---
+
+<section class="contact-banner" id={id}>
+	<div class="content" data-scroll-reveal="content">
+		<p class="eyebrow">{label}</p>
+		<h2>{title}</h2>
+		<p>{description}</p>
+	</div>
+	<Button href={href} variant="inverse" class="contact-action" data-scroll-reveal="content">
+		{actionLabel}
+		<span class="contact-icon" slot="icon">
+			<ArrowRight size={30} aria-hidden="true" />
+		</span>
+	</Button>
+</section>
+
+<style>
+	.contact-banner {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: var(--space-6);
+		padding: clamp(1.5rem, 7vw, 6.875rem);
+		border-radius: var(--radius-card);
+		color: var(--color-inverse-text);
+		background: var(--color-section-background);
+		box-shadow: var(--shadow-panel);
+	}
+	.content {
+		min-inline-size: 0;
+		flex: 1 1 24rem;
+		max-inline-size: 46rem;
+	}
+	.eyebrow {
+		font-size: var(--text-small);
+	}
+	h2 {
+		max-inline-size: 15ch;
+		margin-block: var(--space-4) var(--space-5);
+		font-size: var(--text-contact);
+		line-height: var(--line-height-heading);
+	}
+	p {
+		margin: 0;
+		color: var(--color-inverse-contact);
+		font-size: var(--text-lead);
+	}
+	.contact-banner :global(.contact-action) {
+		justify-content: space-between;
+		gap: var(--space-6);
+		padding: var(--space-3) var(--space-3) var(--space-3) var(--space-6);
+		border: 0;
+		border-radius: var(--radius-pill);
+		font-size: var(--text-group);
+	}
+	.contact-icon {
+		display: grid;
+		place-items: center;
+		inline-size: 3rem;
+		block-size: 3rem;
+		border-radius: var(--radius-pill);
+		background: var(--color-icon-accent);
+	}
+</style>

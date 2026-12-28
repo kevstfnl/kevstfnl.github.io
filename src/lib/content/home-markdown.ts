@@ -1,8 +1,9 @@
+import { contact } from '../../content/shared/contact.ts';
 import type { CollectionEntry } from 'astro:content';
-import { home } from '../../data/home.ts';
-import { profile } from '../../data/profile.ts';
-import { expertise } from '../../data/expertise.ts';
-import { education } from '../../data/education.ts';
+import { home } from '../../content/home/page.ts';
+import { profile } from '../../content/shared/profile.ts';
+import { expertise } from '../../content/home/expertise.ts';
+import { education } from '../../content/home/education.ts';
 import { canonicalUrl } from '../seo/metadata.ts';
 import { entryPath } from './entry-path.ts';
 import { markdownText } from './markdown.ts';
@@ -40,9 +41,9 @@ export function serializeHomeMarkdown(projects: readonly CollectionEntry<'projec
 			...education.entries.map(
 				(entry) => `### ${markdownText(entry.title)}\n\n${markdownText(entry.description)}`,
 			),
-			`## ${markdownText(home.contactTitle)}`,
-			markdownText(home.contactDescription),
-			`[${markdownText(home.contactAction)}](mailto:${profile.email})`,
+			`## ${markdownText(contact.title)}`,
+			markdownText(contact.description),
+			`[${markdownText(contact.actionLabel)}](mailto:${profile.email})`,
 			`[GitHub](${profile.github}) · [LinkedIn](${profile.linkedin})`,
 		].join('\n\n') + '\n'
 	);

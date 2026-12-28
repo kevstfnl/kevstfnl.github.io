@@ -7,26 +7,28 @@ Les chemins applicatifs ci-dessous sont relatifs à `src/`.
 | Dossier                | Responsabilité                                                 |
 | ---------------------- | -------------------------------------------------------------- |
 | `config/`              | Paramètres publics et politiques communes                      |
-| `data/`                | Textes courts et données typées, sans markup ni effets de bord |
-| `content/`             | Articles et projets Markdown                                   |
+| `data/`                | Navigation, libellés d’interface et spécimens de l’atelier     |
+| `content/`             | Contenus de pages typés, articles et projets Markdown          |
 | `lib/`                 | Règles pures, requêtes de contenu et métadonnées ; aucun DOM   |
 | `pages/`               | Routes, chargement et composition ; calculs métier extraits    |
 | `layouts/`             | Document HTML et gabarits communs                              |
+| `layouts/partials/`    | Vues spécifiques à une page, regroupées par page               |
 | `components/`          | Vues alimentées par props/slots ; aucune requête de collection |
 | `styles/`              | Tokens et fondations globales                                  |
 | `scripts/` à la racine | Outillage Node, jamais envoyé au navigateur                    |
 
-Flux : `pages → lib + data/content → layouts/components`. `data` et `lib` ne dépendent pas des vues. Conserver les cas simples explicites ; extraire la logique réutilisée ou portant une règle métier.
+Flux : `pages → lib + data/content → layouts/components`. `data`, `content` et `lib` ne dépendent pas des vues. Les partials composent les éléments partagés de `components/` ; les composants partagés ne dépendent pas des partials. Conserver les cas simples explicites ; extraire la logique réutilisée ou portant une règle métier.
 
 Composants/layouts en `PascalCase.astro` ; autres fichiers/dossiers en `kebab-case` ; fonctions/variables en `camelCase`, types en `PascalCase`. Alias `@/` pour le code applicatif, imports relatifs avec `.ts` pour les modules exécutés aussi par Node. Exports nommés, sans barrels systématiques ni dossiers fourre-tout.
 
-Garder markup et CSS scoped ensemble. Ranger une interaction dans `<component-name>/<ComponentName>.astro` et ses contrôleurs dans `<component-name>/script/`, chargés par un script Astro traité. Conserver les familles existantes ; ne créer aucun script ou dossier vide.
+Ranger chaque composant dans `<component-name>/<ComponentName>.astro`, à l’intérieur de sa famille lorsqu’elle existe. Garder markup et CSS scoped ensemble ; placer les contrôleurs associés dans `<component-name>/script/`, chargés par un script Astro traité. Conserver les familles existantes ; ne créer aucun script ou dossier vide.
 
 ## Ressources et chargement
 
 - Build statique sans adaptateur serveur. GitHub Pages ne fournit ni actions, ni middleware, ni backend de formulaire ; conserver les liens fonctionnels tant qu’aucun service n’est choisi.
 - Scripts ciblés et traités par Astro ; éviter un bundle global initialisant toutes les pages. `is:inline` exige une raison précise, car il contourne le traitement du bundler.
 - Images éditoriales et polices locales dans `assets/` ; `public/` pour les fichiers servis tels quels. Utiliser `astro:assets`, réserver les dimensions, fournir `alt` et `sizes` adaptés. Lazy loading sous la ligne de flottaison, jamais pour l’image LCP.
+- `Image.astro` enveloppe le `Picture` natif : une source importée produit AVIF, WebP et le repli adapté au format d’origine ; `formats` et `fallbackFormat` restent configurables. Fournir `widths` et `sizes` selon l’emplacement. Pour des fichiers déjà préparés, passer `src` comme repli et `sources` comme liste de `{ srcset, type, sizes?, media? }`, avec `width` et `height` obligatoires. Les URL sont servies telles quelles, sans optimisation au build. `priority` réserve le chargement immédiat à une image critique. Sans `src`, les dimensions réservent l’encart et `alt` devient sa légende visible. Avec `skeleton`, le chargement d’une source existante ou remplacée est couvert par un squelette ; ses règles d’animation sont définies dans le [guide des mouvements](motion.md). Le chargement terminé, l’erreur et la déconnexion retirent l’effet. Sans JS, l’image native reste visible. Le composant indépendant `components/skeleton/Skeleton.astro` accepte les attributs HTML usuels et hérite du rayon de son contenant ; ses dimensions et sa couleur de fond se règlent en CSS (`--skeleton-background`). Le masquer avec `hidden` termine l’attente sans supprimer la place réservée par le contenant.
 - WOFF2 locales limitées avec repli système ; préserver le choix `font-display: optional` pour éviter un remplacement tardif. Précharger uniquement les graisses critiques, avec les mêmes URL Vite que le CSS. Conserver les licences.
 - Icônes par imports nommés de `@lucide/astro`, SVG statique sans runtime ni catalogue complet. Identifiants SVG uniques par instance.
 - Aucun framework client, routeur SPA ou bibliothèque UI/animation sans nécessité et mesure. Ne pas importer de secrets dans les scripts navigateur, `PUBLIC_*` ou `data/`.

@@ -1,0 +1,134 @@
+---
+import SectionTab from '@/components/section-tab/SectionTab.astro';
+
+interface Props {
+	id: string;
+	label: string;
+	tone?: 'dark' | 'light';
+	underlay?: 'page' | 'dark' | 'light';
+	followingSurface?: 'page' | 'dark' | 'light';
+	tabAlign?: 'start' | 'center' | 'end';
+	tabPosition?: 'top' | 'bottom';
+	spacious?: boolean;
+}
+const {
+	id,
+	label,
+	tone = 'dark',
+	underlay = 'page',
+	followingSurface = tone === 'light' ? 'dark' : 'page',
+	tabAlign = 'start',
+	tabPosition = 'top',
+	spacious = false,
+} = Astro.props;
+---
+
+<section
+	id={id}
+	aria-labelledby={`${id}-title`}
+	class:list={[
+		'home-section',
+		tone,
+		`underlay-${underlay}`,
+		`following-${followingSurface}`,
+		{ spacious, 'inset-tab': tabPosition === 'bottom' },
+	]}
+>
+	<div class:list={['raccord', { bottom: tabPosition === 'bottom' }]}>
+		<div class:list={['tab-row', tabAlign]}>
+			<SectionTab
+				href={`#${id}`}
+				tone={tabPosition === 'bottom' ? 'light' : tone}
+				position={tabPosition}
+				motion={
+					tabAlign === 'center' ? 'from-surface' : tabAlign === 'end' ? 'from-end' : 'from-start'
+				}
+			>
+				{label}
+			</SectionTab>
+		</div>
+	</div>
+	<div class="section-surface">
+		<div class="section-content">
+			<slot />
+		</div>
+	</div>
+</section>
+
+<style>
+	@import url('../../styles/tokens/media.css');
+	.home-section {
+		--section-before: var(--color-background);
+		--section-after: var(--color-background);
+
+		min-inline-size: 0;
+		/* Les deux aplats ne deviennent visibles que dans les coins arrondis. */
+		background: linear-gradient(var(--section-before) 50%, var(--section-after) 50%);
+	}
+	.dark {
+		--section-surface: var(--color-section-background);
+		color: var(--color-inverse-text);
+	}
+	.light {
+		--section-surface: var(--color-projects-background);
+		color: var(--color-text);
+	}
+	.section-surface {
+		border-start-start-radius: var(--radius-section);
+		border-start-end-radius: var(--radius-section);
+		background: var(--section-surface);
+	}
+	.light .section-surface {
+		border-radius: var(--radius-section-projects);
+	}
+	.inset-tab .section-surface {
+		border-radius: 0 0 var(--radius-section) var(--radius-section);
+	}
+	.raccord {
+		background: var(--section-before);
+	}
+	.underlay-dark {
+		--section-before: var(--color-section-background);
+	}
+	.underlay-light {
+		--section-before: var(--color-projects-background);
+	}
+	.following-dark {
+		--section-after: var(--color-section-background);
+	}
+	.following-light {
+		--section-after: var(--color-projects-background);
+	}
+	.bottom {
+		background: var(--section-surface);
+	}
+	.tab-row,
+	.section-content {
+		inline-size: min(
+			calc(100% - 2 * var(--page-gutter) - 2 * var(--content-inset)),
+			var(--container-width)
+		);
+		margin-inline: auto;
+	}
+	.tab-row {
+		display: flex;
+		justify-content: var(--tab-align, start);
+
+		@media (--mobile) {
+			justify-content: center;
+		}
+	}
+	.center {
+		--tab-align: center;
+	}
+	.end {
+		--tab-align: end;
+	}
+	.section-content {
+		min-inline-size: 0;
+		padding-block: var(--space-section);
+	}
+	.spacious .section-content {
+		padding-block: var(--space-section-spacious);
+	}
+</style>

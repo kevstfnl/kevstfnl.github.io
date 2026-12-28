@@ -4,8 +4,7 @@ export default {
 	ci: {
 		collect: {
 			staticDistDir: './dist',
-			// Ajouter ici les pages représentatives après intégration des maquettes.
-			url: ['http://localhost/'],
+			url: ['http://localhost/', 'http://localhost/biographie/'],
 			numberOfRuns: 3,
 			settings: {
 				chromeFlags: '--headless --disable-dev-shm-usage',

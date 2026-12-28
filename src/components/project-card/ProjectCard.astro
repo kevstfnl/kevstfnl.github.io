@@ -1,0 +1,121 @@
+---
+import { ArrowRight } from '@lucide/astro';
+import Image from '@/components/image/Image.astro';
+import type { ImageMetadata } from 'astro';
+import Badge from '@/components/badge/Badge.astro';
+import { interfaceText } from '@/data/interface';
+
+interface Props {
+	title: string;
+	description: string;
+	href: string;
+	technologies?: readonly string[];
+	headingLevel?: 'h2' | 'h3';
+	cover?: { src: ImageMetadata; alt: string };
+}
+const {
+	title,
+	description,
+	href,
+	technologies = [],
+	headingLevel: Heading = 'h3',
+	cover,
+} = Astro.props;
+---
+
+<article class="project-card">
+	{cover && (
+		<div class="preview">
+			<Image
+				src={cover.src}
+				alt={cover.alt}
+				widths={[480, 800, 1120]}
+				sizes="(min-width: 75rem) 550px, (min-width: 48rem) 45vw, 90vw"
+				loading="lazy"
+				decoding="async"
+			/>
+		</div>
+	)}
+	<div class="content">
+		<Heading>{title}</Heading>
+		<p>{description}</p>
+		{technologies.length > 0 && (
+			<ul aria-label="Technologies">
+				{technologies.map((technology) => (
+					<li>
+						<Badge>{technology}</Badge>
+					</li>
+				))}
+			</ul>
+		)}
+		<a href={href} aria-label={`${interfaceText.projectLink} : ${title}`}>
+			{interfaceText.projectLink}
+			<ArrowRight size={18} aria-hidden="true" />
+		</a>
+	</div>
+</article>
+
+<style>
+	.project-card {
+		display: grid;
+		align-content: start;
+		gap: var(--space-4);
+		min-inline-size: 0;
+		padding: var(--space-4);
+		border: 1px solid var(--color-card-border);
+		border-radius: var(--radius-card);
+		background: var(--color-card-background);
+		box-shadow: var(--shadow-card);
+	}
+	.preview {
+		overflow: hidden;
+		border-radius: var(--radius-card);
+	}
+	.preview :global(img) {
+		inline-size: 100%;
+		aspect-ratio: 2 / 1;
+		object-fit: cover;
+	}
+	.content {
+		display: grid;
+		gap: var(--space-3);
+		padding: var(--space-2);
+	}
+	h2,
+	h3,
+	p {
+		margin: 0;
+	}
+	h2,
+	h3 {
+		font-size: var(--text-project);
+		line-height: 1.2;
+	}
+	p {
+		color: var(--color-text-muted);
+		font-size: var(--text-description);
+	}
+	ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	a {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-2);
+		justify-self: start;
+		min-block-size: 2.75rem;
+		font-weight: var(--font-weight-bold);
+		text-decoration: none;
+	}
+	a :global(svg) {
+		transition: transform var(--motion-duration-fast);
+	}
+	a:where(:hover, :focus-visible) :global(svg) {
+		transform: translateX(3px);
+	}
+</style>

@@ -1,9 +1,21 @@
-import { profile } from '@/data/profile';
+import { profile } from '@/content/shared/profile';
 
 export interface NavigationItem {
 	label: string;
 	href: string;
 }
+
+export const navigation = {
+	label: 'Navigation principale',
+	openLabel: 'Ouvrir le menu de navigation',
+	closeLabel: 'Fermer le menu de navigation',
+	contactLabel: 'Contact',
+	links: [
+		{ label: 'Accueil', href: '/' },
+		{ label: 'Biographie', href: '/biographie/' },
+		{ label: 'Projets', href: '/#projets' },
+	] satisfies NavigationItem[],
+};
 
 export const footer = {
 	description: 'Développement web · Frontend et backend',
@@ -12,6 +24,7 @@ export const footer = {
 	socialLabel: 'Réseaux sociaux',
 	navigation: [
 		{ label: 'Accueil', href: '/' },
+		{ label: 'Biographie', href: '/biographie/' },
 		{ label: 'Expertise', href: '/#expertise' },
 		{ label: 'Projets', href: '/#projets' },
 		{ label: 'Parcours', href: '/#parcours' },

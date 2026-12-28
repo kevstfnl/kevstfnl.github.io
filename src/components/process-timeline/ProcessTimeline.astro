@@ -1,0 +1,84 @@
+---
+import { ChevronRight } from '@lucide/astro';
+import type { ExpertiseStep } from '@/content/home/expertise';
+
+interface Props {
+	steps: readonly ExpertiseStep[];
+}
+const { steps } = Astro.props;
+---
+
+<ol class="process-timeline">
+	{steps.map((step, index) => (
+		<li>
+			<div class="marker" aria-hidden="true">
+				<span>{String(index + 1).padStart(2, '0')}</span>
+				<span class="connector">
+					<ChevronRight size={22} />
+				</span>
+			</div>
+			<h4>{step.title}</h4>
+			<p>{step.description}</p>
+		</li>
+	))}
+</ol>
+
+<style>
+	@import url('../../styles/tokens/media.css');
+	.process-timeline {
+		display: grid;
+		gap: var(--space-6);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	li {
+		min-inline-size: 0;
+	}
+	.marker {
+		display: flex;
+		align-items: center;
+		gap: var(--space-4);
+		color: var(--color-inverse-text-muted);
+		font-size: var(--text-step);
+	}
+	.connector {
+		display: none;
+	}
+	h4 {
+		margin-block: var(--space-5) var(--space-3);
+		font-size: var(--text-step-title);
+		line-height: 1.35;
+	}
+	p {
+		margin: 0;
+		color: var(--color-inverse-text-muted);
+		font-size: var(--text-step);
+		line-height: 1.4375;
+	}
+	@media (--tablet-up) {
+		.process-timeline {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	@media (--desktop) {
+		.process-timeline {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+		.connector {
+			display: flex;
+			flex: 1;
+			align-items: center;
+			gap: var(--space-4);
+			color: var(--color-timeline-border);
+		}
+		.connector::before {
+			content: '';
+			flex: 1;
+			border-block-start: 1px solid currentColor;
+		}
+		li:last-child .connector {
+			visibility: hidden;
+		}
+	}
+</style>

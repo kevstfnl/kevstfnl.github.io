@@ -1,8 +1,8 @@
 ---
-import { Image } from 'astro:assets';
+import Image from '@/components/image/Image.astro';
 import type { CollectionEntry } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { profile } from '@/data/profile';
+import { profile } from '@/content/shared/profile';
 
 interface Props {
 	entry: CollectionEntry<'articles' | 'projects'>;

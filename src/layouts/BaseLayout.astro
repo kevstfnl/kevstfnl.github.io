@@ -1,14 +1,14 @@
 ---
 import Seo from '@/components/seo/Seo.astro';
-import SkipLink from '@/components/navigation/SkipLink.astro';
+import SkipLink from '@/components/navigation/skip-link/SkipLink.astro';
 import { site } from '@/config/site';
 import type { PageMetadata } from '@/lib/seo/metadata';
 import '@/styles/global.css';
 import { initializeTheme, themeStorageKey } from '@/components/theme-control/script/preference';
 import SiteHeader from '@/components/navigation/site-header/SiteHeader.astro';
-import SiteFooter from '@/components/navigation/SiteFooter.astro';
+import SiteFooter from '@/components/navigation/site-footer/SiteFooter.astro';
 import { footer } from '@/data/navigation';
-import { profile } from '@/data/profile';
+import { profile } from '@/content/shared/profile';
 import regularFont from '@/assets/fonts/nunito-sans-latin-400-normal.woff2?url';
 import boldFont from '@/assets/fonts/nunito-sans-latin-700-normal.woff2?url';
 

@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import type { CollectionEntry } from 'astro:content';
-import { profile } from '../src/data/profile.ts';
-import { home } from '../src/data/home.ts';
-import { education } from '../src/data/education.ts';
-import { expertise } from '../src/data/expertise.ts';
+import { profile } from '../src/content/shared/profile.ts';
+import { home } from '../src/content/home/page.ts';
+import { education } from '../src/content/home/education.ts';
+import { expertise } from '../src/content/home/expertise.ts';
 import { site } from '../src/config/site.ts';
 import {
 	markdownUrl,
@@ -12,6 +12,8 @@ import {
 	serializeLlmsIndex,
 } from '../src/lib/content/markdown.ts';
 import { serializeHomeMarkdown } from '../src/lib/content/home-markdown.ts';
+import { serializeBiographyMarkdown } from '../src/lib/content/biography-markdown.ts';
+import { biography } from '../src/content/biography/page.ts';
 
 const project: CollectionEntry<'projects'> = {
 	id: 'projet-verifiable',
@@ -84,4 +86,21 @@ test('l’accueil Markdown reprend les données visibles sans inventer de projet
 	assert.ok(!populated.includes(home.projects.emptyMessage));
 	assert.ok(populated.includes(`(${site.url}/projets/${project.id}/)`));
 	assert.ok(populated.includes(project.data.description));
+});
+
+test('la biographie Markdown conserve tout le récit et reste liée à sa page HTML', () => {
+	const markdown = serializeBiographyMarkdown();
+	assert.ok(markdown.startsWith(`# ${biography.title}\n`));
+	assert.ok(markdown.includes(`Source : ${site.url}/biographie/`));
+	assert.ok(markdown.includes(biography.description));
+	for (const section of biography.sections) {
+		assert.ok(markdown.includes(`## ${section.title}`));
+		for (const block of section.blocks) {
+			if ('title' in block && block.title) assert.ok(markdown.includes(`### ${block.title}`));
+			for (const paragraph of block.paragraphs) assert.ok(markdown.includes(paragraph));
+		}
+	}
+	assert.ok(serializeLlmsIndex([], []).includes(`(${site.url}/biographie/index.md)`));
+	assert.ok(!markdown.includes('Publié le'));
+	assert.ok(!markdown.includes('Mis à jour le'));
 });

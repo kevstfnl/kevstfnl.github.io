@@ -1,5 +1,5 @@
 import { site, isIndexablePath } from '../../config/site.ts';
-import { profile } from '../../data/profile.ts';
+import { profile } from '../../content/shared/profile.ts';
 
 export interface SocialImage {
 	url: string;

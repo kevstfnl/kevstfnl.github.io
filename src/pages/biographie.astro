@@ -1,0 +1,48 @@
+---
+import { contact } from '@/content/shared/contact';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import BiographyHero from '@/layouts/partials/biography/biography-hero/BiographyHero.astro';
+import BiographySection from '@/layouts/partials/biography/biography-section/BiographySection.astro';
+import ContactBanner from '@/components/contact-banner/ContactBanner.astro';
+import { biography } from '@/content/biography/page';
+import { profile } from '@/content/shared/profile';
+import '@/styles/motion/scroll-reveal.css';
+---
+
+<BaseLayout title={biography.label} description={biography.description} contentWidth="full">
+	<div class="page-frame">
+		<BiographyHero {...biography} />
+	</div>
+	<div class="sections">
+		{biography.sections.map((section, index) => (
+			<BiographySection
+				{...section}
+				tone={index % 2 === 0 ? 'dark' : 'light'}
+				first={index === 0}
+				last={index === biography.sections.length - 1}
+			/>
+		))}
+	</div>
+	<div class="contact-frame page-frame">
+		<ContactBanner
+			id="contact"
+			title={contact.title}
+			description={contact.description}
+			href={`mailto:${profile.email}`}
+			actionLabel={contact.actionLabel}
+		/>
+	</div>
+</BaseLayout>
+
+<style>
+	.page-frame {
+		inline-size: min(calc(100% - 2 * var(--page-gutter)), var(--page-width));
+		margin-inline: auto;
+	}
+	.sections {
+		margin-block-start: var(--space-7);
+	}
+	.contact-frame {
+		margin-block-start: var(--space-section);
+	}
+</style>

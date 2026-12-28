@@ -41,6 +41,9 @@
 	--color-header-background: light-dark(#faf9f7, #222427); /* Surface/Header translucide */
 	--color-header-border: light-dark(#fff, #777a80); /* Bordure/Header translucide */
 	--color-menu-background: light-dark(#faf9f7, #191b1d); /* Surface/Menu mobile translucide */
+	--color-skeleton-highlight: color-mix(in srgb, currentcolor 16%, transparent);
+	--color-navigation-hover: color-mix(in srgb, var(--color-text) 6%, transparent);
+	--color-navigation-active: color-mix(in srgb, var(--color-text) 12%, transparent);
 	--color-link: var(--color-text);
 	--color-focus: var(--color-action-background);
 	--color-field-border: var(--color-status);

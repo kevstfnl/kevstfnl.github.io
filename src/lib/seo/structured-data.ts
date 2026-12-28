@@ -1,5 +1,5 @@
 import { site } from '../../config/site.ts';
-import { profile } from '../../data/profile.ts';
+import { profile } from '../../content/shared/profile.ts';
 import type { buildMetadata } from './metadata.ts';
 
 export function buildStructuredData(page: ReturnType<typeof buildMetadata>) {
