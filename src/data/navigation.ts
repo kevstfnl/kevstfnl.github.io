@@ -13,7 +13,8 @@ export const navigation = {
 	links: [
 		{ label: 'Accueil', href: '/' },
 		{ label: 'Biographie', href: '/biographie/' },
-		{ label: 'Projets', href: '/#projets' },
+		{ label: 'Actualités', href: '/blog/' },
+		{ label: 'Projets', href: '/projets/' },
 	] satisfies NavigationItem[],
 };
 
@@ -25,8 +26,9 @@ export const footer = {
 	navigation: [
 		{ label: 'Accueil', href: '/' },
 		{ label: 'Biographie', href: '/biographie/' },
+		{ label: 'Actualités', href: '/blog/' },
 		{ label: 'Expertise', href: '/#expertise' },
-		{ label: 'Projets', href: '/#projets' },
+		{ label: 'Projets', href: '/projets/' },
 		{ label: 'Parcours', href: '/#parcours' },
 		{ label: 'Contact', href: '/#contact' },
 	] satisfies NavigationItem[],

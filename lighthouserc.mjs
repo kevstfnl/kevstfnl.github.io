@@ -4,7 +4,12 @@ export default {
 	ci: {
 		collect: {
 			staticDistDir: './dist',
-			url: ['http://localhost/', 'http://localhost/biographie/'],
+			url: [
+				'http://localhost/',
+				'http://localhost/biographie/',
+				'http://localhost/blog/',
+				'http://localhost/projets/',
+			],
 			numberOfRuns: 3,
 			settings: {
 				chromeFlags: '--headless --disable-dev-shm-usage',

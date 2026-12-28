@@ -14,6 +14,9 @@ import {
 import { serializeHomeMarkdown } from '../src/lib/content/home-markdown.ts';
 import { serializeBiographyMarkdown } from '../src/lib/content/biography-markdown.ts';
 import { biography } from '../src/content/biography/page.ts';
+import { blog } from '../src/content/blog/page.ts';
+import { projectsPage } from '../src/content/projects/page.ts';
+import { serializeCollectionMarkdown } from '../src/lib/content/collection-markdown.ts';
 
 const project: CollectionEntry<'projects'> = {
 	id: 'projet-verifiable',
@@ -103,4 +106,29 @@ test('la biographie Markdown conserve tout le récit et reste liée à sa page H
 	assert.ok(serializeLlmsIndex([], []).includes(`(${site.url}/biographie/index.md)`));
 	assert.ok(!markdown.includes('Publié le'));
 	assert.ok(!markdown.includes('Mis à jour le'));
+});
+
+test('les index Markdown décrivent l’état vide et gardent les liens des futures publications', () => {
+	for (const [collection, page, pathname] of [
+		['articles', blog, '/blog/'],
+		['projects', projectsPage, '/projets/'],
+	] as const) {
+		const empty = serializeCollectionMarkdown(collection, []);
+		assert.ok(empty.startsWith(`# ${page.title}\n`));
+		assert.ok(empty.includes(`Source : ${site.url}${pathname}`));
+		assert.ok(empty.includes(page.emptyState.title));
+		assert.ok(empty.includes(page.emptyState.description));
+		assert.ok(empty.includes(new URL(page.emptyState.href, site.url).href));
+		assert.ok(serializeLlmsIndex([], []).includes(`(${site.url}${pathname}index.md)`));
+	}
+	const populated = serializeCollectionMarkdown('projects', [project]);
+	assert.ok(!populated.includes(projectsPage.emptyState.title));
+	assert.ok(populated.includes(`[Un projet \\[documenté\\]](${site.url}/projets/${project.id}/)`));
+	assert.ok(populated.includes(project.data.description));
+	assert.ok(!populated.includes(project.body ?? ''));
+	assert.ok(populated.includes('TypeScript'));
+	const article: CollectionEntry<'articles'> = { ...project, collection: 'articles' };
+	const articles = serializeCollectionMarkdown('articles', [article]);
+	assert.ok(articles.includes(`(${site.url}/blog/${article.id}/)`));
+	assert.ok(articles.includes(article.data.publishedAt.toISOString()));
 });

@@ -1,0 +1,23 @@
+---
+import CollectionLayout from '@/layouts/CollectionLayout.astro';
+import ProjectCard from '@/components/project-card/ProjectCard.astro';
+import { projectsPage } from '@/content/projects/page';
+import { getPublishedEntries } from '@/lib/content/queries';
+import { entryPath } from '@/lib/content/entry-path';
+
+const projects = await getPublishedEntries('projects');
+---
+
+<CollectionLayout page={projectsPage} collection="projects" hasEntries={projects.length > 0}>
+	{projects.map((entry) => (
+		<div data-scroll-reveal="panel">
+			<ProjectCard
+				title={entry.data.title}
+				description={entry.data.description}
+				href={entryPath('projects', entry.id)}
+				technologies={entry.data.tags}
+				cover={entry.data.cover}
+			/>
+		</div>
+	))}
+</CollectionLayout>

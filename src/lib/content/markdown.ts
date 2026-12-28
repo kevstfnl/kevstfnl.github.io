@@ -1,6 +1,8 @@
 import type { CollectionEntry } from 'astro:content';
 import { profile } from '../../content/shared/profile.ts';
 import { biography } from '../../content/biography/page.ts';
+import { blog } from '../../content/blog/page.ts';
+import { projectsPage } from '../../content/projects/page.ts';
 import { canonicalUrl } from '../seo/metadata.ts';
 import { entryPath } from './entry-path.ts';
 
@@ -57,6 +59,8 @@ export function serializeLlmsIndex(
 			'## Portfolio',
 			`- [Accueil](${markdownUrl('/')}): présentation, compétences, projets, parcours et contact.`,
 			`- [${markdownText(biography.label)}](${markdownUrl('/biographie/')}): ${markdownText(biography.title)}.`,
+			`- [${markdownText(blog.title)}](${markdownUrl('/blog/')}): ${markdownText(blog.description)}`,
+			`- [${markdownText(projectsPage.title)}](${markdownUrl('/projets/')}): ${markdownText(projectsPage.description)}`,
 			...sections,
 		].join('\n\n') + '\n'
 	);
