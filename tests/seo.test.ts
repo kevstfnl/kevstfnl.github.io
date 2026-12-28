@@ -3,6 +3,7 @@ import test from 'node:test';
 import { site, isIndexablePath } from '../src/config/site.ts';
 import { buildMetadata, canonicalUrl } from '../src/lib/seo/metadata.ts';
 import { buildStructuredData, serializeStructuredData } from '../src/lib/seo/structured-data.ts';
+import { profile } from '../src/data/profile.ts';
 
 test('les canoniques gardent le domaine public et retirent les paramètres de suivi', () => {
 	assert.equal(canonicalUrl('/blog/bonjour?utm_source=test#titre'), `${site.url}/blog/bonjour/`);
@@ -42,4 +43,27 @@ test('les données structurées éditoriales résistent à une fermeture de scri
 		graph['@graph'].find((node) => node['@type'] === 'BlogPosting')?.datePublished,
 		'2026-01-01T00:00:00.000Z',
 	);
+});
+
+test('les pages et articles partagent une identité d’auteur stable et une langue explicite', () => {
+	const graph = buildStructuredData(
+		buildMetadata(
+			{
+				title: 'Un article vérifiable',
+				description: 'Une description éditoriale.',
+				article: { publishedAt: new Date('2026-01-01') },
+			},
+			'/blog/verifiable/',
+		),
+	)['@graph'];
+	const person = graph.find((node) => node['@type'] === 'Person');
+	const page = graph.find((node) => node['@type'] === 'WebPage');
+	const article = graph.find((node) => node['@type'] === 'BlogPosting');
+	assert.ok(person && page && article);
+	assert.equal(person.name, profile.name);
+	assert.deepEqual(page.author, { '@id': person['@id'] });
+	assert.deepEqual(article.author, page.author);
+	assert.deepEqual(page.mainEntity, { '@id': article['@id'] });
+	assert.deepEqual(article.mainEntityOfPage, { '@id': page['@id'] });
+	assert.equal(article.inLanguage, site.language);
 });

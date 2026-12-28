@@ -14,6 +14,7 @@ export function buildStructuredData(page: ReturnType<typeof buildMetadata>) {
 			name: profile.name,
 			url: homeUrl,
 			jobTitle: profile.role,
+			description: profile.description,
 			sameAs: [profile.github, profile.linkedin],
 		},
 		{
@@ -33,6 +34,8 @@ export function buildStructuredData(page: ReturnType<typeof buildMetadata>) {
 			inLanguage: site.language,
 			isPartOf: { '@id': websiteId },
 			about: { '@id': personId },
+			author: { '@id': personId },
+			...(page.article ? { mainEntity: { '@id': `${page.canonical}#article` } } : {}),
 		},
 	];
 	if (page.article) {
@@ -42,6 +45,8 @@ export function buildStructuredData(page: ReturnType<typeof buildMetadata>) {
 			headline: page.title,
 			description: page.description,
 			author: { '@id': personId },
+			publisher: { '@id': personId },
+			inLanguage: site.language,
 			mainEntityOfPage: { '@id': pageId },
 			datePublished: page.article.publishedAt.toISOString(),
 			dateModified: (page.article.updatedAt ?? page.article.publishedAt).toISOString(),

@@ -8,3 +8,7 @@ export async function getPublishedEntries<C extends CollectionKey>(collection: C
 		.filter(({ data }) => isPublished(data, now))
 		.sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime());
 }
+
+export async function getFeaturedProjects() {
+	return (await getPublishedEntries('projects')).slice(0, 2);
+}

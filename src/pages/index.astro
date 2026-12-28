@@ -11,11 +11,11 @@ import { profile } from '@/data/profile';
 import { home } from '@/data/home';
 import { expertise } from '@/data/expertise';
 import { education } from '@/data/education';
-import { getPublishedEntries } from '@/lib/content/queries';
+import { getFeaturedProjects } from '@/lib/content/queries';
 import { entryPath } from '@/lib/content/entry-path';
 import '@/styles/motion/scroll-reveal.css';
 
-const projects = (await getPublishedEntries('projects')).slice(0, 2);
+const projects = await getFeaturedProjects();
 ---
 
 <BaseLayout title={profile.name} description={profile.description} contentWidth="full">

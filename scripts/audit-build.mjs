@@ -4,6 +4,8 @@ import path from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { parseHTML } from 'linkedom';
 import { site, isIndexablePath } from '../src/config/site.ts';
+import { markdownUrl, markdownText } from '../src/lib/content/markdown.ts';
+import { profile } from '../src/data/profile.ts';
 
 const root = path.resolve('dist');
 
@@ -37,6 +39,7 @@ const htmlFiles = files.filter((file) => file.endsWith('.html'));
 assert.ok(htmlFiles.length > 0, 'Le build doit contenir au moins une page HTML.');
 const titles = new Set();
 const indexableUrls = [];
+const expectedMarkdownFiles = new Set();
 const documents = new Map();
 const inlineSources = { '.css': new Set(), '.js': new Set() };
 
@@ -81,6 +84,36 @@ for (const file of htmlFiles) {
 		`${label} : indexation incohérente.`,
 	);
 	if (!robots.includes('noindex')) indexableUrls.push(canonical);
+	const markdownLink = document.querySelector('link[rel="alternate"][type="text/markdown"]');
+	const agentIndex = document.querySelector('link[rel="describedby"]');
+	if (isIndexablePath(url.pathname)) {
+		assert.equal(
+			markdownLink?.getAttribute('href'),
+			markdownUrl(canonical),
+			`${label} : version Markdown non annoncée.`,
+		);
+		assert.equal(
+			agentIndex?.getAttribute('href'),
+			'/llms.txt',
+			`${label} : index d’agents non annoncé.`,
+		);
+		const markdownFile = fileForUrl(new URL(markdownUrl(canonical)));
+		expectedMarkdownFiles.add(markdownFile);
+		const markdown = await readFile(markdownFile, 'utf8');
+		assert.ok(
+			markdown.includes(`Source : ${canonical}`),
+			`${label} : source Markdown incohérente.`,
+		);
+		assert.ok(
+			markdown.includes(`# ${markdownText(document.querySelector('h1').textContent.trim())}`),
+			`${label} : titre Markdown incohérent.`,
+		);
+	} else {
+		assert.ok(
+			!markdownLink && !agentIndex,
+			`${label} : découverte d’agents sur une page non indexable.`,
+		);
+	}
 	assert.equal(
 		document.querySelector('meta[property="og:url"]')?.getAttribute('content'),
 		canonical,
@@ -89,7 +122,22 @@ for (const file of htmlFiles) {
 	assert.equal(new Set(ids).size, ids.length, `${label} : identifiant HTML dupliqué.`);
 	const structuredData = document.querySelectorAll('script[type="application/ld+json"]');
 	assert.ok(structuredData.length, `${label} : JSON-LD manquant.`);
-	for (const script of structuredData) JSON.parse(script.textContent);
+	for (const script of structuredData) {
+		const graph = JSON.parse(script.textContent)['@graph'];
+		const article = graph.find((node) => node['@type'] === 'BlogPosting');
+		if (article) {
+			assert.equal(
+				document.querySelector('a[rel="author"]')?.textContent.trim(),
+				profile.name,
+				`${label} : auteur non visible.`,
+			);
+			const dates = [...document.querySelectorAll('time[datetime]')].map((time) =>
+				time.getAttribute('datetime'),
+			);
+			assert.ok(dates.includes(article.datePublished), `${label} : publication non visible.`);
+			assert.ok(dates.includes(article.dateModified), `${label} : mise à jour non visible.`);
+		}
+	}
 	for (const image of document.querySelectorAll('img')) {
 		assert.ok(image.hasAttribute('alt'), `${label} : image sans alternative.`);
 		assert.ok(
@@ -148,6 +196,28 @@ for (const [extension, limit] of [
 
 const robots = await readFile(path.join(root, 'robots.txt'), 'utf8');
 assert.ok(robots.includes('Allow: /'), 'robots.txt doit permettre la lecture des noindex.');
+assert.deepEqual(
+	new Set(files.filter((file) => file.endsWith('.md'))),
+	expectedMarkdownFiles,
+	'Les versions Markdown doivent correspondre exactement aux pages indexables.',
+);
+const agentIndexFile = path.join(root, 'llms.txt');
+if (site.indexable) {
+	const agentIndex = await readFile(agentIndexFile, 'utf8');
+	for (const url of indexableUrls) {
+		assert.ok(agentIndex.includes(`(${markdownUrl(url)})`), `${url} absente de l’index d’agents.`);
+	}
+	for (const match of agentIndex.matchAll(/\]\((https?:\/\/[^)]+)\)/g)) {
+		const url = new URL(match[1]);
+		assert.equal(url.origin, new URL(site.url).origin, 'Index d’agents : domaine inattendu.');
+		await access(fileForUrl(url));
+	}
+} else {
+	assert.ok(
+		!files.includes(agentIndexFile),
+		'Le site provisoire ne doit pas exposer d’index d’agents.',
+	);
+}
 const sitemapFiles = files.filter((file) => /sitemap.*\.xml$/.test(file));
 if (site.indexable) {
 	assert.ok(robots.includes(`Sitemap: ${site.url}/sitemap-index.xml`));
@@ -160,5 +230,5 @@ if (site.indexable) {
 	assert.ok(!robots.includes('Sitemap:'), 'Sitemap annoncé alors que l’indexation est désactivée.');
 }
 console.log(
-	`${htmlFiles.length} pages vérifiées : SEO, liens locaux, structure accessible et budgets.`,
+	`${htmlFiles.length} pages vérifiées : SEO/GEO, liens locaux, structure accessible et budgets.`,
 );

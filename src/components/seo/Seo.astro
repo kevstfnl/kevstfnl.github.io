@@ -3,6 +3,7 @@ import { site } from '@/config/site';
 import { profile } from '@/data/profile';
 import { buildMetadata, type PageMetadata } from '@/lib/seo/metadata';
 import { buildStructuredData, serializeStructuredData } from '@/lib/seo/structured-data';
+import { markdownUrl } from '@/lib/content/markdown';
 
 type Props = PageMetadata;
 const page = buildMetadata(Astro.props, Astro.url.pathname);
@@ -20,6 +21,12 @@ const page = buildMetadata(Astro.props, Astro.url.pathname);
 <link rel="canonical" href={page.canonical} />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 {site.indexable && <link rel="sitemap" href="/sitemap-index.xml" />}
+{page.indexable && (
+	<>
+		<link rel="alternate" type="text/markdown" href={markdownUrl(page.canonical)} />
+		<link rel="describedby" type="text/plain" href="/llms.txt" />
+	</>
+)}
 <meta property="og:type" content={page.article ? 'article' : 'website'} />
 <meta property="og:locale" content={site.locale} />
 <meta property="og:site_name" content={profile.name} />
