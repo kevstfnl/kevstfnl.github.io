@@ -26,7 +26,7 @@
 	--space-section: clamp(3rem, 7vw, 7rem);
 	--space-section-spacious: clamp(4rem, 10vw, 10rem);
 	--control-size: 3.25rem;
-	--header-space: 7.625rem;
+	--header-space: 7rem;
 	--header-clearance: 6.5rem;
 
 	@media (--compact) {

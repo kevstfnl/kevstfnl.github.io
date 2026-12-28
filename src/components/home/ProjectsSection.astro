@@ -1,5 +1,5 @@
 ---
-import { ArrowUpRight } from '@lucide/astro';
+import { ArrowRight } from '@lucide/astro';
 import HomeSection from '@/components/home/HomeSection.astro';
 import Button from '@/components/ui/Button.astro';
 
@@ -39,7 +39,7 @@ const {
 			<p>{emptyMessage}</p>
 			<Button href={fallbackHref} variant="secondary">
 				{fallbackLabel}
-				<ArrowUpRight slot="icon" size={18} aria-hidden="true" />
+				<ArrowRight slot="icon" size={20} aria-hidden="true" />
 			</Button>
 		</div>
 	)}

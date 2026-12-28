@@ -32,7 +32,9 @@ const {
 				href={`#${id}`}
 				tone={tabPosition === 'bottom' ? 'light' : tone}
 				position={tabPosition}
-				motion={tabAlign === 'end' ? 'from-end' : 'from-start'}
+				motion={
+					tabAlign === 'center' ? 'from-surface' : tabAlign === 'end' ? 'from-end' : 'from-start'
+				}
 			>
 				{label}
 			</SectionTab>

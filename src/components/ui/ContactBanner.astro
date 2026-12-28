@@ -1,5 +1,6 @@
 ---
-import { ArrowUpRight } from '@lucide/astro';
+import { ArrowRight } from '@lucide/astro';
+import Button from '@/components/ui/Button.astro';
 
 interface Props {
 	title: string;
@@ -18,12 +19,12 @@ const { title, description, href, actionLabel, label = 'Contact', id } = Astro.p
 		<h2>{title}</h2>
 		<p>{description}</p>
 	</div>
-	<a href={href} data-scroll-reveal="content">
+	<Button href={href} variant="inverse" class="contact-action" data-scroll-reveal="content">
 		{actionLabel}
-		<span>
-			<ArrowUpRight size={28} aria-hidden="true" />
+		<span class="contact-icon" slot="icon">
+			<ArrowRight size={30} aria-hidden="true" />
 		</span>
-	</a>
+	</Button>
 </section>
 
 <style>
@@ -58,33 +59,20 @@ const { title, description, href, actionLabel, label = 'Contact', id } = Astro.p
 		color: var(--color-inverse-contact);
 		font-size: var(--text-lead);
 	}
-	a {
-		display: inline-flex;
-		align-items: center;
+	.contact-banner :global(.contact-action) {
 		justify-content: space-between;
 		gap: var(--space-6);
-		min-block-size: var(--control-size);
 		padding: var(--space-3) var(--space-3) var(--space-3) var(--space-6);
+		border: 0;
 		border-radius: var(--radius-pill);
-		color: var(--color-inverse-action-text);
-		background: var(--color-inverse-action-background);
 		font-size: var(--text-group);
-		font-weight: var(--font-weight-bold);
-		text-decoration: none;
 	}
-	a span {
+	.contact-icon {
 		display: grid;
 		place-items: center;
 		inline-size: 3rem;
 		block-size: 3rem;
 		border-radius: var(--radius-pill);
 		background: var(--color-icon-accent);
-		transition: transform var(--motion-duration-fast) var(--motion-easing);
-	}
-	a:where(:hover, :focus-visible) span {
-		transform: rotate(12deg);
-	}
-	a:focus-visible {
-		outline-color: var(--color-inverse-text);
 	}
 </style>

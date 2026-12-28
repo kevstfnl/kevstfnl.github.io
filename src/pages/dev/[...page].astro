@@ -14,7 +14,7 @@ import ArticleCard from '@/components/ui/ArticleCard.astro';
 import ContactBanner from '@/components/ui/ContactBanner.astro';
 import StatusBanner from '@/components/ui/StatusBanner.astro';
 import Avatar from '@/components/avatar/Avatar.astro';
-import { ArrowUpRight } from '@lucide/astro';
+import { ArrowRight } from '@lucide/astro';
 import { designSystem } from '@/data/design-system';
 import { home } from '@/data/home';
 import { profile } from '@/data/profile';
@@ -31,9 +31,9 @@ export function getStaticPaths() {
 		<section>
 			<h2>Actions et étiquettes</h2>
 			<div class="row">
-				<Button href={profile.github}>Action principale<ArrowUpRight
+				<Button href={profile.github}>Action principale<ArrowRight
 						slot="icon"
-						size={18}
+						size={20}
 						aria-hidden="true"
 					/>
 				</Button>

@@ -44,6 +44,24 @@
 	--color-link: var(--color-text);
 	--color-focus: var(--color-action-background);
 	--color-field-border: var(--color-status);
+
+	/* États des actions dérivés de la palette. */
+	--color-action-hover-background: color-mix(
+		in srgb,
+		var(--color-action-background) 86%,
+		var(--color-action-text)
+	);
+	--color-secondary-hover-background: color-mix(in srgb, var(--color-text) 8%, transparent);
+	--color-inverse-action-hover-background: color-mix(
+		in srgb,
+		var(--color-inverse-action-background) 86%,
+		var(--color-inverse-action-text)
+	);
+	--color-inverse-secondary-hover-background: color-mix(
+		in srgb,
+		var(--color-inverse-text) 12%,
+		transparent
+	);
 	--color-header-glass: light-dark(
 		color-mix(in srgb, var(--color-header-background) 60%, transparent),
 		color-mix(in srgb, var(--color-header-background) 68%, transparent)

@@ -12,18 +12,34 @@ const { href, variant = 'primary', class: className, ...attributes } = Astro.pro
 
 {href !== undefined ? (
 	<a href={href} class:list={['button', variant, className]} {...attributes}>
-		<slot />
-		<slot name="icon" />
+		<span class="button-label">
+			<slot />
+		</span>
+		{Astro.slots.has('icon') && (
+			<span class="button-icon">
+				<slot name="icon" />
+			</span>
+		)}
 	</a>
 ) : (
 	<button type="button" class:list={['button', variant, className]} {...attributes}>
-		<slot />
-		<slot name="icon" />
+		<span class="button-label">
+			<slot />
+		</span>
+		{Astro.slots.has('icon') && (
+			<span class="button-icon">
+				<slot name="icon" />
+			</span>
+		)}
 	</button>
 )}
 
 <style>
 	.button {
+		--button-fill-offset: 100%;
+		--button-fill-opacity: 0;
+
+		position: relative;
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
@@ -32,45 +48,101 @@ const { href, variant = 'primary', class: className, ...attributes } = Astro.pro
 		padding: var(--space-3) var(--space-6);
 		border: 1px solid transparent;
 		border-radius: var(--radius-action);
+		overflow: hidden;
+		isolation: isolate;
 		font-size: var(--text-nav-emphasis);
 		font-weight: var(--font-weight-bold);
 		line-height: 1.4;
 		text-align: center;
 		text-decoration: none;
-		transition:
-			transform var(--motion-duration-fast) var(--motion-easing),
-			opacity var(--motion-duration-fast);
 
-		&:where(:hover, :focus-visible) {
-			transform: translateY(-2px);
+		&::before {
+			content: '';
+			position: absolute;
+			inset: 0;
+			z-index: -1;
+			border-radius: inherit;
+			background: var(--button-hover-background);
+			opacity: var(--button-fill-opacity);
+			pointer-events: none;
+		}
+
+		&:focus-visible,
+		&:not(:disabled):active {
+			--button-fill-offset: 0%;
+			--button-fill-opacity: 1;
 		}
 
 		&:disabled {
 			cursor: not-allowed;
 			opacity: 0.5;
-			transform: none;
 		}
 	}
+	.button-label {
+		min-inline-size: 0;
+	}
+	.button-icon {
+		display: inline-flex;
+		flex: none;
+	}
 	.primary {
+		--button-hover-background: var(--color-action-hover-background);
+
 		color: var(--color-action-text);
 		background: var(--color-action-background);
 	}
 	.secondary {
+		--button-hover-background: var(--color-secondary-hover-background);
+
 		color: var(--color-text);
 		border-color: var(--color-card-border);
 		background: transparent;
 	}
 	.inverse {
+		--button-hover-background: var(--color-inverse-action-hover-background);
+
 		color: var(--color-inverse-action-text);
 		border-color: var(--color-inverse-action-border);
 		background: var(--color-inverse-action-background);
 	}
 	.inverse-secondary {
+		--button-hover-background: var(--color-inverse-secondary-hover-background);
+
 		color: var(--color-inverse-text);
 		border-color: var(--color-secondary-border);
 		background: transparent;
 	}
 	:where(.inverse, .inverse-secondary):focus-visible {
 		outline-color: var(--color-inverse-text);
+	}
+	@media (hover: hover) and (pointer: fine) {
+		.button:not(:disabled):hover {
+			--button-fill-offset: 0%;
+			--button-fill-opacity: 1;
+		}
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.button {
+			transition: translate var(--motion-duration-fast) var(--motion-easing);
+		}
+		.button::before {
+			opacity: 1;
+			transform: translateY(var(--button-fill-offset));
+			transition: transform var(--motion-duration-normal) var(--motion-easing);
+		}
+		.button:focus-visible::before {
+			transition: none;
+		}
+		.button-icon {
+			transition: transform var(--motion-duration-fast) var(--motion-easing);
+		}
+		.button:not(:disabled):active:not(:focus-visible) {
+			translate: 0 1px;
+		}
+		@media (hover: hover) and (pointer: fine) {
+			.button:not(:disabled):hover:not(:focus-visible) .button-icon {
+				transform: translateX(3px);
+			}
+		}
 	}
 </style>

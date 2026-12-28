@@ -3,12 +3,12 @@ interface Props {
 	href: string;
 	tone?: 'dark' | 'light' | 'footer';
 	position?: 'top' | 'bottom';
-	motion?: 'from-start' | 'from-end' | 'none';
+	motion?: 'from-start' | 'from-end' | 'from-surface' | 'none';
 }
 const { href, tone = 'dark', position = 'top', motion = 'from-start' } = Astro.props;
 ---
 
-<div class="tab-track">
+<div class:list={['tab-track', { 'from-surface': motion === 'from-surface' }]}>
 	<a href={href} class:list={['section-tab', tone, position, motion]} draggable="false">
 		<svg
 			class="tab-shape"
@@ -30,6 +30,11 @@ const { href, tone = 'dark', position = 'top', motion = 'from-start' } = Astro.p
 	.tab-track {
 		flex: none;
 		inline-size: min(100%, 17.5rem);
+
+		&.from-surface {
+			overflow: clip;
+			overflow-clip-margin: 1px;
+		}
 	}
 	.section-tab {
 		--tab-travel: clamp(
@@ -54,6 +59,15 @@ const { href, tone = 'dark', position = 'top', motion = 'from-start' } = Astro.p
 
 		&.from-end {
 			--tab-offset-x: var(--tab-travel);
+		}
+
+		&.from-surface {
+			--tab-offset-x: 0px;
+			--tab-offset-y: 100%;
+
+			&.bottom {
+				--tab-offset-y: -100%;
+			}
 		}
 	}
 	.tab-shape {
