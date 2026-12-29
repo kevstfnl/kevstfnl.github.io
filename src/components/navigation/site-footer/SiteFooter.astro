@@ -2,6 +2,7 @@
 import { ArrowUp, ArrowUpRight } from '@lucide/astro';
 import SectionTab from '@/components/section-tab/SectionTab.astro';
 import type { NavigationItem } from '@/data/navigation';
+import { currentNavigationIndex } from '@/lib/navigation/current-link';
 
 interface Props {
 	name: string;
@@ -25,6 +26,7 @@ const {
 	legalLink,
 	year,
 } = Astro.props;
+const selected = currentNavigationIndex(navigation, Astro.url.pathname);
 ---
 
 <footer class="site-footer">
@@ -44,9 +46,9 @@ const {
 				<nav aria-label={`${navigationLabel} — pied de page`}>
 					<h2>{navigationLabel}</h2>
 					<ul>
-						{navigation.map(({ label, href }) => (
+						{navigation.map(({ label, href }, index) => (
 							<li>
-								<a href={href} aria-current={href === Astro.url.pathname ? 'page' : undefined}>
+								<a href={href} aria-current={index === selected ? 'page' : undefined}>
 									{label}
 								</a>
 							</li>

@@ -3,6 +3,7 @@ export function currentNavigationIndex(
 	pathname: string,
 	hash = '',
 ): number {
-	const anchorIndex = hash ? items.findIndex((item) => item.href === `${pathname}${hash}`) : -1;
-	return anchorIndex >= 0 ? anchorIndex : items.findIndex((item) => item.href === pathname);
+	const pagePath = pathname.endsWith('/') ? pathname : `${pathname}/`;
+	const anchorIndex = hash ? items.findIndex((item) => item.href === `${pagePath}${hash}`) : -1;
+	return anchorIndex >= 0 ? anchorIndex : items.findIndex((item) => item.href === pagePath);
 }

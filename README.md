@@ -13,18 +13,19 @@ rtk proxy pnpm dev
 
 Le serveur démarre en arrière-plan sur `http://localhost:4321` (port suivant si occupé). Gestion : `pnpm dev:status`, `pnpm dev:logs`, `pnpm dev:stop`. L’atelier `/dev/composants/` est réservé au développement et exclu du build. Aucun secret n’est nécessaire au développement ou au build.
 
-| Commande pnpm             | Fonction                                         |
-| ------------------------- | ------------------------------------------------ |
-| `format` / `format:check` | Formatage / vérification Oxfmt                   |
-| `lint`                    | Oxlint, ESLint Astro et Stylelint                |
-| `check`                   | TypeScript et diagnostics Astro                  |
-| `test`                    | Tests des règles métier                          |
-| `build` / `preview`       | Build statique dans `dist/` / prévisualisation   |
-| `audit:build`             | HTML généré, liens, SEO et budgets               |
-| `validate`                | Formatage, lint, typage, tests, build et audit   |
-| `audit:lighthouse`        | Trois mesures mobiles et assertions sur le build |
+| Commande pnpm             | Fonction                                                  |
+| ------------------------- | --------------------------------------------------------- |
+| `format` / `format:check` | Formatage / vérification Oxfmt                            |
+| `lint`                    | Oxlint, ESLint Astro et Stylelint                         |
+| `check`                   | TypeScript et diagnostics Astro                           |
+| `test`                    | Tests des règles métier                                   |
+| `build` / `preview`       | Build statique dans `dist/` / prévisualisation            |
+| `audit:build`             | HTML généré, liens, SEO et budgets                        |
+| `audit:publication`       | Build indexable isolé avec article, projet et couvertures |
+| `validate`                | Formatage, lint, typage, tests, build et audits           |
+| `audit:lighthouse`        | Trois mesures mobiles et assertions sur le build          |
 
-Lighthouse nécessite Chrome/Chromium (`CHROME_PATH` si non détecté). Les rapports restent dans `reports/lighthouse/`, hors Git et sans envoi externe.
+Lighthouse nécessite Chrome/Chromium (`CHROME_PATH` si non détecté). Les rapports restent dans `reports/lighthouse/`, hors Git et sans envoi externe. Il couvre aussi une fiche par collection dès que des entrées existent dans le build. Le contrôle de publication crée puis supprime une copie temporaire indexable ; ses contenus de test et ses réglages ne modifient jamais le site livré.
 
 ## Livraison
 

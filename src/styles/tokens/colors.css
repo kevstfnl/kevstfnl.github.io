@@ -27,10 +27,8 @@
 	--color-card-background: light-dark(#fbfaf8, #27292d); /* Surface/Carte projet */
 	--color-card-border: light-dark(#ddd8d2, #3b3d42); /* Bordure/Carte projet */
 	--color-inverse-contact: light-dark(#d8d3cd, #d4d4d5); /* Texte sur anthracite/Contact */
-	--color-inverse-border: light-dark(#faf9f7, #f8f3ee); /* Action sur anthracite/Bordure claire */
 	--color-footer-background: light-dark(#efedea, #1d1f22); /* Surface/Footer */
 	--color-separator: light-dark(#d6d1cb, #383a3f); /* Bordure/Séparateur */
-	--color-theme-moon: light-dark(#242321, #f2eee9); /* Icône de thème/Lune */
 	--color-theme-sun: light-dark(#242321, #f2eee9); /* Icône de thème/Soleil */
 	--color-section-background: light-dark(#2c2b29, #27292c); /* Surface/Section anthracite */
 	--color-hero-background: light-dark(#35312e, #303032); /* Surface/Introduction */
@@ -39,7 +37,6 @@
 	--color-technology-background: light-dark(#3d3b38, #36393e); /* Surface/Technologies */
 	--color-timeline-border: light-dark(#746e66, #63666b); /* Bordure/Fil de la frise */
 	--color-header-background: light-dark(#faf9f7, #222427); /* Surface/Header translucide */
-	--color-header-border: light-dark(#fff, #777a80); /* Bordure/Header translucide */
 	--color-menu-background: light-dark(#faf9f7, #191b1d); /* Surface/Menu mobile translucide */
 	--color-skeleton-highlight: color-mix(in srgb, currentcolor 16%, transparent);
 	--color-navigation-hover: color-mix(in srgb, var(--color-text) 6%, transparent);

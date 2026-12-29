@@ -9,7 +9,9 @@ Objectif : rendre le contenu public découvrable, compréhensible et attribuable
 - Garder des URL et ancres publiques stables, des canoniques et un maillage réel. Autoriser les robots de recherche ; le wildcard de `robots.txt` les couvre déjà. Recherche, récupération à la demande et entraînement sont des usages distincts : une citation ne nécessite pas d’autoriser l’entraînement.
 - Générer les versions `/index.md` et `/chemin/index.md` depuis les mêmes données que les pages ; les annoncer par `rel="alternate"`. `/llms.txt`, annoncé par `rel="describedby"`, indexe ces versions. Cette convention émergente facilite la lecture de certains agents ; Google ne l’utilise pas comme signal de classement.
 - Appliquer la même politique de publication à toutes les représentations. Pendant `site.indexable: false`, ne générer ni index d’agents ni Markdown public : GitHub Pages ne transmet pas les en-têtes `noindex` des endpoints statiques.
-- Vérifier au build les liens de découverte, l’attribution et la correspondance HTML/Markdown ; exclure brouillons, dates futures et pages non indexables. Tester aussi le mode indexable avec des entrées temporaires.
+- Vérifier au build les liens de découverte, l’attribution et la correspondance HTML/Markdown ; exclure brouillons, dates futures et pages non indexables. `audit:publication`, inclus dans `validate`, teste aussi le mode indexable avec des entrées temporaires et leurs couvertures.
+
+Lighthouse vérifie explicitement l’arbre d’accessibilité des agents et la cohérence des noms accessibles. Le contrôle `llms-txt` est exigé une fois le site indexable. La catégorie expérimentale Agentic Browsing affiche un ratio de contrôles, pas une note GEO sur 100 ; WebMCP n’est pertinent que pour de vraies actions exposées par le site. Voir la [documentation Chrome](https://developer.chrome.com/docs/lighthouse/agentic-browsing/scoring).
 
 ## Limites du périmètre
 

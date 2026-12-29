@@ -65,10 +65,6 @@ const projects = await getFeaturedProjects();
 </BaseLayout>
 
 <style>
-	.page-frame {
-		inline-size: min(calc(100% - 2 * var(--page-gutter)), var(--page-width));
-		margin-inline: auto;
-	}
 	.introduction {
 		display: grid;
 		grid-template-rows: auto auto;
@@ -110,8 +106,5 @@ const projects = await getFeaturedProjects();
 	}
 	.main-sections {
 		margin-block-start: var(--hero-section-gap);
-	}
-	.contact-frame {
-		margin-block-start: var(--space-section);
 	}
 </style>

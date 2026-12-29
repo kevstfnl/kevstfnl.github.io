@@ -8,7 +8,7 @@ interface Props {
 const { href, tone = 'dark', position = 'top', motion = 'from-start' } = Astro.props;
 ---
 
-<div class:list={['tab-track', { 'from-surface': motion === 'from-surface' }]}>
+<section-tab class:list={['tab-track', { 'from-surface': motion === 'from-surface' }]}>
 	<a href={href} class:list={['section-tab', tone, position, motion]} draggable="false">
 		<svg
 			class="tab-shape"
@@ -23,11 +23,17 @@ const { href, tone = 'dark', position = 'top', motion = 'from-start' } = Astro.p
 			<slot />
 		</span>
 	</a>
-</div>
+</section-tab>
+
+<script>
+	import { SectionTab } from './script/section-tab';
+	if (!customElements.get('section-tab')) customElements.define('section-tab', SectionTab);
+</script>
 
 <style>
 	@import url('../../styles/tokens/media.css');
 	.tab-track {
+		display: block;
 		flex: none;
 		inline-size: min(100%, 17.5rem);
 

@@ -56,10 +56,6 @@ const { page, collection, hasEntries } = Astro.props;
 
 <style>
 	@import url('../styles/tokens/media.css');
-	.page-frame {
-		inline-size: min(calc(100% - 2 * var(--page-gutter)), var(--page-width));
-		margin-inline: auto;
-	}
 	.collection-section {
 		margin-block-start: var(--hero-section-gap);
 	}
@@ -91,9 +87,6 @@ const { page, collection, hasEntries } = Astro.props;
 		margin: 0;
 		color: var(--color-text-muted);
 		font-size: var(--text-description);
-	}
-	.contact-frame {
-		margin-block-start: var(--space-section);
 	}
 	@media (--tablet-up) {
 		.projects {

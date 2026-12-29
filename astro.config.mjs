@@ -11,7 +11,7 @@ const browserTargets = ['chrome111', 'edge111', 'firefox114', 'safari16.4'];
 export default defineConfig({
 	site: site.url,
 	output: 'static',
-	trailingSlash: 'always',
+	trailingSlash: 'ignore',
 	build: { format: 'directory' },
 	compressHTML: true,
 	vite: {
@@ -23,6 +23,9 @@ export default defineConfig({
 			},
 		},
 		build: {
+			// Mettre en cache les styles partagés sans multiplier les petites feuilles externes.
+			assetsInlineLimit: (filePath, content) =>
+				filePath.endsWith('.css') ? content.byteLength < 2048 : undefined,
 			target: browserTargets,
 			cssTarget: browserTargets,
 			minify: 'oxc',

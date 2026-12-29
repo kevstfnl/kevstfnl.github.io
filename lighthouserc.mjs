@@ -1,4 +1,16 @@
+import { existsSync, readdirSync } from 'node:fs';
 import { site } from './src/config/site.ts';
+
+// Une page de chaque collection dès qu’un contenu est présent dans le build.
+const editorialUrls = ['blog', 'projets'].flatMap((collection) => {
+	const directory = new URL(`./dist/${collection}/`, import.meta.url);
+	if (!existsSync(directory)) return [];
+	return readdirSync(directory, { withFileTypes: true })
+		.filter((entry) => entry.isDirectory())
+		.sort((first, second) => first.name.localeCompare(second.name))
+		.slice(0, 1)
+		.map((entry) => `http://localhost/${collection}/${entry.name}/`);
+});
 
 export default {
 	ci: {
@@ -9,6 +21,7 @@ export default {
 				'http://localhost/biographie/',
 				'http://localhost/blog/',
 				'http://localhost/projets/',
+				...editorialUrls,
 			],
 			numberOfRuns: 3,
 			settings: {
@@ -20,10 +33,13 @@ export default {
 		},
 		assert: {
 			assertions: {
-				'categories:performance': ['error', { minScore: 0.95, aggregationMethod: 'median' }],
+				'categories:performance': ['error', { minScore: 1, aggregationMethod: 'median' }],
 				'categories:accessibility': ['error', { minScore: 1 }],
-				'categories:best-practices': ['error', { minScore: 0.95 }],
+				'categories:best-practices': ['error', { minScore: 1 }],
 				'categories:seo': ['error', { minScore: 1 }],
+				'agent-accessibility-tree': ['error', { minScore: 1 }],
+				'label-content-name-mismatch': ['error', { minScore: 1 }],
+				...(site.indexable ? { 'llms-txt': ['error', { minScore: 1 }] } : {}),
 				'largest-contentful-paint': [
 					'error',
 					{ maxNumericValue: 2500, aggregationMethod: 'median' },

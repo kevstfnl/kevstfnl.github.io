@@ -22,7 +22,7 @@ const {
 	<h2 id={`${id}-title`} data-scroll-reveal="title">
 		{title}
 	</h2>
-	<Tabs label={tabsLabel} items={tabs}>
+	<Tabs id={`${id}-tabs`} label={tabsLabel} items={tabs}>
 		<ProcessTimeline slot="jobs" steps={steps} />
 		<TechnologyGrid slot="languages" groups={languageGroups} />
 		<TechnologyGrid slot="tools" groups={toolGroups} />

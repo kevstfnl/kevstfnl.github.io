@@ -4,6 +4,7 @@ import HeroBanner from '@/components/hero-banner/HeroBanner.astro';
 import type { CollectionEntry } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { profile } from '@/content/shared/profile';
+import { formatEditorialDate } from '@/lib/content/format-date';
 
 interface Props {
 	entry: CollectionEntry<'articles' | 'projects'>;
@@ -12,10 +13,6 @@ interface Props {
 
 const { entry, kind } = Astro.props;
 const { title, description, cover, publishedAt, updatedAt } = entry.data;
-const dateFormatter = new Intl.DateTimeFormat('fr-FR', {
-	dateStyle: 'long',
-	timeZone: 'UTC',
-});
 ---
 
 <BaseLayout
@@ -45,12 +42,12 @@ const dateFormatter = new Intl.DateTimeFormat('fr-FR', {
 				</p>
 				<p>
 					Publié le{' '}
-					<time datetime={publishedAt.toISOString()}>{dateFormatter.format(publishedAt)}</time>
+					<time datetime={publishedAt.toISOString()}>{formatEditorialDate(publishedAt)}</time>
 					{updatedAt && (
 						<>
 							{' '}
 							· Mis à jour le{' '}
-							<time datetime={updatedAt.toISOString()}>{dateFormatter.format(updatedAt)}</time>
+							<time datetime={updatedAt.toISOString()}>{formatEditorialDate(updatedAt)}</time>
 						</>
 					)}
 				</p>

@@ -26,6 +26,7 @@ Ranger chaque composant dans `<component-name>/<ComponentName>.astro`, à l’in
 ## Ressources et chargement
 
 - Build statique sans adaptateur serveur. GitHub Pages ne fournit ni actions, ni middleware, ni backend de formulaire ; conserver les liens fonctionnels tant qu’aucun service n’est choisi.
+- Le routage local accepte les URL avec ou sans slash final pour afficher la 404 personnalisée dans les deux cas. Les liens internes et les canoniques gardent leur slash final ; le build en répertoires et `404.html` sont servis par GitHub Pages, qui décide des redirections en production.
 - Scripts ciblés et traités par Astro ; éviter un bundle global initialisant toutes les pages. `is:inline` exige une raison précise, car il contourne le traitement du bundler.
 - Images éditoriales et polices locales dans `assets/` ; `public/` pour les fichiers servis tels quels. Utiliser `astro:assets`, réserver les dimensions, fournir `alt` et `sizes` adaptés. Lazy loading sous la ligne de flottaison, jamais pour l’image LCP.
 - `Image.astro` enveloppe le `Picture` natif : une source importée produit AVIF, WebP et le repli adapté au format d’origine ; `formats` et `fallbackFormat` restent configurables. Fournir `widths` et `sizes` selon l’emplacement. Pour des fichiers déjà préparés, passer `src` comme repli et `sources` comme liste de `{ srcset, type, sizes?, media? }`, avec `width` et `height` obligatoires. Les URL sont servies telles quelles, sans optimisation au build. `priority` réserve le chargement immédiat à une image critique. Sans `src`, les dimensions réservent l’encart et `alt` devient sa légende visible. Avec `skeleton`, le chargement d’une source existante ou remplacée est couvert par un squelette ; ses règles d’animation sont définies dans le [guide des mouvements](motion.md). Le chargement terminé, l’erreur et la déconnexion retirent l’effet. Sans JS, l’image native reste visible. Le composant indépendant `components/skeleton/Skeleton.astro` accepte les attributs HTML usuels et hérite du rayon de son contenant ; ses dimensions et sa couleur de fond se règlent en CSS (`--skeleton-background`). Le masquer avec `hidden` termine l’attente sans supprimer la place réservée par le contenant.
@@ -35,15 +36,15 @@ Ranger chaque composant dans `<component-name>/<ComponentName>.astro`, à l’in
 
 ## Performance et contrôles
 
-| Mesure                     | Limite                                                              |
-| -------------------------- | ------------------------------------------------------------------- |
-| JS de tout le build, gzip  | ≤ 30 Kio                                                            |
-| CSS de tout le build, gzip | ≤ 20 Kio                                                            |
-| HTML par page, gzip        | ≤ 30 Kio                                                            |
-| Lighthouse mobile          | Performance ≥ 95, accessibilité 100, bonnes pratiques ≥ 95, SEO 100 |
-| Laboratoire                | LCP ≤ 2,5 s ; CLS ≤ 0,1 ; TBT ≤ 200 ms                              |
-| Terrain                    | INP ≤ 200 ms                                                        |
+| Mesure                     | Limite                                                                      |
+| -------------------------- | --------------------------------------------------------------------------- |
+| JS de tout le build, gzip  | ≤ 30 Kio                                                                    |
+| CSS de tout le build, gzip | ≤ 20 Kio                                                                    |
+| HTML par page, gzip        | ≤ 30 Kio                                                                    |
+| Lighthouse mobile          | Performance 100 (médiane), accessibilité 100, bonnes pratiques 100, SEO 100 |
+| Laboratoire                | LCP ≤ 2,5 s ; CLS ≤ 0,1 ; TBT ≤ 200 ms                                      |
+| Terrain                    | INP ≤ 200 ms                                                                |
 
 Les budgets incluent les blocs inline dédupliqués ; ils ne représentent pas le transfert réel par route. Toute hausse exige un coût chiffré et un bénéfice utilisateur. TBT et INP sont distincts. Le score SEO provisoire ne prouve pas l’indexabilité (voir [SEO](seo.md)).
 
-Conserver le pipeline Astro/Vite existant, sans minificateur supplémentaire. Les configurations définissent les versions et cibles navigateur. Stylelint couvre le CSS global ; les styles scoped passent par Astro, le formatage et la revue. Ajouter les routes représentatives à `lighthouserc.mjs` lorsqu’elles sont créées.
+Conserver le pipeline Astro/Vite existant, sans minificateur supplémentaire. Les configurations définissent les versions et cibles navigateur. Le seuil d’inlining CSS permet de mettre en cache les feuilles partagées tout en gardant les petites règles dans le HTML ; il laisse le comportement des scripts et autres ressources à Astro/Vite. Stylelint couvre le CSS global ; les styles scoped passent par Astro, le formatage et la revue. Lighthouse sélectionne une fiche de chaque collection présente dans le build ; ajouter les autres nouvelles familles de routes à `lighthouserc.mjs`.

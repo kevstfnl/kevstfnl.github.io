@@ -19,6 +19,15 @@ main {
 	padding-block: var(--space-section);
 }
 
+.page-frame {
+	inline-size: min(calc(100% - 2 * var(--page-gutter)), var(--page-width));
+	margin-inline: auto;
+}
+
+.contact-frame {
+	margin-block-start: var(--space-section);
+}
+
 h1 {
 	font-size: var(--text-hero);
 	line-height: var(--line-height-heading);

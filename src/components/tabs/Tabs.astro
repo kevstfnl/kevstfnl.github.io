@@ -1,15 +1,13 @@
 ---
-import { randomUUID } from 'node:crypto';
-
 interface Props {
+	id: string;
 	label: string;
 	items: readonly { id: string; label: string; compactLabel?: string }[];
 }
-const { label, items } = Astro.props;
-const prefix = `tabs-${randomUUID()}`;
+const { id, label, items } = Astro.props;
 ---
 
-<div class="tabs" data-tabs>
+<div id={id} class="tabs" data-tabs>
 	<nav class="tab-list" aria-label={label} data-tab-list>
 		<span class="indicator" aria-hidden="true" data-tab-indicator>
 			<span class="indicator-labels" data-tab-indicator-labels>
@@ -23,10 +21,16 @@ const prefix = `tabs-${randomUUID()}`;
 		</span>
 		{items.map((item) => (
 			<a
-				id={`${prefix}-tab-${item.id}`}
-				href={`#${prefix}-${item.id}`}
+				id={`${id}-tab-${item.id}`}
+				href={`#${id}-${item.id}`}
 				data-tab
-				aria-label={item.compactLabel ? item.label : undefined}
+				aria-label={
+					item.compactLabel
+						? item.label.includes(item.compactLabel)
+							? item.label
+							: `${item.compactLabel} — ${item.label}`
+						: undefined
+				}
 				draggable="false"
 			>
 				<span
@@ -45,7 +49,7 @@ const prefix = `tabs-${randomUUID()}`;
 	</nav>
 	{items.map((item) => (
 		<div class="panel-motion" data-scroll-reveal="panel">
-			<section id={`${prefix}-${item.id}`} class="tab-panel" data-tab-panel>
+			<section id={`${id}-${item.id}`} class="tab-panel" data-tab-panel>
 				<h3 class="panel-heading">{item.label}</h3>
 				<slot name={item.id} />
 			</section>

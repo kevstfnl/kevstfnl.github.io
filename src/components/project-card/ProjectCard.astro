@@ -1,5 +1,5 @@
 ---
-import { ArrowRight } from '@lucide/astro';
+import CardLink from '@/components/card-link/CardLink.astro';
 import Image from '@/components/image/Image.astro';
 import type { ImageMetadata } from 'astro';
 import Badge from '@/components/badge/Badge.astro';
@@ -50,10 +50,7 @@ const {
 				))}
 			</ul>
 		)}
-		<a href={href} aria-label={`${interfaceText.projectLink} : ${title}`}>
-			{interfaceText.projectLink}
-			<ArrowRight size={18} aria-hidden="true" />
-		</a>
+		<CardLink href={href} label={interfaceText.projectLink} title={title} />
 	</div>
 </article>
 
@@ -104,20 +101,5 @@ const {
 		margin: 0;
 		padding: 0;
 		list-style: none;
-	}
-	a {
-		display: inline-flex;
-		align-items: center;
-		gap: var(--space-2);
-		justify-self: start;
-		min-block-size: 2.75rem;
-		font-weight: var(--font-weight-bold);
-		text-decoration: none;
-	}
-	a :global(svg) {
-		transition: transform var(--motion-duration-fast);
-	}
-	a:where(:hover, :focus-visible) :global(svg) {
-		transform: translateX(3px);
 	}
 </style>
