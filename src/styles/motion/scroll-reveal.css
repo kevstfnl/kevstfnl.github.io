@@ -40,7 +40,8 @@
 
 		/* Une commande au clavier reste immédiatement lisible et immobile. */
 		[data-scroll-reveal]:focus-within,
-		[data-tabs]:not([data-enhanced]) > [data-scroll-reveal='panel'] {
+		[data-tab-panel][inert] [data-scroll-reveal],
+		[data-tab-panel]:focus-within [data-scroll-reveal] {
 			animation: none;
 		}
 	}

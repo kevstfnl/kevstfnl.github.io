@@ -1,5 +1,4 @@
 ---
-import { ChevronRight } from '@lucide/astro';
 import type { ExpertiseStep } from '@/content/home/expertise';
 
 interface Props {
@@ -10,15 +9,14 @@ const { steps } = Astro.props;
 
 <ol class="process-timeline">
 	{steps.map((step, index) => (
-		<li>
-			<div class="marker" aria-hidden="true">
-				<span>{String(index + 1).padStart(2, '0')}</span>
-				<span class="connector">
-					<ChevronRight size={22} />
-				</span>
+		<li data-scroll-reveal="panel">
+			<span class="marker" aria-hidden="true">
+				{String(index + 1).padStart(2, '0')}
+			</span>
+			<div>
+				<h4>{step.title}</h4>
+				<p>{step.description}</p>
 			</div>
-			<h4>{step.title}</h4>
-			<p>{step.description}</p>
 		</li>
 	))}
 </ol>
@@ -27,26 +25,28 @@ const { steps } = Astro.props;
 	@import url('../../styles/tokens/media.css');
 	.process-timeline {
 		display: grid;
-		gap: var(--space-6);
+		gap: var(--space-4);
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
 	li {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-5);
 		min-inline-size: 0;
+		padding: var(--space-5);
+		border: 1px solid var(--color-expertise-border);
+		border-radius: var(--radius-card);
+		background: var(--color-expertise-background);
 	}
 	.marker {
-		display: flex;
-		align-items: center;
-		gap: var(--space-4);
 		color: var(--color-inverse-text-muted);
 		font-size: var(--text-step);
-	}
-	.connector {
-		display: none;
+		font-variant-numeric: tabular-nums;
 	}
 	h4 {
-		margin-block: var(--space-5) var(--space-3);
+		margin-block: 0 var(--space-3);
 		font-size: var(--text-step-title);
 		line-height: 1.35;
 	}
@@ -63,22 +63,14 @@ const { steps } = Astro.props;
 	}
 	@media (--desktop) {
 		.process-timeline {
-			grid-template-columns: repeat(4, minmax(0, 1fr));
+			grid-template-columns: repeat(12, minmax(0, 1fr));
 		}
-		.connector {
-			display: flex;
-			flex: 1;
-			align-items: center;
-			gap: var(--space-4);
-			color: var(--color-timeline-border);
+		li {
+			grid-column: span 5;
 		}
-		.connector::before {
-			content: '';
-			flex: 1;
-			border-block-start: 1px solid currentColor;
-		}
-		li:last-child .connector {
-			visibility: hidden;
+		li:nth-child(4n + 1),
+		li:nth-child(4n) {
+			grid-column: span 7;
 		}
 	}
 </style>

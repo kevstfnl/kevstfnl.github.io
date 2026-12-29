@@ -55,7 +55,11 @@ export function initializeTabs() {
 				tab.setAttribute('aria-selected', String(selected));
 				tab.tabIndex = selected ? 0 : -1;
 				const panel = panels[tabIndex];
-				if (panel) panel.hidden = !selected;
+				if (panel) {
+					panel.inert = !selected;
+					panel.setAttribute('aria-hidden', String(!selected));
+					panel.tabIndex = selected ? 0 : -1;
+				}
 			}
 			moveIndicator();
 			if (focus) tabs[selectedIndex]?.focus({ preventScroll: true });
@@ -69,7 +73,6 @@ export function initializeTabs() {
 			tab.setAttribute('aria-controls', panel.id);
 			panel.setAttribute('role', 'tabpanel');
 			panel.setAttribute('aria-labelledby', tab.id);
-			panel.tabIndex = 0;
 			tab.addEventListener(
 				'click',
 				(event) => {

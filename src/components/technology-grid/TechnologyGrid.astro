@@ -10,7 +10,7 @@ const { groups } = Astro.props;
 
 <div class="technology-grid">
 	{groups.map((group) => (
-		<div class="group">
+		<div class="group" data-scroll-reveal="panel">
 			<h4>{group.title}</h4>
 			<ul>
 				{group.items.map((item) => (
@@ -27,13 +27,21 @@ const { groups } = Astro.props;
 	@import url('../../styles/tokens/media.css');
 	.technology-grid {
 		display: grid;
-		gap: var(--space-6);
+		gap: var(--space-4);
 	}
 	.group {
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: var(--space-5);
 		min-inline-size: 0;
+		padding: var(--space-5);
+		border: 1px solid var(--color-expertise-border);
+		border-radius: var(--radius-card);
+		background: var(--color-expertise-background);
 	}
 	h4 {
-		margin-block: 0 var(--space-4);
+		margin: 0;
 		font-size: var(--text-group);
 	}
 	ul {
@@ -44,9 +52,24 @@ const { groups } = Astro.props;
 		padding: 0;
 		list-style: none;
 	}
+	@media (--tablet-up) {
+		.technology-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.group:first-child:nth-last-child(3) {
+			grid-row: span 2;
+		}
+	}
 	@media (--desktop) {
 		.technology-grid {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+		}
+		.group {
+			grid-column: span 5;
+		}
+		.group:nth-child(4n + 1),
+		.group:nth-child(4n) {
+			grid-column: span 7;
 		}
 	}
 </style>
