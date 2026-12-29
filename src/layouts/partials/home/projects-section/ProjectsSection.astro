@@ -26,16 +26,20 @@ const {
 ---
 
 <Section id={id} label={label} tone="light" underlay="dark" tabAlign="end">
-	<header data-scroll-reveal="title">
-		<h2 id={`${id}-title`}>{title}</h2>
-		<p>{description}</p>
+	<header>
+		<h2 id={`${id}-title`} data-scroll-reveal="title" data-motion-direction="left">
+			{title}
+		</h2>
+		<p data-scroll-reveal="prose" data-motion-direction="left">
+			{description}
+		</p>
 	</header>
 	{hasProjects ? (
-		<div class="project-grid" data-scroll-reveal="panel">
+		<div class="project-grid" data-motion-group="paired">
 			<slot />
 		</div>
 	) : (
-		<div class="empty-state" data-scroll-reveal="panel">
+		<div class="empty-state" data-scroll-reveal="panel" data-motion-shape>
 			<p>{emptyMessage}</p>
 			<Button href={fallbackHref} variant="secondary">
 				{fallbackLabel}

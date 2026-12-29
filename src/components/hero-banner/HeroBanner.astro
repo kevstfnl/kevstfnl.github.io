@@ -5,36 +5,44 @@ interface Props {
 	title: string;
 	description: string;
 	label?: string;
+	scrollReveal?: boolean;
 }
 
-const { title, description, label } = Astro.props;
+const { title, description, label, scrollReveal = true } = Astro.props;
 ---
 
-<header class="hero-banner">
-	<div class="copy">
-		<div class="heading">
-			{label && <p class="label">{label}</p>}
-			<h1>{title}</h1>
+<div class="hero-track">
+	<header class="hero-banner" data-scroll-reveal={scrollReveal ? 'panel' : undefined}>
+		<div class="copy" data-page-enter>
+			<div class="heading">
+				{label && <p class="label">{label}</p>}
+				<h1>{title}</h1>
+			</div>
+			<p class="introduction">{description}</p>
+			{Astro.slots.has('details') && (
+				<div class="details">
+					<slot name="details" />
+				</div>
+			)}
+			{Astro.slots.has('actions') && (
+				<div class="actions">
+					<slot name="actions" />
+				</div>
+			)}
 		</div>
-		<p class="introduction">{description}</p>
-		{Astro.slots.has('details') && (
-			<div class="details">
-				<slot name="details" />
-			</div>
-		)}
-		{Astro.slots.has('actions') && (
-			<div class="actions">
-				<slot name="actions" />
-			</div>
-		)}
-	</div>
-	<div class="portrait">
-		<Avatar />
-	</div>
-</header>
+		<div class="portrait" data-page-enter>
+			<Avatar />
+		</div>
+	</header>
+</div>
 
 <style>
 	@import url('../../styles/tokens/media.css');
+	.hero-track {
+		display: grid;
+		overflow: clip;
+		overflow-clip-margin: var(--hero-avatar-overlap);
+	}
 	.hero-banner {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
@@ -128,50 +136,6 @@ const { title, description, label } = Astro.props;
 			display: grid;
 			grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
 			max-inline-size: 28rem;
-		}
-	}
-	@media (prefers-reduced-motion: no-preference) {
-		.copy > * {
-			animation: hero-copy-enter var(--motion-duration-entrance) var(--motion-easing) backwards;
-		}
-		.introduction {
-			animation-delay: var(--motion-stagger-entrance);
-		}
-		.actions,
-		.details {
-			animation-delay: calc(2 * var(--motion-stagger-entrance));
-		}
-		.hero-banner :global(.avatar[data-avatar] .avatar-art) {
-			animation: hero-avatar-enter var(--motion-duration-entrance) var(--motion-easing)
-				var(--motion-stagger-entrance) backwards;
-			transform-origin: 50% 70%;
-		}
-		.hero-banner:focus-within .copy > * {
-			animation: none;
-		}
-	}
-	@keyframes hero-copy-enter {
-		from {
-			transform: translateY(16px);
-		}
-		to {
-			transform: none;
-		}
-	}
-	@keyframes hero-avatar-enter {
-		from {
-			opacity: 0.7;
-			transform: translateY(24px) scale(0.94);
-		}
-		to {
-			opacity: 1;
-			transform: none;
-		}
-	}
-	@media print {
-		.copy > *,
-		.hero-banner :global(.avatar[data-avatar] .avatar-art) {
-			animation: none;
 		}
 	}
 </style>

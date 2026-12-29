@@ -18,7 +18,6 @@ function initializeAvatar(avatar: HTMLElement) {
 	const face = createFacialMotion(avatar, signal);
 	let visible = false;
 	let suspended = false;
-	let introduced = false;
 	let frame = 0;
 	let geometry: DOMRect | null = null;
 	let pointer: { x: number; y: number } | null = null;
@@ -43,13 +42,6 @@ function initializeAvatar(avatar: HTMLElement) {
 	function reset() {
 		resetGaze();
 		face.stop();
-		delete avatar.dataset.entering;
-	}
-
-	function playIntroduction() {
-		if (!active() || !finePointer.matches || introduced) return;
-		introduced = true;
-		avatar.dataset.entering = '';
 	}
 
 	function update() {
@@ -95,10 +87,8 @@ function initializeAvatar(avatar: HTMLElement) {
 		}
 		if (!finePointer.matches) {
 			resetGaze();
-			delete avatar.dataset.entering;
 		}
 		face.start();
-		playIntroduction();
 	}
 
 	const intersectionObserver = new IntersectionObserver(([entry]) => {
@@ -155,13 +145,6 @@ function initializeAvatar(avatar: HTMLElement) {
 	document.addEventListener('visibilitychange', refresh, { signal });
 	reducedMotion.addEventListener('change', refresh, { signal });
 	finePointer.addEventListener('change', refresh, { signal });
-	art.addEventListener(
-		'animationend',
-		(event) => {
-			if (event.target === art) delete avatar.dataset.entering;
-		},
-		{ signal },
-	);
 	window.addEventListener(
 		'pagehide',
 		(event) => {

@@ -54,6 +54,37 @@ for (const file of htmlFiles) {
 			inlineSources['.js'].add(script.textContent);
 	}
 	const label = path.relative(root, file);
+	// Une seule profondeur par bloc, indépendante de l’entrée au chargement.
+	assert.equal(
+		document.querySelectorAll('[data-scroll-reveal] [data-scroll-reveal]').length,
+		0,
+		`${label} : apparitions au scroll imbriquées.`,
+	);
+	assert.equal(
+		document.querySelectorAll('[data-page-enter][data-scroll-reveal]').length,
+		0,
+		`${label} : entrée et scroll doivent utiliser des boîtes distinctes.`,
+	);
+	for (const target of document.querySelectorAll('[data-scroll-reveal]')) {
+		assert.ok(
+			['title', 'prose', 'content', 'panel'].includes(target.getAttribute('data-scroll-reveal')),
+			`${label} : profil de mouvement inconnu.`,
+		);
+	}
+	assert.equal(
+		document.querySelectorAll(
+			'[data-tab-list][data-scroll-reveal], [data-scroll-reveal] [data-tab-list]',
+		).length,
+		0,
+		`${label} : la barre d’onglets doit conserver sa géométrie au scroll.`,
+	);
+	assert.equal(
+		document.querySelectorAll(
+			'.hero-banner [data-scroll-reveal], .announcement [data-scroll-reveal]',
+		).length,
+		0,
+		`${label} : le hero et son bandeau doivent rester solidaires de leur surface.`,
+	);
 	assert.ok(gzipSync(html).length <= 30 * 1024, `${label} : HTML > 30 Kio gzip.`);
 	assert.equal(document.documentElement.lang, site.language, `${label} : langue manquante.`);
 	assert.equal(document.querySelectorAll('main').length, 1, `${label} : un main attendu.`);

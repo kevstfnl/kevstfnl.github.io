@@ -1,6 +1,6 @@
 ---
 import Section from '@/components/section/Section.astro';
-import EducationTimeline from '@/components/education-timeline/EducationTimeline.astro';
+import EducationTimeline from '@/layouts/partials/home/education-timeline/EducationTimeline.astro';
 import type { EducationContent } from '@/content/home/education';
 
 type Props = EducationContent & { id?: string };
@@ -9,12 +9,20 @@ const { id = 'parcours', label, title, description, summary, entries } = Astro.p
 
 <Section id={id} label={label} tabAlign="center" tabPosition="bottom" spacious>
 	<div class="education-content">
-		<header data-scroll-reveal="content">
-			<h2 id={`${id}-title`}>{title}</h2>
-			<p>{description}</p>
-			{summary && <p>{summary}</p>}
+		<header>
+			<h2 id={`${id}-title`} data-scroll-reveal="title" data-motion-direction="left">
+				{title}
+			</h2>
+			<p data-scroll-reveal="prose" data-motion-direction="left">
+				{description}
+			</p>
+			{summary && (
+				<p data-scroll-reveal="prose" data-motion-direction="left">
+					{summary}
+				</p>
+			)}
 		</header>
-		<div data-scroll-reveal="content">
+		<div>
 			<EducationTimeline entries={entries} />
 		</div>
 	</div>

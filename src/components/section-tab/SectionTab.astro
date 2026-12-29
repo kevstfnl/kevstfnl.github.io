@@ -43,14 +43,6 @@ const { href, tone = 'dark', position = 'top', motion = 'from-start' } = Astro.p
 		}
 	}
 	.section-tab {
-		--tab-travel: clamp(
-			1.5rem,
-			calc((100vw - var(--container-width)) / 2 - var(--page-gutter)),
-			10rem
-		);
-		--tab-offset-x: calc(-1 * var(--tab-travel));
-		--tab-offset-y: 0%;
-
 		position: relative;
 		display: grid;
 		place-items: center;
@@ -62,19 +54,6 @@ const { href, tone = 'dark', position = 'top', motion = 'from-start' } = Astro.p
 		text-align: center;
 		text-decoration: none;
 		isolation: isolate;
-
-		&.from-end {
-			--tab-offset-x: var(--tab-travel);
-		}
-
-		&.from-surface {
-			--tab-offset-x: 0px;
-			--tab-offset-y: 100%;
-
-			&.bottom {
-				--tab-offset-y: -100%;
-			}
-		}
 	}
 	.tab-shape {
 		position: absolute;
@@ -120,45 +99,8 @@ const { href, tone = 'dark', position = 'top', motion = 'from-start' } = Astro.p
 			overflow-clip-margin: 1px;
 		}
 		.section-tab {
-			--tab-offset-y: 100%;
-
 			min-block-size: 2.75rem;
 			font-size: var(--text-small);
-
-			&.from-start,
-			&.from-end {
-				--tab-offset-x: 0px;
-			}
-
-			&.bottom {
-				--tab-offset-y: -100%;
-			}
-		}
-	}
-	@media screen and (prefers-reduced-motion: no-preference) {
-		@supports (animation-timeline: view()) and (animation-range: entry 0% cover 25%) {
-			/* La timeline mesure le support immobile, jamais le lien animé. */
-			.tab-track {
-				view-timeline: --section-tab-entry block;
-			}
-
-			.section-tab:not(.none) {
-				animation: section-tab-enter auto var(--motion-easing-scroll) both;
-				animation-timeline: --section-tab-entry;
-				animation-range: entry 0% cover 25%;
-			}
-
-			.tab-track:focus-within .section-tab {
-				animation: none;
-			}
-		}
-	}
-	@keyframes section-tab-enter {
-		from {
-			transform: translate(var(--tab-offset-x), var(--tab-offset-y));
-		}
-		to {
-			transform: none;
 		}
 	}
 </style>

@@ -269,9 +269,6 @@ const idPrefix = `avatar-${randomUUID()}`;
 		block-size: auto;
 		overflow: visible;
 	}
-	[data-entering] .avatar-art {
-		animation: float-in 3.8s ease-in-out;
-	}
 	.avatar-head {
 		transform-origin: 50% 70%;
 		transform: rotate(var(--avatar-tilt, 0deg));
@@ -378,15 +375,6 @@ const idPrefix = `avatar-${randomUUID()}`;
 		70%,
 		78% {
 			transform: rotate(calc(var(--moustache-direction) * 3deg));
-		}
-	}
-	@keyframes float-in {
-		0%,
-		100% {
-			transform: translateY(0);
-		}
-		50% {
-			transform: translateY(-6px);
 		}
 	}
 </style>

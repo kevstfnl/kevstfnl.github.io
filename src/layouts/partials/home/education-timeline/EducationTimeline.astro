@@ -10,8 +10,10 @@ const { entries } = Astro.props;
 <ol class="education-timeline">
 	{entries.map((entry) => (
 		<li>
-			<h3>{entry.title}</h3>
-			<p>{entry.description}</p>
+			<div data-scroll-reveal="content" data-motion-direction="right">
+				<h3>{entry.title}</h3>
+				<p>{entry.description}</p>
+			</div>
 		</li>
 	))}
 </ol>

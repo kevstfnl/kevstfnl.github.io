@@ -6,7 +6,7 @@ import ExpertiseSection from '@/layouts/partials/home/expertise-section/Expertis
 import ProjectsSection from '@/layouts/partials/home/projects-section/ProjectsSection.astro';
 import EducationSection from '@/layouts/partials/home/education-section/EducationSection.astro';
 import ProjectCard from '@/components/project-card/ProjectCard.astro';
-import StatusBanner from '@/components/status-banner/StatusBanner.astro';
+import StatusBanner from '@/layouts/partials/home/status-banner/StatusBanner.astro';
 import ContactBanner from '@/components/contact-banner/ContactBanner.astro';
 import { profile } from '@/content/shared/profile';
 import { home } from '@/content/home/page';
@@ -14,24 +14,25 @@ import { expertise } from '@/content/home/expertise';
 import { education } from '@/content/home/education';
 import { getFeaturedProjects } from '@/lib/content/queries';
 import { entryPath } from '@/lib/content/entry-path';
-import '@/styles/motion/scroll-reveal.css';
 
 const projects = await getFeaturedProjects();
 ---
 
 <BaseLayout title={profile.name} description={profile.description} contentWidth="full">
 	<div class="introduction page-frame">
-		<Hero
-			name={profile.name}
-			title={profile.role}
-			introduction={home.introduction}
-			contactHref={`mailto:${profile.email}`}
-			contactLabel={home.contactLabel}
-			socialHref={profile.github}
-			socialLabel={home.followLabel}
-		/>
-		<div class="announcement">
-			<StatusBanner label={home.availability} detail={home.availabilityDetail} attached />
+		<div class="introduction-motion" data-scroll-reveal="panel">
+			<Hero
+				name={profile.name}
+				title={profile.role}
+				introduction={home.introduction}
+				contactHref={`mailto:${profile.email}`}
+				contactLabel={home.contactLabel}
+				socialHref={profile.github}
+				socialLabel={home.followLabel}
+			/>
+			<div class="announcement" data-page-enter="after-hero">
+				<StatusBanner label={home.availability} detail={home.availabilityDetail} attached />
+			</div>
 		</div>
 	</div>
 	<div class="main-sections">
@@ -66,6 +67,10 @@ const projects = await getFeaturedProjects();
 
 <style>
 	.introduction {
+		overflow: clip;
+		overflow-clip-margin: var(--hero-avatar-overlap);
+	}
+	.introduction-motion {
 		display: grid;
 		grid-template-rows: auto auto;
 		isolation: isolate;
@@ -81,28 +86,6 @@ const projects = await getFeaturedProjects();
 		max-inline-size: var(--container-width);
 		margin-inline: auto;
 		margin-block-start: calc(-1 * var(--space-4));
-	}
-	@media (prefers-reduced-motion: no-preference) {
-		.announcement {
-			animation: status-enter var(--motion-duration-entrance) var(--motion-easing)
-				calc(4 * var(--motion-stagger-entrance)) backwards;
-		}
-		.introduction:focus-within .announcement {
-			animation: none;
-		}
-	}
-	@keyframes status-enter {
-		from {
-			transform: translateY(calc(-100% - var(--space-4)));
-		}
-		to {
-			transform: none;
-		}
-	}
-	@media print {
-		.announcement {
-			animation: none;
-		}
 	}
 	.main-sections {
 		margin-block-start: var(--hero-section-gap);

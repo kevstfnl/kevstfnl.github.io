@@ -10,14 +10,12 @@ const articles = await getPublishedEntries('articles');
 
 <CollectionLayout page={blog} collection="articles" hasEntries={articles.length > 0}>
 	{articles.map((entry) => (
-		<div data-scroll-reveal="panel">
-			<ArticleCard
-				title={entry.data.title}
-				description={entry.data.description}
-				href={entryPath('articles', entry.id)}
-				publishedAt={entry.data.publishedAt}
-				cover={entry.data.cover}
-			/>
-		</div>
+		<ArticleCard
+			title={entry.data.title}
+			description={entry.data.description}
+			href={entryPath('articles', entry.id)}
+			publishedAt={entry.data.publishedAt}
+			cover={entry.data.cover}
+		/>
 	))}
 </CollectionLayout>

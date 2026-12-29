@@ -51,7 +51,7 @@ const { id, label, items } = Astro.props;
 		{items.map((item) => (
 			<section id={`${id}-${item.id}`} class="tab-panel" data-tab-panel>
 				<h3 class="panel-heading">{item.label}</h3>
-				<div class="panel-content">
+				<div class="panel-content" data-panel-enter>
 					<slot name={item.id} />
 				</div>
 			</section>
@@ -192,20 +192,6 @@ const { id, label, items } = Astro.props;
 		margin: -1px;
 		overflow: hidden;
 		clip-path: inset(50%);
-	}
-	@media screen and (prefers-reduced-motion: no-preference) {
-		[data-enhanced] .tab-panel[aria-hidden='true'] .panel-content {
-			opacity: 0.85;
-			transform: translateY(var(--space-2));
-		}
-		[data-enhanced] .tab-panel[aria-hidden='false'] .panel-content {
-			transition:
-				opacity var(--motion-duration-normal) var(--motion-easing),
-				transform var(--motion-duration-normal) var(--motion-easing);
-		}
-		[data-enhanced] .tab-panel:focus-within .panel-content {
-			transition: none;
-		}
 	}
 	@media print {
 		.tab-list {

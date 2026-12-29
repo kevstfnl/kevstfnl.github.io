@@ -16,7 +16,7 @@ const { name, title, introduction, contactHref, contactLabel, socialHref, social
 	Astro.props;
 ---
 
-<HeroBanner label={name} title={title} description={introduction}>
+<HeroBanner label={name} title={title} description={introduction} scrollReveal={false}>
 	<Fragment slot="actions">
 		<Button href={contactHref} variant="inverse">
 			{contactLabel}

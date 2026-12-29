@@ -7,9 +7,9 @@ interface Props {
 const { steps } = Astro.props;
 ---
 
-<ol class="process-timeline">
+<ol class="process-timeline" data-scroll-reveal="panel" data-motion-group="bento">
 	{steps.map((step, index) => (
-		<li data-scroll-reveal="panel">
+		<li data-motion-shape>
 			<span class="marker" aria-hidden="true">
 				{String(index + 1).padStart(2, '0')}
 			</span>
@@ -22,7 +22,7 @@ const { steps } = Astro.props;
 </ol>
 
 <style>
-	@import url('../../styles/tokens/media.css');
+	@import url('../../../../styles/tokens/media.css');
 	.process-timeline {
 		display: grid;
 		gap: var(--space-4);

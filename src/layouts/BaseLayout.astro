@@ -34,6 +34,11 @@ const themeInitialization = `(${initializeTheme.toString()})(${JSON.stringify(th
 	</body>
 </html>
 
+<script>
+	import { initializeScrollOrigins } from '@/layouts/script/scroll-origin';
+	initializeScrollOrigins();
+</script>
+
 <style>
 	.page {
 		inline-size: min(calc(100% - 2 * var(--page-gutter)), var(--page-width));

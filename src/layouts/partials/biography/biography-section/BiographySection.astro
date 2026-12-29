@@ -27,22 +27,45 @@ const {
 >
 	<div class:list={['story', tone]}>
 		<div class="copy">
-			<h2 id={`${id}-title`} data-scroll-reveal="prose">
+			<h2
+				id={`${id}-title`}
+				data-scroll-reveal="title"
+				data-motion-direction={tone === 'light' ? 'left' : 'right'}
+			>
 				{title}
 			</h2>
 			<div class="body">
 				{blocks.map((block) => (
-					<div class="block" data-scroll-reveal="prose">
-						{block.title && <h3>{block.title}</h3>}
+					<div class="block">
+						{block.title && (
+							<h3
+								data-scroll-reveal="title"
+								data-motion-direction={tone === 'light' ? 'left' : 'right'}
+							>
+								{block.title}
+							</h3>
+						)}
 						{block.paragraphs.map((paragraph) => (
-							<p>{paragraph}</p>
+							<p
+								data-scroll-reveal="prose"
+								data-motion-direction={tone === 'light' ? 'left' : 'right'}
+							>
+								{paragraph}
+							</p>
 						))}
 					</div>
 				))}
 			</div>
 		</div>
-		<div class="media" data-scroll-reveal="panel">
-			<Image alt={mediaLabel} width={400} height={portrait ? 424 : 288} skeleton />
+		<div class="media">
+			<div
+				class="media-sticky"
+				data-scroll-reveal="panel"
+				data-motion-sticky
+				data-motion-direction={tone === 'light' ? 'right' : 'left'}
+			>
+				<Image alt={mediaLabel} width={400} height={portrait ? 424 : 288} skeleton />
+			</div>
 		</div>
 	</div>
 </Section>
@@ -133,6 +156,19 @@ const {
 		}
 		.light .media {
 			grid-column: 2;
+		}
+	}
+	@media screen and (--tablet-up) and (--sticky-media-height) {
+		.media {
+			--motion-clip-margin: var(--space-section);
+
+			align-self: stretch;
+			overflow-y: clip;
+			overflow-clip-margin: var(--motion-clip-margin);
+		}
+		.media-sticky {
+			position: sticky;
+			inset-block-start: var(--header-clearance);
 		}
 	}
 </style>

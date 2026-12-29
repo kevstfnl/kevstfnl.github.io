@@ -8,7 +8,6 @@ import ContactBanner from '@/components/contact-banner/ContactBanner.astro';
 import type { CollectionPageContent } from '@/content/shared/collection-page';
 import { contact } from '@/content/shared/contact';
 import { profile } from '@/content/shared/profile';
-import '@/styles/motion/scroll-reveal.css';
 
 interface Props {
 	page: CollectionPageContent;
@@ -28,11 +27,14 @@ const { page, collection, hasEntries } = Astro.props;
 				{page.section.label}
 			</h2>
 			{hasEntries ? (
-				<div class:list={['entries', collection]}>
+				<div
+					class:list={['entries', collection]}
+					data-motion-group={collection === 'projects' ? 'paired' : undefined}
+				>
 					<slot />
 				</div>
 			) : (
-				<div class="empty-state" data-scroll-reveal="panel">
+				<div class="empty-state" data-scroll-reveal="panel" data-motion-shape>
 					<h3>{page.emptyState.title}</h3>
 					<p>{page.emptyState.description}</p>
 					<Button href={page.emptyState.href} variant="secondary">

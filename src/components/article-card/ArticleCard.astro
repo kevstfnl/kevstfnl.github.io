@@ -16,7 +16,7 @@ interface Props {
 const { title, description, href, publishedAt, headingLevel: Heading = 'h3', cover } = Astro.props;
 ---
 
-<article class="article-card">
+<article class="article-card" data-scroll-reveal="panel" data-motion-shape>
 	{(cover || Astro.slots.has('image')) && (
 		<div class="preview">
 			{cover ? (

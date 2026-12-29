@@ -14,12 +14,18 @@ const { title, description, href, actionLabel, label = 'Contact', id } = Astro.p
 ---
 
 <section class="contact-banner" id={id}>
-	<div class="content" data-scroll-reveal="content">
-		<p class="eyebrow">{label}</p>
-		<h2>{title}</h2>
-		<p>{description}</p>
+	<div class="content">
+		<p class="eyebrow" data-scroll-reveal="prose" data-motion-direction="left">
+			{label}
+		</p>
+		<h2 data-scroll-reveal="title" data-motion-direction="left">
+			{title}
+		</h2>
+		<p data-scroll-reveal="prose" data-motion-direction="left">
+			{description}
+		</p>
 	</div>
-	<Button href={href} variant="inverse" class="contact-action" data-scroll-reveal="content">
+	<Button href={href} variant="inverse" class="contact-action">
 		{actionLabel}
 		<span class="contact-icon" slot="icon">
 			<ArrowRight size={30} aria-hidden="true" />

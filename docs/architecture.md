@@ -19,6 +19,8 @@ Les chemins applicatifs ci-dessous sont relatifs à `src/`.
 
 Flux : `pages → lib + data/content → layouts/components`. `data`, `content` et `lib` ne dépendent pas des vues. Les partials composent les éléments partagés de `components/` ; les composants partagés ne dépendent pas des partials. Conserver les cas simples explicites ; extraire la logique réutilisée ou portant une règle métier.
 
+Une vue liée au contenu typé ou à la composition d’une page appartient à ses partials, même si elle reçoit des props. Son exposition dans l’atelier de développement ne la rend pas partagée. Réserver `components/` aux vues réutilisables entre pages, sans dépendance au contenu d’une page précise.
+
 Composants/layouts en `PascalCase.astro` ; autres fichiers/dossiers en `kebab-case` ; fonctions/variables en `camelCase`, types en `PascalCase`. Alias `@/` pour le code applicatif, imports relatifs avec `.ts` pour les modules exécutés aussi par Node. Exports nommés, sans barrels systématiques ni dossiers fourre-tout.
 
 Ranger chaque composant dans `<component-name>/<ComponentName>.astro`, à l’intérieur de sa famille lorsqu’elle existe. Garder markup et CSS scoped ensemble ; placer les contrôleurs associés dans `<component-name>/script/`, chargés par un script Astro traité. Conserver les familles existantes ; ne créer aucun script ou dossier vide.
