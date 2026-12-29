@@ -216,7 +216,7 @@
 
 @keyframes shape-enter {
 	from {
-		border-radius: var(--shape-wide) var(--shape-tight) var(--shape-wide) var(--shape-tight);
+		border-radius: var(--shape-tight);
 	}
 
 	to {
@@ -230,7 +230,7 @@
 	}
 
 	to {
-		border-radius: var(--shape-tight) var(--shape-wide) var(--shape-tight) var(--shape-wide);
+		border-radius: var(--shape-wide);
 	}
 }
 
