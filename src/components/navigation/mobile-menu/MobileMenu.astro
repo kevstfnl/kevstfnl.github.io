@@ -71,8 +71,13 @@ const menuId = `navigation-${randomUUID()}`;
 	.menu-toggle::-webkit-details-marker {
 		display: none;
 	}
-	.menu-toggle:where(:hover, :focus-visible) {
+	.menu-toggle:focus-visible {
 		background: var(--color-announcement-background);
+	}
+	@media (hover: hover) and (pointer: fine) {
+		.menu-toggle:hover {
+			background: var(--color-announcement-background);
+		}
 	}
 	dialog {
 		position: fixed;
@@ -87,13 +92,13 @@ const menuId = `navigation-${randomUUID()}`;
 			max(var(--space-5), env(safe-area-inset-bottom))
 			max(var(--page-gutter), env(safe-area-inset-left));
 		border: 0;
-		overflow: auto;
+		overflow: hidden auto;
 		overscroll-behavior: contain;
 		color: var(--color-text);
 		background: var(--color-menu-background);
 	}
 	dialog::backdrop {
-		background: var(--color-menu-background);
+		background: transparent;
 	}
 	.menu-header {
 		display: flex;
@@ -131,6 +136,36 @@ const menuId = `navigation-${randomUUID()}`;
 		border-radius: var(--radius-card);
 		background: var(--color-menu-background);
 		box-shadow: var(--shadow-panel);
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		dialog[open] {
+			animation: menu-enter var(--motion-duration-normal) var(--motion-easing);
+		}
+		dialog[open] .menu-links :global([data-navigation-link]) {
+			animation: menu-link-enter var(--motion-duration-normal) var(--motion-easing) both;
+			animation-delay: calc(var(--navigation-index) * var(--motion-stagger-navigation));
+		}
+		dialog[open] .menu-links :global([data-navigation-link]:focus-visible) {
+			animation: none;
+		}
+		@keyframes menu-enter {
+			from {
+				transform: translateX(100%);
+			}
+			to {
+				transform: translateX(0);
+			}
+		}
+		@keyframes menu-link-enter {
+			from {
+				transform: translateX(var(--motion-enter-distance));
+				opacity: 0;
+			}
+			to {
+				transform: translateX(0);
+				opacity: 1;
+			}
+		}
 	}
 	@media (--desktop) {
 		mobile-menu {

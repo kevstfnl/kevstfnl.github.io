@@ -8,6 +8,10 @@ body {
 	margin: 0;
 }
 
+html {
+	-webkit-tap-highlight-color: transparent;
+}
+
 img,
 svg,
 video {

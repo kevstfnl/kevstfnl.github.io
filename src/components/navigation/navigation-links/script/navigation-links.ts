@@ -30,17 +30,16 @@ export class NavigationLinks extends HTMLElement {
 			this.toggleAttribute('data-hovering', !!hovered);
 		};
 		const measure = () => {
-			const bounds = list.getBoundingClientRect();
+			// Les positions de layout restent stables pendant l’entrée animée du menu.
 			geometry = new Map(
 				links.map((link) => {
-					const box = link.getBoundingClientRect();
 					return [
 						link,
 						{
-							x: box.left - bounds.left,
-							y: box.top - bounds.top,
-							width: box.width,
-							height: box.height,
+							x: link.offsetLeft,
+							y: link.offsetTop,
+							width: link.offsetWidth,
+							height: link.offsetHeight,
 						},
 					];
 				}),

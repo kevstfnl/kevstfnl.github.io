@@ -32,7 +32,7 @@ const selected = currentNavigationIndex(navigation, Astro.url.pathname);
 <footer class="site-footer">
 	<div class="back-to-top">
 		<SectionTab href="#page-top" tone="footer">
-			{backToTopLabel}
+			<span class="back-to-top-label">{backToTopLabel}</span>
 			<ArrowUp size={18} aria-hidden="true" />
 		</SectionTab>
 	</div>
@@ -96,6 +96,17 @@ const selected = currentNavigationIndex(navigation, Astro.url.pathname);
 	}
 	.back-to-top :global(.section-tab) {
 		font-size: var(--text-action);
+	}
+	@media (--mobile) {
+		.back-to-top-label {
+			position: absolute;
+			inline-size: 1px;
+			block-size: 1px;
+			margin: -1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+			white-space: nowrap;
+		}
 	}
 	.surface {
 		min-block-size: 28.75rem;
