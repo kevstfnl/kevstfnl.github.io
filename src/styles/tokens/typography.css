@@ -1,3 +1,5 @@
+@import url('./media.css');
+
 :root {
 	--font-body: 'Nunito Sans', system-ui, sans-serif;
 	--font-heading: var(--font-body);
@@ -5,6 +7,8 @@
 	--font-weight-regular: 400;
 	--font-weight-bold: 700;
 	--text-hero: clamp(2.375rem, 1.4rem + 3.7vw, 4.75rem);
+	--text-hero-banner: clamp(2rem, 1rem + 3vw, 2.75rem);
+	--letter-spacing-hero: -0.02em;
 	--text-contact: clamp(2rem, 1.2rem + 3.3vw, 4.1875rem);
 	--text-section: clamp(1.75rem, 1.2rem + 2.2vw, 3rem);
 	--text-signature: 1.9375rem;
@@ -27,4 +31,8 @@
 	--line-height-heading: 1.08;
 	--line-height-body: 1.5;
 	--line-height-introduction: 1.476;
+
+	@media (--desktop) {
+		--text-hero-banner: clamp(2rem, 1rem + 3vw, 3.5rem);
+	}
 }

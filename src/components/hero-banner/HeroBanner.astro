@@ -1,0 +1,177 @@
+---
+import Avatar from '@/components/avatar/Avatar.astro';
+
+interface Props {
+	title: string;
+	description: string;
+	label?: string;
+}
+
+const { title, description, label } = Astro.props;
+---
+
+<header class="hero-banner">
+	<div class="copy">
+		<div class="heading">
+			{label && <p class="label">{label}</p>}
+			<h1>{title}</h1>
+		</div>
+		<p class="introduction">{description}</p>
+		{Astro.slots.has('details') && (
+			<div class="details">
+				<slot name="details" />
+			</div>
+		)}
+		{Astro.slots.has('actions') && (
+			<div class="actions">
+				<slot name="actions" />
+			</div>
+		)}
+	</div>
+	<div class="portrait">
+		<Avatar />
+	</div>
+</header>
+
+<style>
+	@import url('../../styles/tokens/media.css');
+	.hero-banner {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		align-items: center;
+		gap: var(--space-5);
+		min-block-size: var(--hero-min-block-size);
+		margin-block-start: var(--hero-avatar-overlap);
+		padding: var(--hero-padding-block) var(--hero-padding-inline);
+		border-radius: var(--radius-card);
+		color: var(--color-inverse-text);
+		background: var(--color-hero-background);
+	}
+	.copy {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-5);
+		min-inline-size: 0;
+		text-align: start;
+	}
+	.heading {
+		display: grid;
+		gap: var(--space-2);
+	}
+	.label {
+		margin: 0;
+		color: var(--color-accent-warm);
+		font-size: var(--text-label);
+	}
+	h1 {
+		max-inline-size: var(--hero-title-measure);
+		margin: 0;
+		font-size: var(--text-hero-banner);
+		line-height: var(--line-height-heading);
+		letter-spacing: var(--letter-spacing-hero);
+		text-wrap: balance;
+	}
+	.introduction {
+		max-inline-size: var(--hero-introduction-measure);
+		margin: 0;
+		color: var(--color-inverse-introduction);
+		font-size: clamp(1rem, 0.9rem + 0.5vw, var(--text-lead));
+		line-height: var(--line-height-introduction);
+		text-wrap: pretty;
+	}
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-3);
+		margin-block-start: var(--space-2);
+	}
+	.details {
+		color: var(--color-inverse-introduction);
+	}
+	.portrait {
+		align-self: start;
+		justify-self: center;
+		min-inline-size: 0;
+		inline-size: 100%;
+		margin-block-start: calc(-1 * (var(--hero-padding-block) + var(--hero-avatar-overlap)));
+	}
+	.portrait :global(.avatar) {
+		inline-size: min(100%, var(--hero-avatar-size));
+	}
+	@media (--desktop) {
+		.hero-banner {
+			grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+			gap: var(--space-7);
+		}
+		.portrait {
+			inline-size: min(calc(100% + var(--space-7)), var(--hero-avatar-size));
+		}
+	}
+	@media (--below-desktop) {
+		.hero-banner {
+			grid-template-rows: auto 1fr;
+			gap: var(--space-5);
+		}
+		.portrait {
+			grid-row: 1;
+		}
+		.copy {
+			align-self: start;
+			inline-size: 100%;
+			max-inline-size: 38rem;
+			margin-inline: auto;
+		}
+		.introduction {
+			max-inline-size: 38ch;
+		}
+		.actions {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+			max-inline-size: 28rem;
+		}
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.copy > * {
+			animation: hero-copy-enter var(--motion-duration-entrance) var(--motion-easing) backwards;
+		}
+		.introduction {
+			animation-delay: var(--motion-stagger-entrance);
+		}
+		.actions,
+		.details {
+			animation-delay: calc(2 * var(--motion-stagger-entrance));
+		}
+		.hero-banner :global(.avatar[data-avatar] .avatar-art) {
+			animation: hero-avatar-enter var(--motion-duration-entrance) var(--motion-easing)
+				var(--motion-stagger-entrance) backwards;
+			transform-origin: 50% 70%;
+		}
+		.hero-banner:focus-within .copy > * {
+			animation: none;
+		}
+	}
+	@keyframes hero-copy-enter {
+		from {
+			transform: translateY(16px);
+		}
+		to {
+			transform: none;
+		}
+	}
+	@keyframes hero-avatar-enter {
+		from {
+			opacity: 0.7;
+			transform: translateY(24px) scale(0.94);
+		}
+		to {
+			opacity: 1;
+			transform: none;
+		}
+	}
+	@media print {
+		.copy > *,
+		.hero-banner :global(.avatar[data-avatar] .avatar-art) {
+			animation: none;
+		}
+	}
+</style>

@@ -65,23 +65,16 @@ const projects = await getFeaturedProjects();
 </BaseLayout>
 
 <style>
-	@import url('../styles/tokens/media.css');
 	.page-frame {
 		inline-size: min(calc(100% - 2 * var(--page-gutter)), var(--page-width));
 		margin-inline: auto;
 	}
-	.introduction,
-	.main-sections {
-		--introduction-gap: calc(var(--space-6) + var(--space-2));
-	}
 	.introduction {
 		display: grid;
-		grid-template-rows: minmax(auto, 1fr) auto;
-		/* Garder 40 px d’encoche visibles, même sur un écran haut. */
-		min-block-size: max(0px, calc(100svh - var(--header-space) - var(--introduction-gap) - 2.5rem));
+		grid-template-rows: auto auto;
 		isolation: isolate;
 	}
-	.introduction :global(.hero) {
+	.introduction :global(.hero-banner) {
 		position: relative;
 		z-index: 1;
 	}
@@ -116,15 +109,9 @@ const projects = await getFeaturedProjects();
 		}
 	}
 	.main-sections {
-		margin-block-start: var(--introduction-gap);
+		margin-block-start: var(--hero-section-gap);
 	}
 	.contact-frame {
 		margin-block-start: var(--space-section);
-	}
-	@media (--tablet-up) {
-		.introduction,
-		.main-sections {
-			--introduction-gap: calc(var(--space-7) + var(--space-2));
-		}
 	}
 </style>

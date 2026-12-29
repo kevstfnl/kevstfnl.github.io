@@ -28,6 +28,26 @@
 	--control-size: 3.25rem;
 	--header-space: 7rem;
 	--header-clearance: 6.5rem;
+	--hero-min-block-size: 20rem;
+	--hero-padding-block: var(--space-6);
+	--hero-padding-inline: clamp(1.5rem, 6vw, 6rem);
+	--hero-title-measure: 20ch;
+	--hero-introduction-measure: 50ch;
+	--hero-avatar-size: clamp(7.5rem, 32vw, 9rem);
+	--hero-avatar-overlap: var(--space-4);
+	--hero-section-gap: var(--space-7);
+
+	@media (--tablet) {
+		--hero-min-block-size: 24rem;
+		--hero-avatar-size: clamp(10rem, 20vw, 12rem);
+	}
+
+	@media (--desktop) {
+		--hero-min-block-size: 26rem;
+		--hero-padding-block: var(--space-7);
+		--hero-avatar-size: 25rem;
+		--hero-avatar-overlap: var(--space-5);
+	}
 
 	@media (--compact) {
 		--header-space: 5.5rem;

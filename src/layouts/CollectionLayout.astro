@@ -1,6 +1,7 @@
 ---
 import { ArrowRight } from '@lucide/astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import HeroBanner from '@/components/hero-banner/HeroBanner.astro';
 import Button from '@/components/button/Button.astro';
 import Section from '@/components/section/Section.astro';
 import ContactBanner from '@/components/contact-banner/ContactBanner.astro';
@@ -19,10 +20,7 @@ const { page, collection, hasEntries } = Astro.props;
 
 <BaseLayout title={page.title} description={page.description} contentWidth="full">
 	<div class="page-frame">
-		<header class="collection-hero">
-			<h1>{page.title}</h1>
-			<p>{page.description}</p>
-		</header>
+		<HeroBanner title={page.title} description={page.description} />
 	</div>
 	<div class="collection-section">
 		<Section id={page.section.id} label={page.section.label} tone="light" followingSurface="page">
@@ -62,30 +60,8 @@ const { page, collection, hasEntries } = Astro.props;
 		inline-size: min(calc(100% - 2 * var(--page-gutter)), var(--page-width));
 		margin-inline: auto;
 	}
-	.collection-hero {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
-		gap: var(--space-4);
-		padding: clamp(2rem, 4vw, 3.5rem) clamp(1.5rem, 7.65vw, 6.875rem);
-		border-radius: var(--radius-card);
-		color: var(--color-inverse-text);
-		background: var(--color-hero-background);
-		box-shadow: var(--shadow-panel);
-	}
-	h1 {
-		margin: 0;
-		font-size: var(--text-hero);
-		line-height: var(--line-height-heading);
-	}
-	.collection-hero p {
-		max-inline-size: 42.5rem;
-		margin: 0;
-		color: var(--color-inverse-introduction);
-		font-size: var(--text-introduction);
-		line-height: var(--line-height-introduction);
-	}
 	.collection-section {
-		margin-block-start: var(--space-7);
+		margin-block-start: var(--hero-section-gap);
 	}
 	.entries {
 		display: grid;
@@ -122,28 +98,6 @@ const { page, collection, hasEntries } = Astro.props;
 	@media (--tablet-up) {
 		.projects {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-	}
-	@media (prefers-reduced-motion: no-preference) {
-		.collection-hero > * {
-			animation: collection-copy-enter var(--motion-duration-entrance) var(--motion-easing)
-				backwards;
-		}
-		.collection-hero p {
-			animation-delay: var(--motion-stagger-entrance);
-		}
-	}
-	@keyframes collection-copy-enter {
-		from {
-			transform: translateY(16px);
-		}
-		to {
-			transform: none;
-		}
-	}
-	@media print {
-		.collection-hero > * {
-			animation: none;
 		}
 	}
 </style>

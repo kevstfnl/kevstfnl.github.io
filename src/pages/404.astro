@@ -1,12 +1,14 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import HeroBanner from '@/components/hero-banner/HeroBanner.astro';
+import Button from '@/components/button/Button.astro';
+import { notFound } from '@/content/not-found/page';
 ---
 
-<BaseLayout
-	title="Page introuvable"
-	description="Cette page n’existe pas ou a été déplacée. Retrouvez le portfolio depuis l’accueil."
->
-	<h1>Page introuvable</h1>
-	<p>Cette adresse ne correspond à aucune page du portfolio.</p>
-	<a href="/">Retour à l’accueil</a>
+<BaseLayout title={notFound.title} description={notFound.description} contentWidth="page">
+	<HeroBanner title={notFound.title} description={notFound.introduction}>
+		<Button slot="actions" href="/" variant="inverse">
+			{notFound.actionLabel}
+		</Button>
+	</HeroBanner>
 </BaseLayout>

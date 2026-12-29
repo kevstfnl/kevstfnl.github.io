@@ -58,6 +58,13 @@ for (const file of htmlFiles) {
 	assert.equal(document.documentElement.lang, site.language, `${label} : langue manquante.`);
 	assert.equal(document.querySelectorAll('main').length, 1, `${label} : un main attendu.`);
 	assert.equal(document.querySelectorAll('h1').length, 1, `${label} : un h1 attendu.`);
+	const hero = document.querySelector('main .hero-banner');
+	assert.ok(hero?.querySelector('h1'), `${label} : titre attendu dans le hero.`);
+	assert.equal(
+		hero.querySelectorAll('[data-avatar] svg').length,
+		1,
+		`${label} : un avatar attendu dans le hero.`,
+	);
 	assert.ok(
 		document.querySelector('a[href="#main-content"]'),
 		`${label} : lien d’évitement manquant.`,

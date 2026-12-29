@@ -1,7 +1,7 @@
 ---
 import { contact } from '@/content/shared/contact';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import BiographyHero from '@/layouts/partials/biography/biography-hero/BiographyHero.astro';
+import HeroBanner from '@/components/hero-banner/HeroBanner.astro';
 import BiographySection from '@/layouts/partials/biography/biography-section/BiographySection.astro';
 import ContactBanner from '@/components/contact-banner/ContactBanner.astro';
 import { biography } from '@/content/biography/page';
@@ -11,7 +11,11 @@ import '@/styles/motion/scroll-reveal.css';
 
 <BaseLayout title={biography.label} description={biography.description} contentWidth="full">
 	<div class="page-frame">
-		<BiographyHero {...biography} />
+		<HeroBanner
+			label={biography.label}
+			title={biography.title}
+			description={biography.description}
+		/>
 	</div>
 	<div class="sections">
 		{biography.sections.map((section, index) => (
@@ -40,7 +44,7 @@ import '@/styles/motion/scroll-reveal.css';
 		margin-inline: auto;
 	}
 	.sections {
-		margin-block-start: var(--space-7);
+		margin-block-start: var(--hero-section-gap);
 	}
 	.contact-frame {
 		margin-block-start: var(--space-section);
