@@ -1,0 +1,30 @@
+---
+import { ArrowRight } from '@lucide/astro';
+import HeroBanner from '@/components/hero-banner/HeroBanner.astro';
+import Button from '@/components/button/Button.astro';
+
+interface Props {
+	name: string;
+	title: string;
+	introduction: string;
+	contactHref: string;
+	contactLabel: string;
+	socialHref: string;
+	socialLabel: string;
+}
+const { name, title, introduction, contactHref, contactLabel, socialHref, socialLabel } =
+	Astro.props;
+---
+
+<HeroBanner label={name} title={title} description={introduction} scrollReveal={false}>
+	<Fragment slot="actions">
+		<Button href={contactHref} variant="inverse">
+			{contactLabel}
+			<ArrowRight slot="icon" size={20} aria-hidden="true" />
+		</Button>
+		<Button href={socialHref} variant="inverse-secondary">
+			{socialLabel}
+			<ArrowRight slot="icon" size={20} aria-hidden="true" />
+		</Button>
+	</Fragment>
+</HeroBanner>

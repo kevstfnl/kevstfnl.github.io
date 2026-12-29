@@ -1,0 +1,89 @@
+---
+import Image from '@/components/image/Image.astro';
+import HeroBanner from '@/components/hero-banner/HeroBanner.astro';
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { profile } from '@/content/shared/profile';
+import { formatEditorialDate } from '@/lib/content/format-date';
+
+interface Props {
+	entry: CollectionEntry<'articles' | 'projects'>;
+	kind: 'article' | 'project';
+}
+
+const { entry, kind } = Astro.props;
+const { title, description, cover, publishedAt, updatedAt } = entry.data;
+---
+
+<BaseLayout
+	title={title}
+	description={description}
+	image={
+		cover
+			? {
+					url: cover.src.src,
+					alt: cover.alt,
+					width: cover.src.width,
+					height: cover.src.height,
+				}
+			: undefined
+	}
+	article={kind === 'article' ? { publishedAt, updatedAt } : undefined}
+	contentWidth="page"
+>
+	<article>
+		<HeroBanner title={title} description={description}>
+			<div class="metadata" slot="details">
+				<p>
+					Par{' '}
+					<a href="/" rel="author">
+						{profile.name}
+					</a>
+				</p>
+				<p>
+					Publié le{' '}
+					<time datetime={publishedAt.toISOString()}>{formatEditorialDate(publishedAt)}</time>
+					{updatedAt && (
+						<>
+							{' '}
+							· Mis à jour le{' '}
+							<time datetime={updatedAt.toISOString()}>{formatEditorialDate(updatedAt)}</time>
+						</>
+					)}
+				</p>
+			</div>
+		</HeroBanner>
+		<div class="entry-body" data-motion-prose>
+			<a href="/">Retour à l’accueil</a>
+			{cover && (
+				<Image
+					src={cover.src}
+					alt={cover.alt}
+					widths={[480, 960, 1440]}
+					sizes="(max-width: 48rem) 100vw, 70ch"
+					loading="eager"
+					decoding="async"
+				/>
+			)}
+			<slot />
+		</div>
+	</article>
+</BaseLayout>
+
+<style>
+	.metadata {
+		display: grid;
+		gap: var(--space-2);
+	}
+	.metadata p {
+		margin: 0;
+	}
+	.metadata a {
+		color: inherit;
+	}
+	.entry-body {
+		max-inline-size: var(--content-width);
+		margin-inline: auto;
+		margin-block-start: var(--hero-section-gap);
+	}
+</style>

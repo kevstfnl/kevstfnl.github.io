@@ -1,0 +1,26 @@
+:root {
+	--motion-duration-fast: 160ms;
+	--motion-duration-normal: 280ms;
+	--motion-duration-theme: 375ms;
+	--motion-duration-entrance: 640ms;
+	--motion-stagger-entrance: 80ms;
+	--motion-duration-skeleton: 1800ms;
+	--motion-easing: cubic-bezier(0.2, 0.7, 0.2, 1);
+	--motion-easing-scroll: cubic-bezier(0.4, 0, 0.6, 1);
+	--motion-enter-distance: 16px;
+	--motion-depth-panel: 0.2;
+	--motion-depth-title: 0.06;
+	--motion-depth-content: 0.08;
+	--motion-depth-prose: 0.03;
+	--motion-travel-panel: 32px;
+	--motion-travel-title: 20px;
+	--motion-travel-content: 20px;
+	--motion-travel-prose: 12px;
+
+	/* Le flou suit la perte d’échelle : 10 % de réduction donnent 0,8 px. */
+	--motion-blur-per-depth: 8px;
+	--motion-mobile-depth-factor: 0.65;
+	--motion-mobile-travel-factor: 0.6;
+	--motion-radius-grow: 0.75rem;
+	--motion-radius-tighten: 0.25rem;
+}

@@ -1,0 +1,197 @@
+---
+import { ArrowRight } from '@lucide/astro';
+import Button from '@/components/button/Button.astro';
+import ThemeControl from '@/components/theme-control/ThemeControl.astro';
+import MobileMenu from '@/components/navigation/mobile-menu/MobileMenu.astro';
+import { navigation } from '@/data/navigation';
+import NavigationLinks from '@/components/navigation/navigation-links/NavigationLinks.astro';
+
+interface Props {
+	name: string;
+	contactHref: string;
+}
+const { name, contactHref } = Astro.props;
+---
+
+<div class="header-shell" id="page-top" tabindex="-1">
+	<span class="header-sentinel" data-header-sentinel aria-hidden="true"></span>
+	<header class="site-header" data-site-header>
+		<a
+			class="brand"
+			href="/"
+			aria-label={`${name} — accueil`}
+			aria-current={Astro.url.pathname === '/' ? 'page' : undefined}
+		>
+			<svg class="brand-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+				<path
+					d="M6 4a2 2 0 0 0-2 2v20a2 2 0 0 0 2 2h5V18l10 10h8L17 16 29 4h-8L11 14V4Z"
+					fill="currentColor"
+				/>
+			</svg>
+			<span class="brand-name">{name}</span>
+		</a>
+		<div class="header-actions">
+			<div class="desktop-navigation">
+				<NavigationLinks label={navigation.label} items={navigation.links} />
+				<Button href={contactHref}>
+					{navigation.contactLabel}
+					<ArrowRight slot="icon" size={20} aria-hidden="true" />
+				</Button>
+			</div>
+			<MobileMenu
+				name={name}
+				links={[...navigation.links, { label: navigation.contactLabel, href: contactHref }]}
+			/>
+			<ThemeControl />
+		</div>
+	</header>
+</div>
+
+<script>
+	import { initializeHeader } from '@/components/navigation/site-header/script/header';
+	initializeHeader();
+</script>
+
+<style>
+	@import url('../../../styles/tokens/media.css');
+	.header-shell {
+		--header-top: var(--space-5);
+
+		position: relative;
+		display: grid;
+		align-items: start;
+		min-block-size: var(--header-space);
+		padding-block-start: var(--header-top);
+	}
+	.header-sentinel {
+		position: absolute;
+		inset-block-start: var(--space-4);
+		inline-size: 1px;
+		block-size: 1px;
+		pointer-events: none;
+	}
+	.site-header {
+		--header-width: min(calc(100vw - 2 * var(--page-gutter)), var(--page-width));
+		--compact-inset: max(var(--content-inset), (var(--header-width) - var(--container-width)) / 2);
+		--content-offset: 0px;
+
+		position: relative;
+		display: flex;
+		z-index: 20;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-4);
+		inline-size: min(calc(100% - 2 * var(--page-gutter)), var(--page-width));
+		min-block-size: 4rem;
+		margin-inline: auto;
+		padding-inline: clamp(0rem, 2vw, 1.75rem);
+		isolation: isolate;
+	}
+	.site-header[data-header-ready] {
+		position: fixed;
+		inset-block-start: var(--header-top);
+		inset-inline: 0;
+		pointer-events: none;
+		transition: transform var(--motion-duration-normal) var(--motion-easing);
+	}
+	.site-header::before {
+		content: '';
+		position: absolute;
+		inset-block: 0;
+		inset-inline: var(--compact-inset);
+		z-index: -1;
+		border-radius: 0.75rem;
+		background: var(--color-header-background);
+		box-shadow: 0 6px 18px rgb(36 35 33 / 12.5%);
+		opacity: 0;
+		transition: opacity var(--motion-duration-fast) var(--motion-easing);
+	}
+	@supports (backdrop-filter: blur(1px)) {
+		.site-header::before {
+			background: var(--color-header-glass);
+			backdrop-filter: blur(var(--header-glass-blur));
+		}
+	}
+	.site-header[data-compact] {
+		--content-offset: var(--compact-inset);
+		transform: translateY(-0.5rem);
+	}
+	[data-compact]::before {
+		opacity: 1;
+	}
+	.desktop-navigation :global(.button) {
+		padding-block: var(--space-2);
+	}
+	.brand,
+	.header-actions {
+		--control-size: 2.75rem;
+
+		pointer-events: auto;
+		transition: transform var(--motion-duration-normal) var(--motion-easing);
+	}
+	.brand {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: var(--space-3);
+		min-inline-size: 2.75rem;
+		min-block-size: 2.75rem;
+		font-size: var(--text-label);
+		font-weight: var(--font-weight-bold);
+		line-height: 1;
+		text-decoration: none;
+		transform: translateX(var(--content-offset));
+	}
+	.brand-mark {
+		display: none;
+		flex: none;
+		inline-size: 1.75rem;
+		block-size: 1.75rem;
+	}
+	@media (--mobile) {
+		.brand-mark {
+			display: block;
+		}
+		.brand-name {
+			display: none;
+		}
+	}
+	.header-actions {
+		display: flex;
+		align-items: center;
+		gap: var(--space-4);
+		transform: translateX(calc(-1 * var(--content-offset)));
+	}
+	@media (--compact) {
+		.header-shell {
+			--header-top: var(--space-2);
+		}
+		.header-sentinel {
+			inset-block-start: var(--space-2);
+		}
+		.site-header {
+			gap: var(--space-2);
+			padding-inline: var(--space-2);
+		}
+		.site-header[data-compact] {
+			transform: none;
+		}
+		.header-actions {
+			gap: var(--space-2);
+		}
+		.desktop-navigation :global(.button) {
+			padding-inline: var(--space-2);
+		}
+	}
+	.desktop-navigation {
+		display: flex;
+		align-items: center;
+		gap: var(--space-4);
+	}
+	@media (--below-desktop) {
+		.desktop-navigation {
+			display: none;
+		}
+	}
+</style>

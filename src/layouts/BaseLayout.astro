@@ -1,0 +1,53 @@
+---
+import Seo from '@/components/seo/Seo.astro';
+import SkipLink from '@/components/navigation/skip-link/SkipLink.astro';
+import { site } from '@/config/site';
+import type { PageMetadata } from '@/lib/seo/metadata';
+import '@/styles/global.css';
+import { initializeTheme, themeStorageKey } from '@/components/theme-control/script/preference';
+import SiteHeader from '@/components/navigation/site-header/SiteHeader.astro';
+import SiteFooter from '@/components/navigation/site-footer/SiteFooter.astro';
+import { footer } from '@/data/navigation';
+import { profile } from '@/content/shared/profile';
+import regularFont from '@/assets/fonts/nunito-sans-latin-400-normal.woff2?url';
+import boldFont from '@/assets/fonts/nunito-sans-latin-700-normal.woff2?url';
+
+type Props = PageMetadata & { contentWidth?: 'reading' | 'page' | 'full' };
+const themeInitialization = `(${initializeTheme.toString()})(${JSON.stringify(themeStorageKey)});`;
+---
+
+<!doctype html>
+<html lang={site.language}>
+	<head>
+		<Seo {...Astro.props} />
+		<link rel="preload" href={regularFont} as="font" type="font/woff2" crossorigin="anonymous" />
+		<link rel="preload" href={boldFont} as="font" type="font/woff2" crossorigin="anonymous" />
+		<script is:inline set:html={themeInitialization} />
+	</head>
+	<body>
+		<SkipLink />
+		<SiteHeader name={profile.name} contactHref={`mailto:${profile.email}`} />
+		<main id="main-content" tabindex="-1" class={Astro.props.contentWidth ?? 'reading'}>
+			<slot />
+		</main>
+		<SiteFooter name={profile.name} {...footer} year={new Date().getFullYear()} />
+	</body>
+</html>
+
+<script>
+	import { initializeScrollOrigins } from '@/layouts/script/scroll-origin';
+	initializeScrollOrigins();
+</script>
+
+<style>
+	.page {
+		inline-size: min(calc(100% - 2 * var(--page-gutter)), var(--page-width));
+	}
+	.full {
+		inline-size: 100%;
+	}
+	.page,
+	.full {
+		padding-block-start: 0;
+	}
+</style>

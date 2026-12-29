@@ -1,0 +1,106 @@
+---
+interface Props {
+	href: string;
+	tone?: 'dark' | 'light' | 'footer';
+	position?: 'top' | 'bottom';
+	motion?: 'from-start' | 'from-end' | 'from-surface' | 'none';
+}
+const { href, tone = 'dark', position = 'top', motion = 'from-start' } = Astro.props;
+---
+
+<section-tab class:list={['tab-track', { 'from-surface': motion === 'from-surface' }]}>
+	<a href={href} class:list={['section-tab', tone, position, motion]} draggable="false">
+		<svg
+			class="tab-shape"
+			viewBox="0 0 280 52"
+			preserveAspectRatio="none"
+			aria-hidden="true"
+			focusable="false"
+		>
+			<path d="M0 52C8 52 10 48 14 41L32 10C36 3 39 0 47 0H233C241 0 244 3 248 10L266 41C270 48 272 52 280 52H0Z" />
+		</svg>
+		<span>
+			<slot />
+		</span>
+	</a>
+</section-tab>
+
+<script>
+	import { SectionTab } from './script/section-tab';
+	if (!customElements.get('section-tab')) customElements.define('section-tab', SectionTab);
+</script>
+
+<style>
+	@import url('../../styles/tokens/media.css');
+	.tab-track {
+		display: block;
+		flex: none;
+		inline-size: min(100%, 17.5rem);
+
+		&.from-surface {
+			overflow: clip;
+			overflow-clip-margin: 1px;
+		}
+	}
+	.section-tab {
+		position: relative;
+		display: grid;
+		place-items: center;
+		inline-size: 100%;
+		min-block-size: 3.25rem;
+		padding: var(--space-2) var(--space-6);
+		font-size: var(--text-group);
+		font-weight: var(--font-weight-bold);
+		text-align: center;
+		text-decoration: none;
+		isolation: isolate;
+	}
+	.tab-shape {
+		position: absolute;
+		inset: 0;
+		/* Recouvrir la jonction pour éviter un filet d’anticrénelage au zoom. */
+		inline-size: 100%;
+		block-size: calc(100% + 1px);
+		z-index: -1;
+		fill: var(--tab-background);
+	}
+	.dark {
+		--tab-background: var(--color-section-background);
+		color: var(--color-inverse-text);
+	}
+	.light {
+		--tab-background: var(--color-projects-background);
+		color: var(--color-text);
+	}
+	.footer {
+		--tab-background: var(--color-footer-background);
+		color: var(--color-text);
+	}
+	.section-tab > span {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-1);
+	}
+	.bottom .tab-shape {
+		inset-block-start: -1px;
+		transform: scaleY(-1);
+	}
+	.section-tab:focus-visible {
+		outline-offset: -5px;
+	}
+	.dark:focus-visible {
+		outline-color: var(--color-inverse-text);
+	}
+	@media (--mobile) {
+		.tab-track {
+			inline-size: min(100%, 13.75rem);
+			/* L’encoche émerge de la surface sans déborder sur son contenu. */
+			overflow: clip;
+			overflow-clip-margin: 1px;
+		}
+		.section-tab {
+			min-block-size: 2.75rem;
+			font-size: var(--text-small);
+		}
+	}
+</style>

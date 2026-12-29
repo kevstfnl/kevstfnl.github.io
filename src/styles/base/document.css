@@ -1,0 +1,67 @@
+html {
+	scroll-padding-block-start: var(--header-clearance);
+	font-family: var(--font-body);
+	line-height: var(--line-height-body);
+	text-align: start;
+	color: var(--color-text);
+	background: var(--color-background);
+	overflow-wrap: break-word;
+	scroll-behavior: smooth;
+}
+
+body {
+	font-size: var(--text-body);
+}
+
+main {
+	inline-size: min(calc(100% - 2rem), var(--content-width));
+	margin-inline: auto;
+	padding-block: var(--space-section);
+}
+
+.page-frame {
+	inline-size: min(calc(100% - 2 * var(--page-gutter)), var(--page-width));
+	margin-inline: auto;
+}
+
+.contact-frame {
+	margin-block-start: var(--space-section);
+}
+
+h1 {
+	font-size: var(--text-hero);
+	line-height: var(--line-height-heading);
+}
+
+h2 {
+	font-size: var(--text-section);
+	line-height: 1.15;
+}
+
+h1,
+h2,
+h3 {
+	font-family: var(--font-heading);
+	font-weight: var(--font-weight-bold);
+	text-wrap: balance;
+}
+
+button,
+summary,
+select {
+	cursor: pointer;
+}
+
+a {
+	color: var(--color-link);
+	text-underline-offset: 0.2em;
+}
+
+pre {
+	padding: 1rem;
+	overflow-x: auto;
+}
+
+html[data-menu-open] {
+	overflow: hidden;
+}

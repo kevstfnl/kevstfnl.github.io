@@ -1,0 +1,29 @@
+---
+interface Props {
+	inverse?: boolean;
+}
+const { inverse = false } = Astro.props;
+---
+
+<span class:list={['badge', { inverse }]}>
+	<slot />
+</span>
+
+<style>
+	.badge {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-2);
+		padding: var(--space-2) var(--space-3);
+		border: 1px solid var(--color-card-border);
+		border-radius: var(--radius-action);
+		color: var(--color-text-muted);
+		background: var(--color-announcement-background);
+		font-size: var(--text-technology);
+	}
+	.inverse {
+		color: var(--color-inverse-text);
+		border-color: var(--color-expertise-border);
+		background: var(--color-technology-background);
+	}
+</style>

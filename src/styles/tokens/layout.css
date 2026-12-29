@@ -1,0 +1,54 @@
+@import url('./media.css');
+
+:root {
+	--space-1: 0.25rem;
+	--space-2: 0.5rem;
+	--space-3: 0.75rem;
+	--space-4: 1rem;
+	--space-5: 1.5rem;
+	--space-6: 2rem;
+	--space-7: 3rem;
+	--radius-action: 0.5rem;
+	--radius-field: 0.625rem;
+	--radius-card: 1rem;
+	--radius-section: 0.75rem;
+	--radius-section-projects: 1.125rem;
+	--radius-pill: 999px;
+	--shadow-card: 0 0.5rem 1.5rem rgb(0 0 0 / 8%);
+	--shadow-panel: 0 0.75rem 1.75rem rgb(0 0 0 / 15%);
+	--page-width: 90rem;
+	--container-width: 70.25rem;
+	--content-inset: var(--space-3);
+	--header-glass-blur: 8px;
+	--content-width: 70ch;
+	--page-gutter: clamp(1rem, 3.34vw, 3rem);
+	--space-section: clamp(3rem, 7vw, 7rem);
+	--space-section-spacious: clamp(4rem, 10vw, 10rem);
+	--control-size: 3.25rem;
+	--header-space: 7rem;
+	--header-clearance: 6.5rem;
+	--hero-min-block-size: 20rem;
+	--hero-padding-block: var(--space-6);
+	--hero-padding-inline: clamp(1.5rem, 6vw, 6rem);
+	--hero-title-measure: 20ch;
+	--hero-introduction-measure: 50ch;
+	--hero-avatar-size: clamp(7.5rem, 32vw, 9rem);
+	--hero-avatar-overlap: var(--space-4);
+	--hero-section-gap: var(--space-7);
+
+	@media (--tablet) {
+		--hero-min-block-size: 24rem;
+		--hero-avatar-size: clamp(10rem, 20vw, 12rem);
+	}
+
+	@media (--desktop) {
+		--hero-min-block-size: 26rem;
+		--hero-padding-block: var(--space-7);
+		--hero-avatar-size: 25rem;
+		--hero-avatar-overlap: var(--space-5);
+	}
+
+	@media (--compact) {
+		--header-space: 5.5rem;
+	}
+}

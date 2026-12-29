@@ -1,0 +1,7 @@
+export default {
+	extends: ['stylelint-config-standard'],
+	rules: {
+		'custom-property-pattern': '^[a-z][a-z0-9-]*$',
+		'selector-class-pattern': '^[a-z][a-z0-9-]*$',
+	},
+};

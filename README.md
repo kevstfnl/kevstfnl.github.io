@@ -1,0 +1,38 @@
+# Kevin Stefanelli — Portfolio
+
+Portfolio Astro statique, CSS natif, publié sur [kevstfnl.github.io](https://kevstfnl.github.io/).
+
+## Développer
+
+Versions requises : `.node-version` et `package.json`. Utiliser pnpm avec `pnpm-lock.yaml`.
+
+```sh
+rtk proxy pnpm install --frozen-lockfile
+rtk proxy pnpm dev
+```
+
+Le serveur démarre en arrière-plan sur `http://localhost:4321` (port suivant si occupé). Gestion : `pnpm dev:status`, `pnpm dev:logs`, `pnpm dev:stop`. L’atelier `/dev/composants/` est réservé au développement et exclu du build. Aucun secret n’est nécessaire au développement ou au build.
+
+| Commande pnpm             | Fonction                                                  |
+| ------------------------- | --------------------------------------------------------- |
+| `format` / `format:check` | Formatage / vérification Oxfmt                            |
+| `lint`                    | Oxlint, ESLint Astro et Stylelint                         |
+| `check`                   | TypeScript et diagnostics Astro                           |
+| `test`                    | Tests des règles métier                                   |
+| `build` / `preview`       | Build statique dans `dist/` / prévisualisation            |
+| `audit:build`             | HTML généré, liens, SEO et budgets                        |
+| `audit:publication`       | Build indexable isolé avec article, projet et couvertures |
+| `validate`                | Formatage, lint, typage, tests, build et audits           |
+| `audit:lighthouse`        | Trois mesures mobiles et assertions sur le build          |
+
+Lighthouse nécessite Chrome/Chromium (`CHROME_PATH` si non détecté). Les rapports restent dans `reports/lighthouse/`, hors Git et sans envoi externe. Il couvre aussi une fiche par collection dès que des entrées existent dans le build. Le contrôle de publication crée puis supprime une copie temporaire indexable ; ses contenus de test et ses réglages ne modifient jamais le site livré.
+
+## Livraison
+
+Développer sur `new`. `.github/workflows/ci.yml` valide les PR et les pushs sur `new` et `main` avec lockfile figé, validation et Lighthouse. Seul `main` validé est déployé via les actions officielles Astro/Pages ; aucun déploiement de PR ni droit d’écriture pour le job de build.
+
+Pour publier, ouvrir une PR de `new` vers `main`. Dans les réglages du dépôt, choisir **Pages → Build and deployment → Source: GitHub Actions**. Le site utilisateur est servi à la racine, sans `base` de sous-dossier. Les modifications locales ne déclenchent aucune publication distante. Relire et valider les mises à jour Dependabot, sans fusion automatique des changements majeurs.
+
+## Documentation
+
+[AGENTS.md](AGENTS.md) contient les consignes communes et l’index des guides à lire selon la tâche. Les versions, commandes et valeurs d’implémentation sont définies dans leurs fichiers de configuration.

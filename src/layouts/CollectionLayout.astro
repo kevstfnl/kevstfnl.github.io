@@ -1,0 +1,98 @@
+---
+import { ArrowRight } from '@lucide/astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import HeroBanner from '@/components/hero-banner/HeroBanner.astro';
+import Button from '@/components/button/Button.astro';
+import Section from '@/components/section/Section.astro';
+import ContactBanner from '@/components/contact-banner/ContactBanner.astro';
+import type { CollectionPageContent } from '@/content/shared/collection-page';
+import { contact } from '@/content/shared/contact';
+import { profile } from '@/content/shared/profile';
+
+interface Props {
+	page: CollectionPageContent;
+	collection: 'articles' | 'projects';
+	hasEntries: boolean;
+}
+const { page, collection, hasEntries } = Astro.props;
+---
+
+<BaseLayout title={page.title} description={page.description} contentWidth="full">
+	<div class="page-frame">
+		<HeroBanner title={page.title} description={page.description} />
+	</div>
+	<div class="collection-section">
+		<Section id={page.section.id} label={page.section.label} tone="light" followingSurface="page">
+			<h2 class="sr-only" id={`${page.section.id}-title`}>
+				{page.section.label}
+			</h2>
+			{hasEntries ? (
+				<div
+					class:list={['entries', collection]}
+					data-motion-group={collection === 'projects' ? 'paired' : undefined}
+				>
+					<slot />
+				</div>
+			) : (
+				<div class="empty-state" data-scroll-reveal="panel" data-motion-shape>
+					<h3>{page.emptyState.title}</h3>
+					<p>{page.emptyState.description}</p>
+					<Button href={page.emptyState.href} variant="secondary">
+						{page.emptyState.actionLabel}
+						<ArrowRight slot="icon" size={20} aria-hidden="true" />
+					</Button>
+				</div>
+			)}
+		</Section>
+	</div>
+	<div class="contact-frame page-frame">
+		<ContactBanner
+			id="contact"
+			title={contact.title}
+			description={contact.description}
+			href={`mailto:${profile.email}`}
+			actionLabel={contact.actionLabel}
+		/>
+	</div>
+</BaseLayout>
+
+<style>
+	@import url('../styles/tokens/media.css');
+	.collection-section {
+		margin-block-start: var(--hero-section-gap);
+	}
+	.entries {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-5);
+	}
+	.empty-state {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		justify-items: start;
+		gap: var(--space-5);
+		padding: clamp(1.5rem, 4vw, 3rem);
+		border: 1px solid var(--color-card-border);
+		border-radius: var(--radius-card);
+		background: var(--color-card-background);
+	}
+	.empty-state :global(.button) {
+		max-inline-size: 100%;
+	}
+	.empty-state h3 {
+		margin: 0;
+		font-size: var(--text-project);
+		line-height: 1.2;
+	}
+	.empty-state p {
+		max-inline-size: var(--content-width);
+		margin: 0;
+		color: var(--color-text-muted);
+		font-size: var(--text-description);
+	}
+	@media (--tablet-up) {
+		.projects {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+</style>

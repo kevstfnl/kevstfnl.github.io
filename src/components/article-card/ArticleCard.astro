@@ -1,0 +1,91 @@
+---
+import type { ImageMetadata } from 'astro';
+import CardLink from '@/components/card-link/CardLink.astro';
+import Image from '@/components/image/Image.astro';
+import { interfaceText } from '@/data/interface';
+import { formatEditorialDate } from '@/lib/content/format-date';
+
+interface Props {
+	title: string;
+	description: string;
+	href: string;
+	publishedAt: Date;
+	headingLevel?: 'h2' | 'h3';
+	cover?: { src: ImageMetadata; alt: string };
+}
+const { title, description, href, publishedAt, headingLevel: Heading = 'h3', cover } = Astro.props;
+---
+
+<article class="article-card" data-scroll-reveal="panel" data-motion-shape>
+	{(cover || Astro.slots.has('image')) && (
+		<div class="preview">
+			{cover ? (
+				<Image
+					src={cover.src}
+					alt={cover.alt}
+					width={800}
+					height={450}
+					widths={[400, 640, 800]}
+					sizes="(min-width: 64rem) 370px, (min-width: 48rem) 35vw, 85vw"
+					loading="lazy"
+					decoding="async"
+				/>
+			) : (
+				<slot name="image" />
+			)}
+		</div>
+	)}
+	<div class="content">
+		<time datetime={publishedAt.toISOString()}>{formatEditorialDate(publishedAt)}</time>
+		<Heading>{title}</Heading>
+		<p>{description}</p>
+		<CardLink href={href} label={interfaceText.articleLink} title={title} />
+	</div>
+</article>
+
+<style>
+	.article-card {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: start;
+		gap: var(--space-5);
+		min-inline-size: 0;
+		padding: var(--space-4);
+		border: 1px solid var(--color-card-border);
+		border-radius: var(--radius-card);
+		background: var(--color-card-background);
+	}
+	.preview {
+		flex: 1 1 16rem;
+		overflow: hidden;
+		border-radius: var(--radius-field);
+	}
+	.preview :global(img) {
+		inline-size: 100%;
+		aspect-ratio: 16 / 9;
+		object-fit: cover;
+	}
+	.content {
+		display: grid;
+		min-inline-size: 0;
+		flex: 2 1 18rem;
+		gap: var(--space-3);
+	}
+	h2,
+	h3,
+	p {
+		margin: 0;
+	}
+	h2,
+	h3 {
+		font-size: clamp(var(--text-preview), 2vw, var(--text-signature));
+		line-height: 1.2;
+	}
+	time,
+	p {
+		color: var(--color-text-muted);
+	}
+	time {
+		font-size: var(--text-small);
+	}
+</style>

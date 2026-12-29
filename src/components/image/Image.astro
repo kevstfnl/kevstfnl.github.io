@@ -1,0 +1,157 @@
+---
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import type { ComponentProps, HTMLAttributes } from 'astro/types';
+import Skeleton from '@/components/skeleton/Skeleton.astro';
+
+interface PreparedSource {
+	srcset: string;
+	type: string;
+	sizes?: string;
+	media?: string;
+}
+type SharedProps = Omit<HTMLAttributes<'img'>, 'src' | 'width' | 'height' | 'alt'> & {
+	alt: string;
+	skeleton?: boolean;
+	sources?: readonly PreparedSource[];
+	formats?: ComponentProps<typeof Picture>['formats'];
+	fallbackFormat?: ComponentProps<typeof Picture>['fallbackFormat'];
+	widths?: number[];
+	quality?: ComponentProps<typeof Picture>['quality'];
+	priority?: boolean;
+};
+type Props = SharedProps &
+	(
+		| { src: ImageMetadata; width?: number; height?: number }
+		| { src?: string; width: number; height: number }
+	);
+const {
+	src,
+	alt,
+	width,
+	height,
+	skeleton = false,
+	sources = [],
+	formats,
+	fallbackFormat,
+	widths,
+	sizes,
+	quality,
+	priority = false,
+	loading = 'lazy',
+	decoding = 'async',
+	...attributes
+} = Astro.props;
+const imageWidth =
+	width ??
+	(typeof src === 'object' ? Math.round(src.width * (height ? height / src.height : 1)) : 0);
+const imageHeight =
+	height ??
+	(typeof src === 'object' ? Math.round(src.height * (width ? width / src.width : 1)) : 0);
+const outputFormats =
+	formats ??
+	(typeof src === 'object' && ['svg', 'gif'].includes(src.format) ? [] : ['avif', 'webp']);
+---
+
+<image-frame
+	class:list={['image-frame', { placeholder: !src }]}
+	style={`--image-ratio: ${imageWidth} / ${imageHeight}`}
+	data-skeleton={skeleton ? '' : undefined}
+>
+	{!src ? (
+		<span class="placeholder-caption">{alt}</span>
+	) : typeof src === 'string' || sources.length > 0 ? (
+		<picture>
+			{sources.map((source) => (
+				<source {...source} sizes={source.sizes ?? sizes} />
+			))}
+			<img
+				{...attributes}
+				src={typeof src === 'string' ? src : src.src}
+				alt={alt}
+				width={imageWidth}
+				height={imageHeight}
+				sizes={sizes}
+				loading={priority ? 'eager' : loading}
+				decoding={decoding}
+				fetchpriority={priority ? 'high' : attributes.fetchpriority}
+			/>
+		</picture>
+	) : (
+		<Picture
+			{...attributes}
+			src={src}
+			alt={alt}
+			width={imageWidth}
+			height={imageHeight}
+			formats={outputFormats}
+			fallbackFormat={fallbackFormat}
+			widths={widths}
+			sizes={sizes}
+			quality={quality}
+			priority={priority}
+			loading={priority ? 'eager' : loading}
+			decoding={decoding}
+		/>
+	)}
+	{src && skeleton && <span class="error-caption">{alt}</span>}
+	{skeleton && <Skeleton class="image-skeleton" hidden={!!src} />}
+</image-frame>
+
+<script>
+	import { ImageFrame } from './script/image-frame';
+	if (!customElements.get('image-frame')) customElements.define('image-frame', ImageFrame);
+</script>
+
+<style>
+	.image-frame {
+		position: relative;
+		display: block;
+		inline-size: 100%;
+		aspect-ratio: var(--image-ratio);
+		overflow: hidden;
+		border-radius: inherit;
+	}
+	.image-frame :global(picture),
+	.image-frame :global(img) {
+		display: block;
+		inline-size: 100%;
+		block-size: 100%;
+	}
+	.image-frame :global(img) {
+		object-fit: var(--image-fit, cover);
+		object-position: var(--image-position, center);
+	}
+	.placeholder,
+	[data-state='error'] {
+		display: flex;
+		align-items: end;
+		padding: var(--space-4);
+		border: 1px solid var(--image-placeholder-border, var(--color-card-border));
+		border-radius: var(--radius-card);
+		color: var(--image-placeholder-text, var(--color-text-muted));
+		background: var(--image-placeholder-background, var(--color-projects-background));
+	}
+	.placeholder-caption {
+		position: relative;
+		z-index: 3;
+		font-size: var(--text-small);
+	}
+	.error-caption {
+		display: none;
+		font-size: var(--text-small);
+	}
+	[data-state='error'] :global(picture) {
+		display: none;
+	}
+	[data-state='error'] .error-caption {
+		display: block;
+	}
+	.image-skeleton {
+		--skeleton-background: var(--image-placeholder-background, var(--color-projects-background));
+
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+	}
+</style>

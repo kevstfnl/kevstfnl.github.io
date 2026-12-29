@@ -1,0 +1,83 @@
+---
+import { ArrowRight } from '@lucide/astro';
+import Section from '@/components/section/Section.astro';
+import Button from '@/components/button/Button.astro';
+
+interface Props {
+	id?: string;
+	label: string;
+	title: string;
+	description: string;
+	hasProjects: boolean;
+	emptyMessage: string;
+	fallbackHref: string;
+	fallbackLabel: string;
+}
+const {
+	id = 'projets',
+	label,
+	title,
+	description,
+	hasProjects,
+	emptyMessage,
+	fallbackHref,
+	fallbackLabel,
+} = Astro.props;
+---
+
+<Section id={id} label={label} tone="light" underlay="dark" tabAlign="end">
+	<header>
+		<h2 id={`${id}-title`} data-scroll-reveal="title" data-motion-direction="left">
+			{title}
+		</h2>
+		<p data-scroll-reveal="prose" data-motion-direction="left">
+			{description}
+		</p>
+	</header>
+	{hasProjects ? (
+		<div class="project-grid" data-motion-group="paired">
+			<slot />
+		</div>
+	) : (
+		<div class="empty-state" data-scroll-reveal="panel" data-motion-shape>
+			<p>{emptyMessage}</p>
+			<Button href={fallbackHref} variant="secondary">
+				{fallbackLabel}
+				<ArrowRight slot="icon" size={20} aria-hidden="true" />
+			</Button>
+		</div>
+	)}
+</Section>
+
+<style>
+	@import url('../../../../styles/tokens/media.css');
+	header {
+		margin-block-end: var(--space-6);
+	}
+	h2 {
+		margin-block: 0 var(--space-4);
+	}
+	p {
+		margin: 0;
+		color: var(--color-text-muted);
+		font-size: var(--text-lead);
+	}
+	.project-grid {
+		display: grid;
+		gap: var(--space-5);
+	}
+	.empty-state {
+		display: grid;
+		justify-items: start;
+		gap: var(--space-5);
+		padding: var(--space-5);
+		border: 1px solid var(--color-card-border);
+		border-radius: var(--radius-card);
+		background: var(--color-card-background);
+	}
+	@media (--tablet-up) {
+		.project-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+</style>

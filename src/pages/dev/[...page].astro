@@ -1,0 +1,256 @@
+---
+import { contact } from '@/content/shared/contact';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getImage } from 'astro:assets';
+import Image from '@/components/image/Image.astro';
+import Skeleton from '@/components/skeleton/Skeleton.astro';
+import Button from '@/components/button/Button.astro';
+import Badge from '@/components/badge/Badge.astro';
+import SectionTab from '@/components/section-tab/SectionTab.astro';
+import FormField from '@/components/form-field/FormField.astro';
+import ExpertiseSection from '@/layouts/partials/home/expertise-section/ExpertiseSection.astro';
+import EducationSection from '@/layouts/partials/home/education-section/EducationSection.astro';
+import ProjectsSection from '@/layouts/partials/home/projects-section/ProjectsSection.astro';
+import { expertise } from '@/content/home/expertise';
+import { education } from '@/content/home/education';
+import ProjectCard from '@/components/project-card/ProjectCard.astro';
+import ArticleCard from '@/components/article-card/ArticleCard.astro';
+import ContactBanner from '@/components/contact-banner/ContactBanner.astro';
+import StatusBanner from '@/layouts/partials/home/status-banner/StatusBanner.astro';
+import Avatar from '@/components/avatar/Avatar.astro';
+import { ArrowRight } from '@lucide/astro';
+import { designSystem } from '@/data/design-system';
+import { home } from '@/content/home/page';
+import { profile } from '@/content/shared/profile';
+
+export function getStaticPaths() {
+	return import.meta.env.DEV ? [{ params: { page: 'composants' } }] : [];
+}
+
+const previewFormats = await Promise.all(
+	['avif', 'webp', 'png'].map((format) =>
+		getImage({ src: designSystem.image.src, width: 320, format }),
+	),
+);
+const [avifPreview, webpPreview, fallbackPreview] = previewFormats;
+---
+
+<BaseLayout title={designSystem.title} description={designSystem.description} contentWidth="page">
+	<div class="workshop">
+		<h1>{designSystem.title}</h1>
+		<p>{designSystem.notice}</p>
+		<section>
+			<h2>{designSystem.skeleton.title}</h2>
+			<p>{designSystem.skeleton.description}</p>
+			<div class="skeleton-preview">
+				<Skeleton class="skeleton-line" />
+				<Skeleton class="skeleton-line" style="inline-size: 88%" />
+				<Skeleton class="skeleton-line" style="inline-size: 64%" />
+			</div>
+		</section>
+		<section>
+			<h2>{designSystem.image.title}</h2>
+			<div class="images">
+				<div data-image-demo="optimized">
+					<h3>{designSystem.image.optimizedLabel}</h3>
+					<Image
+						src={designSystem.image.src}
+						alt={designSystem.image.alt}
+						width={320}
+						widths={[160, 320]}
+						sizes="(min-width: 48rem) 320px, 80vw"
+						skeleton
+					/>
+				</div>
+				{avifPreview && webpPreview && fallbackPreview && (
+					<div data-image-demo="prepared">
+						<h3>{designSystem.image.preparedLabel}</h3>
+						<Image
+							src={fallbackPreview.src}
+							width={320}
+							height={Math.round(
+								(320 * designSystem.image.src.height) / designSystem.image.src.width,
+							)}
+							alt={designSystem.image.alt}
+							sources={[
+								{ srcset: avifPreview.src, type: 'image/avif' },
+								{ srcset: webpPreview.src, type: 'image/webp' },
+							]}
+							skeleton
+						/>
+					</div>
+				)}
+				<div data-image-demo="missing">
+					<h3>{designSystem.image.placeholderLabel}</h3>
+					<Image alt={designSystem.image.placeholder} width={320} height={340} skeleton />
+				</div>
+			</div>
+		</section>
+		<section>
+			<h2>Actions et étiquettes</h2>
+			<div class="row">
+				<Button href={profile.github}>Action principale<ArrowRight
+						slot="icon"
+						size={20}
+						aria-hidden="true"
+					/>
+				</Button>
+				<Button href="/" variant="secondary">Action secondaire</Button>
+				<Button disabled>Indisponible</Button>
+				<Badge>TypeScript</Badge>
+			</div>
+		</section>
+		<section class="inverse">
+			<h2>Actions sur anthracite</h2>
+			<div class="row">
+				<Button href={profile.github} variant="inverse">Me contacter</Button>
+				<Button href="/" variant="inverse-secondary">Me suivre</Button>
+				<Badge inverse>Astro</Badge>
+			</div>
+		</section>
+		<section>
+			<h2>Raccords de sections</h2>
+			<div class="row">
+				<SectionTab href="#tabs">Mon expertise</SectionTab>
+				<SectionTab href="#cards" tone="light" position="bottom">Mes projets</SectionTab>
+			</div>
+		</section>
+		<section id="cards">
+			<h2>Cartes</h2>
+			<div class="cards">
+				<ProjectCard
+					{...designSystem.project}
+					href="https://github.com/kevstfnl/kevstfnl.github.io"
+				/>
+				<ArticleCard
+					{...designSystem.article}
+					href="https://github.com/kevstfnl/kevstfnl.github.io/blob/new/docs/seo.md"
+				/>
+			</div>
+		</section>
+		<section>
+			<h2>Champs de formulaire</h2>
+			<div class="fields">
+				<FormField
+					id="preview-name"
+					name="name"
+					label="Nom"
+					autocomplete="name"
+					placeholder="Votre nom"
+				/>
+				<FormField
+					id="preview-email"
+					name="email"
+					label="E-mail"
+					type="email"
+					autocomplete="email"
+					hint="Pour vous répondre."
+					required
+				/>
+				<FormField
+					id="preview-message"
+					name="message"
+					label="Message"
+					multiline
+					placeholder="Votre message"
+				/>
+				<FormField
+					id="preview-error"
+					name="error"
+					label="Champ avec erreur"
+					error="Renseignez ce champ pour continuer."
+				/>
+			</div>
+		</section>
+		<div id="tabs">
+			<ExpertiseSection id="preview-expertise" {...expertise} />
+		</div>
+		<ProjectsSection
+			id="preview-projects"
+			{...home.projects}
+			hasProjects={false}
+			fallbackHref={profile.github}
+		/>
+		<EducationSection id="preview-education" {...education} />
+		<section class="inverse">
+			<h2>Avatars indépendants</h2>
+			<div class="avatars">
+				<Avatar />
+				<Avatar />
+			</div>
+		</section>
+		<section>
+			<h2>Annonce et contact</h2>
+			<StatusBanner label={home.availability} detail={home.availabilityDetail} />
+			<ContactBanner
+				title={contact.title}
+				description={contact.description}
+				href={`mailto:${profile.email}`}
+				actionLabel={contact.actionLabel}
+			/>
+		</section>
+	</div>
+</BaseLayout>
+
+<style>
+	@import url('../../styles/tokens/media.css');
+	.workshop {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-6);
+		max-inline-size: var(--container-width);
+		margin-inline: auto;
+	}
+	.workshop > section {
+		min-inline-size: 0;
+		padding-block: var(--space-5);
+	}
+	.row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-3);
+	}
+	.inverse {
+		padding: var(--space-5);
+		border-radius: var(--radius-card);
+		color: var(--color-inverse-text);
+		background: var(--color-section-background);
+	}
+	.cards,
+	.fields {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-5);
+	}
+	.avatars {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--space-6);
+	}
+	.images {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+		gap: var(--space-5);
+	}
+	.skeleton-preview {
+		display: grid;
+		gap: var(--space-3);
+		max-inline-size: 24rem;
+		margin-block-start: var(--space-5);
+	}
+	.skeleton-line {
+		block-size: var(--space-4);
+		border-radius: var(--radius-action);
+	}
+	.images > div {
+		min-inline-size: 0;
+		max-inline-size: 20rem;
+	}
+	@media (--tablet-up) {
+		.cards,
+		.fields {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+</style>

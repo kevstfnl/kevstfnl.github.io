@@ -1,0 +1,36 @@
+---
+import Section from '@/components/section/Section.astro';
+import Tabs from '@/components/tabs/Tabs.astro';
+import ProcessTimeline from '@/layouts/partials/home/process-timeline/ProcessTimeline.astro';
+import TechnologyGrid from '@/layouts/partials/home/technology-grid/TechnologyGrid.astro';
+import type { ExpertiseContent } from '@/content/home/expertise';
+
+type Props = ExpertiseContent & { id?: string };
+const {
+	id = 'expertise',
+	label,
+	title,
+	tabsLabel,
+	tabs,
+	steps,
+	languageGroups,
+	toolGroups,
+} = Astro.props;
+---
+
+<Section id={id} label={label} spacious>
+	<h2 id={`${id}-title`} data-scroll-reveal="title" data-motion-direction="left">
+		{title}
+	</h2>
+	<Tabs id={`${id}-tabs`} label={tabsLabel} items={tabs}>
+		<ProcessTimeline slot="jobs" steps={steps} />
+		<TechnologyGrid slot="languages" groups={languageGroups} />
+		<TechnologyGrid slot="tools" groups={toolGroups} />
+	</Tabs>
+</Section>
+
+<style>
+	h2 {
+		margin-block: 0 var(--space-7);
+	}
+</style>

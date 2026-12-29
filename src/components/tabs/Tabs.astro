@@ -1,0 +1,234 @@
+---
+interface Props {
+	id: string;
+	label: string;
+	items: readonly { id: string; label: string; compactLabel?: string }[];
+}
+const { id, label, items } = Astro.props;
+---
+
+<div id={id} class="tabs" data-tabs>
+	<nav class="tab-list" aria-label={label} data-tab-list>
+		<span class="indicator" aria-hidden="true" data-tab-indicator>
+			<span class="indicator-labels" data-tab-indicator-labels>
+				{items.map((item) => (
+					<span class="indicator-label" data-tab-label-copy>
+						<span class:list={{ 'full-label': !!item.compactLabel }}>{item.label}</span>
+						{item.compactLabel && <span class="compact-label">{item.compactLabel}</span>}
+					</span>
+				))}
+			</span>
+		</span>
+		{items.map((item) => (
+			<a
+				id={`${id}-tab-${item.id}`}
+				href={`#${id}-${item.id}`}
+				data-tab
+				aria-label={
+					item.compactLabel
+						? item.label.includes(item.compactLabel)
+							? item.label
+							: `${item.compactLabel} — ${item.label}`
+						: undefined
+				}
+				draggable="false"
+			>
+				<span
+					class:list={{ 'full-label': !!item.compactLabel }}
+					aria-hidden={item.compactLabel ? 'true' : undefined}
+				>
+					{item.label}
+				</span>
+				{item.compactLabel && (
+					<span class="compact-label" aria-hidden="true">
+						{item.compactLabel}
+					</span>
+				)}
+			</a>
+		))}
+	</nav>
+	<div class="tab-panels">
+		{items.map((item) => (
+			<section id={`${id}-${item.id}`} class="tab-panel" data-tab-panel>
+				<h3 class="panel-heading">{item.label}</h3>
+				<div class="panel-content" data-panel-enter>
+					<slot name={item.id} />
+				</div>
+			</section>
+		))}
+	</div>
+</div>
+
+<script>
+	import { initializeTabs } from '@/components/tabs/script/tabs';
+	initializeTabs();
+</script>
+
+<style>
+	@import url('../../styles/tokens/media.css');
+	.tabs {
+		min-inline-size: 0;
+		color: var(--color-inverse-text);
+	}
+	.compact-label {
+		display: none;
+	}
+	.tab-list {
+		position: relative;
+		display: flex;
+		gap: var(--space-1);
+		max-inline-size: 100%;
+		inline-size: max-content;
+		padding: var(--space-1);
+		overflow-x: auto;
+		border: 1px solid var(--color-expertise-border);
+		border-radius: var(--radius-pill);
+		background: var(--color-expertise-background);
+		isolation: isolate;
+	}
+	[data-tab] {
+		position: relative;
+		flex: none;
+		display: grid;
+		place-items: center;
+		min-block-size: 2.75rem;
+		padding: var(--space-2) var(--space-6);
+		border-radius: var(--radius-pill);
+		color: var(--color-inverse-text-muted);
+		font-size: var(--text-action);
+		text-decoration: none;
+		white-space: nowrap;
+	}
+	[data-tab]:focus-visible {
+		outline: none;
+	}
+	[data-tab]:focus-visible::after {
+		content: '';
+		position: absolute;
+		inset: 3px;
+		z-index: 2;
+		border: 2px solid var(--color-inverse-text);
+		border-radius: inherit;
+		pointer-events: none;
+	}
+	[data-tab][aria-selected='true'] {
+		font-weight: var(--font-weight-bold);
+	}
+	[data-tab][aria-selected='true']:focus-visible::after {
+		border-color: var(--color-inverse-action-text);
+	}
+	.indicator {
+		position: absolute;
+		inset-block: var(--space-1);
+		inset-inline-start: 0;
+		z-index: 1;
+		display: none;
+		overflow: hidden;
+		border-radius: var(--radius-pill);
+		background: var(--color-inverse-action-background);
+		pointer-events: none;
+	}
+	[data-enhanced] .indicator {
+		display: block;
+	}
+	.indicator,
+	.indicator-labels {
+		transition: transform var(--motion-duration-normal) var(--motion-easing);
+	}
+	.indicator-labels {
+		position: absolute;
+		inset-block: 0;
+		inset-inline-start: 0;
+		inline-size: 100%;
+		color: var(--color-inverse-action-text);
+	}
+	.indicator-label {
+		position: absolute;
+		inset-block: 0;
+		display: grid;
+		place-items: center;
+		font-size: var(--text-action);
+		white-space: nowrap;
+	}
+	.indicator-label[data-selected] {
+		font-weight: var(--font-weight-bold);
+	}
+	.tab-panels {
+		display: grid;
+		gap: var(--space-7);
+		margin-block-start: var(--space-6);
+	}
+	.tab-panel {
+		min-inline-size: 0;
+		scroll-margin-block: var(--header-clearance) var(--space-6);
+	}
+	.panel-content {
+		display: grid;
+		min-inline-size: 0;
+		transition: none;
+	}
+	.panel-heading {
+		margin-block: 0 var(--space-5);
+	}
+	[data-enhanced] .tab-panels {
+		/* Les panneaux superposés réservent la hauteur du contenu le plus long. */
+		gap: 0;
+	}
+	[data-enhanced] .tab-panel {
+		display: grid;
+		grid-area: 1 / 1;
+		min-block-size: 0;
+	}
+	[data-enhanced] .tab-panel[aria-hidden='true'] {
+		visibility: hidden;
+	}
+	.tab-panel:focus-visible {
+		outline-color: var(--color-inverse-text);
+	}
+	[data-enhanced] .panel-heading {
+		position: absolute;
+		inline-size: 1px;
+		block-size: 1px;
+		margin: -1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+	@media print {
+		.tab-list {
+			display: none;
+		}
+		[data-enhanced] .tab-panels {
+			gap: var(--space-7);
+		}
+		[data-enhanced] .tab-panel {
+			grid-area: auto;
+			break-inside: avoid;
+		}
+		[data-enhanced] .tab-panel[aria-hidden] {
+			visibility: visible;
+		}
+		[data-enhanced] .panel-heading {
+			position: static;
+			inline-size: auto;
+			block-size: auto;
+			margin: 0 0 var(--space-5);
+			overflow: visible;
+			clip-path: none;
+		}
+	}
+	@media (--mobile) {
+		.full-label {
+			display: none;
+		}
+		.compact-label {
+			display: inline;
+		}
+		[data-tab],
+		.indicator-label {
+			font-size: var(--text-technology);
+		}
+		[data-tab] {
+			padding-inline: var(--space-3);
+		}
+	}
+</style>

@@ -1,0 +1,57 @@
+name: Validate and deploy
+
+on:
+  pull_request:
+  push:
+    branches: [main, new]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  ASTRO_TELEMETRY_DISABLED: '1'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Validate, build and prepare Pages artifact
+        uses: withastro/action@v6
+        with:
+          node-version: '24.20.0'
+          build-cmd: pnpm validate
+      - name: Audit production pages with Lighthouse
+        run: pnpm audit:lighthouse
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+      - name: Save audit reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: lighthouse
+          path: reports/lighthouse
+          if-no-files-found: ignore
+          retention-days: 7
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

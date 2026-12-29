@@ -1,0 +1,70 @@
+@import url('../tokens/media.css');
+
+/* Le support reste immobile ; seul le lien émerge depuis sa surface. */
+.tab-track .section-tab {
+	--tab-travel: clamp(
+		1.5rem,
+		calc((100vw - var(--container-width)) / 2 - var(--page-gutter)),
+		10rem
+	);
+	--tab-offset-x: calc(-1 * var(--tab-travel));
+	--tab-offset-y: 0%;
+}
+
+.tab-track .from-end {
+	--tab-offset-x: var(--tab-travel);
+}
+
+.tab-track .from-surface {
+	--tab-offset-x: 0px;
+	--tab-offset-y: 100%;
+}
+
+.tab-track .from-surface.bottom {
+	--tab-offset-y: -100%;
+}
+
+@media (--mobile) {
+	.tab-track .section-tab {
+		--tab-offset-x: 0px;
+		--tab-offset-y: 100%;
+	}
+
+	.tab-track .section-tab.bottom {
+		--tab-offset-y: -100%;
+	}
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+	@supports (animation-timeline: view()) and (animation-range: entry 0% cover 25%) {
+		.tab-track {
+			view-timeline: --section-tab-entry block;
+		}
+
+		.tab-track .section-tab:not(.none) {
+			animation: section-tab-enter auto var(--motion-easing-scroll) both;
+			animation-timeline: --section-tab-entry;
+			animation-range: entry 0% cover 25%;
+		}
+
+		.tab-track:focus-within .section-tab {
+			animation: none;
+		}
+	}
+}
+
+@keyframes section-tab-enter {
+	from {
+		transform: translate(var(--tab-offset-x), var(--tab-offset-y));
+	}
+
+	to {
+		transform: none;
+	}
+}
+
+@media print {
+	.tab-track .section-tab {
+		animation: none;
+	}
+}

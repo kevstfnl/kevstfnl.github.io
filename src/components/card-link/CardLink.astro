@@ -1,0 +1,33 @@
+---
+import { ArrowRight } from '@lucide/astro';
+
+interface Props {
+	href: string;
+	label: string;
+	title: string;
+}
+const { href, label, title } = Astro.props;
+---
+
+<a href={href} aria-label={`${label} : ${title}`}>
+	{label}
+	<ArrowRight size={18} aria-hidden="true" />
+</a>
+
+<style>
+	a {
+		display: inline-flex;
+		align-items: center;
+		justify-self: start;
+		gap: var(--space-2);
+		min-block-size: 2.75rem;
+		font-weight: var(--font-weight-bold);
+		text-decoration: none;
+	}
+	a :global(svg) {
+		transition: transform var(--motion-duration-fast);
+	}
+	a:where(:hover, :focus-visible) :global(svg) {
+		transform: translateX(3px);
+	}
+</style>

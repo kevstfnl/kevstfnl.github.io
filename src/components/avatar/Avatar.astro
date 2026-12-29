@@ -1,0 +1,380 @@
+---
+import { randomUUID } from 'node:crypto';
+
+interface Props {
+	class?: string;
+}
+const { class: className } = Astro.props;
+const idPrefix = `avatar-${randomUUID()}`;
+---
+
+<div class:list={['avatar', className]} data-avatar>
+	<svg
+		xmlns="http://www.w3.org/2000/svg"
+		width="439"
+		height="457"
+		viewBox="34 21 439.194 456.726"
+		fill="none"
+		class="avatar-art"
+		aria-hidden="true"
+		focusable="false"
+	>
+		<g class="avatar-head">
+			<g>
+				<path
+					transform="matrix(1 0 0 1 34 21)"
+					d="M388.955 147.369C360.612 -9.571 219.732 0.117 219.732 0.117C219.732 0.117 73.199 -2.036 50.239 149.057C58.024 202.17 15.853 216.421 10.013 248.805C4.174 281.193 20.394 274.067 23.638 300.623C26.882 327.181 2.876 320.703 0.281 346.611C-2.314 372.522 13.906 371.874 13.906 389.362C13.906 406.85 -23.075 441.828 39.858 456.726C65.81 441.18 108.631 455.43 120.31 393.248C150.803 385.476 144.315 340.783 144.315 340.783C144.315 340.783 146.398 289.566 216.367 289.566C286.336 289.566 294.877 339.096 294.877 339.096C294.877 339.096 288.39 383.788 318.884 391.562C330.561 453.742 373.383 439.492 399.336 455.038C462.268 440.14 425.287 405.162 425.287 387.674C425.287 370.186 441.507 370.834 438.913 344.923C436.316 319.015 412.312 325.493 415.554 298.937C418.798 272.379 435.018 279.505 429.18 247.119C423.341 214.732 381.168 200.482 388.955 147.369Z"
+					fill={`url(#${idPrefix}-paint2)`}
+				/>
+			</g>
+			<g>
+				<g>
+					<path
+						transform="matrix(1 0 0 1 98.669 25.096)"
+						d="M148.653 0C214.102 0 267.638 76.249 271.679 172.565C273.477 171.647 284.986 166.183 291.552 173.334C298.689 181.107 315.557 236.812 264.951 250.414C264.514 250.531 264.084 250.638 263.662 250.74C245.825 319.669 201.059 368.555 148.653 368.555C96.114 368.555 51.253 319.419 33.508 250.212C-15.13 235.874 1.452 181.282 8.513 173.591C13.523 168.133 21.411 170.025 25.667 171.633C30.013 75.758 83.415 0 148.653 0Z"
+						fill="#FECEAE"
+					/>
+				</g>
+			</g>
+			<g>
+				<path
+					transform="matrix(1 0 0 1 127.884 21.994)"
+					d="M185.204 20.572C185.204 20.572 133.248 -23.6 52.121 17.509C35.279 35.754 15.915 70.052 4.837 88.351C-6.043 107.476 4.832 111.237 4.837 111.252C5.029 111.241 60.64 108.021 116.895 58.403C120.781 54.976 124.285 51.795 127.448 48.852C146.544 59.832 193.938 85.399 225.429 87.934C265.656 91.173 185.204 20.572 185.204 20.572Z"
+					fill="#704B34"
+				/>
+			</g>
+			<g>
+				<g>
+					<g class="avatar-brow avatar-brow--left">
+						<path
+							transform="matrix(1 0 0 1 156.716 171.703)"
+							d="M0 11.201C0 7.09 4.248 5.048 6.979 3.752C6.979 3.752 13.193 1.558 25.77 0.514C33.982 -0.169 29.951 -0.174 38.162 0.514C50.603 1.554 56.748 3.752 56.748 3.752C59.479 5.048 63.727 7.09 63.727 11.201C63.727 15.312 60.6 18.649 56.748 18.649C56.748 18.649 50.692 16.434 38.426 15.411C29.982 14.707 34.128 14.715 25.683 15.411C13.164 16.443 6.979 18.649 6.979 18.649C3.127 18.649 0 15.312 0 11.201ZM38.162 0.514C29.951 -0.174 33.982 -0.169 25.77 0.514L38.162 0.514ZM25.683 15.411C34.128 14.715 29.982 14.707 38.426 15.411L25.683 15.411Z"
+							fill={`url(#${idPrefix}-paint5)`}
+						/>
+					</g>
+				</g>
+				<g>
+					<g class="avatar-brow avatar-brow--right">
+						<path
+							transform="matrix(1 0 0 1 276.886 171.703)"
+							d="M63.728 11.201C63.728 7.09 59.48 5.048 56.748 3.752C56.748 3.752 50.535 1.558 37.958 0.514C29.747 -0.169 33.777 -0.174 25.566 0.514C13.124 1.554 6.98 3.752 6.98 3.752C4.25 5.048 0 7.09 0 11.201C0 15.312 3.128 18.649 6.98 18.649C6.98 18.649 13.036 16.434 25.303 15.411C33.747 14.707 29.6 14.715 38.046 15.411C50.565 16.443 56.748 18.649 56.748 18.649C60.6 18.649 63.728 15.312 63.728 11.201ZM25.566 0.514C33.777 -0.174 29.747 -0.169 37.958 0.514L25.566 0.514ZM38.046 15.411C29.6 14.715 33.747 14.707 25.303 15.411L38.046 15.411Z"
+							fill={`url(#${idPrefix}-paint7)`}
+						/>
+					</g>
+				</g>
+			</g>
+			<g>
+				<g>
+					<path
+						transform="matrix(1 0 0 1 210.665 316.57)"
+						d="M0 1.744C0 0.781 1.043 0 2.327 0L70.34 0C71.623 0 72.665 0.781 72.665 1.744C72.665 7.753 66.15 12.631 58.124 12.631L14.542 12.631C6.517 12.631 0 7.753 0 1.744Z"
+						fill="#EEA8A0"
+					/>
+				</g>
+			</g>
+			<g>
+				<path
+					transform="matrix(1 0 0 1 192.175 342.48)"
+					d="M54.301 80.964L43.246 80.964C20.113 80.964 8.361 59.59 8.361 59.59C8.361 59.59 -5.142 27.852 2.172 31.738C9.487 35.624 10.05 35.624 17.364 35.624C24.679 35.624 29.18 22.022 29.18 22.022L29.18 17.488C29.18 8.551 40.125 1.942 48.012 0L60.987 0C68.662 2.267 80.376 8.551 80.376 17.488L80.376 22.022C80.376 22.022 85.09 35.624 92.755 35.624C100.417 35.624 101.007 35.624 108.669 31.738C116.331 27.852 102.187 59.59 102.187 59.59C102.187 59.59 92.755 80.964 65.639 80.964L54.301 80.964Z"
+					fill={`url(#${idPrefix}-paint9)`}
+				/>
+			</g>
+			<g>
+				<g class="avatar-moustache avatar-moustache--left">
+					<path
+						transform="matrix(1 0 0 1 186.591 286.121)"
+						d="M12.004 7.303L51.7 0.065C52.728 -0.122 53.819 0.099 54.734 0.681C55.649 1.262 56.312 2.155 56.578 3.163C57.642 7.2 57.028 11.37 54.873 14.754C52.717 18.139 49.196 20.459 45.085 21.209L3.063 28.871C2.652 28.946 2.215 28.858 1.849 28.625C1.483 28.393 1.218 28.035 1.112 27.633L0.51 25.349C-0.553 21.314 0.06 17.144 2.216 13.76C4.371 10.375 7.892 8.054 12.004 7.303Z"
+						fill="#704B34"
+					/>
+				</g>
+				<g class="avatar-moustache avatar-moustache--right">
+					<path
+						transform="matrix(1 0 0 1 249.02 286.121)"
+						d="M45.086 7.303L5.388 0.065C4.361 -0.122 3.27 0.099 2.355 0.681C1.44 1.262 0.777 2.155 0.51 3.163C-0.553 7.2 0.06 11.37 2.217 14.754C4.372 18.139 7.892 20.459 12.004 21.211L54.027 28.871C54.438 28.946 54.873 28.858 55.239 28.625C55.605 28.393 55.87 28.035 55.977 27.633L56.578 25.349C57.641 21.314 57.028 17.144 54.873 13.76C52.718 10.375 49.196 8.054 45.086 7.303Z"
+						fill="#704B34"
+					/>
+				</g>
+			</g>
+			<g class="avatar-eye avatar-eye--right">
+				<g>
+					<g>
+						<path
+							transform="matrix(1 0 0 1 274.964 204.122)"
+							d="M38.544 0.255L19.908 0.002C14.896 -0.066 10.002 1.855 6.308 5.344C2.614 8.833 0.42 13.603 0.207 18.605L0.009 23.32C-0.099 25.82 0.797 28.233 2.493 30.025C4.192 31.818 6.554 32.844 9.06 32.879L41.872 33.324C43.734 33.348 45.592 33.008 47.342 32.321C49.093 31.633 50.701 30.612 52.072 29.317C53.444 28.021 54.555 26.476 55.341 24.769C56.124 23.063 56.57 21.229 56.647 19.371C56.86 14.369 55.071 9.545 51.676 5.96C48.281 2.375 43.558 0.323 38.544 0.255Z"
+							fill="#FFFFFF"
+						/>
+					</g>
+				</g>
+				<g>
+					<g>
+						<g mask={`url(#${idPrefix}-mask10)`}>
+							<g class="avatar-pupil">
+								<g>
+									<path
+										transform="matrix(1 0 0 1 287.064 201.992)"
+										d="M0.396 13.728C0.723 6.043 7.231 -0.103 14.934 0.001C22.638 0.106 28.618 6.421 28.293 14.107L27.91 23.162C27.583 30.847 21.075 36.994 13.371 36.889C5.668 36.783 -0.312 30.469 0.013 22.783L0.396 13.728Z"
+										fill={`url(#${idPrefix}-paint11)`}
+									/>
+								</g>
+								<g>
+									<path
+										transform="matrix(0.978148 0.207912 -0.207912 0.978148 292.434 210.456)"
+										d="M6.459 5.382C6.459 8.355 5.013 10.765 3.229 10.765C1.446 10.765 0 8.355 0 5.382C0 2.41 1.446 0 3.229 0C5.013 0 6.459 2.41 6.459 5.382Z"
+										fill="#FFFFFF"
+										fill-opacity="0.25"
+									/>
+								</g>
+							</g>
+						</g>
+					</g>
+				</g>
+			</g>
+			<g class="avatar-eye avatar-eye--left">
+				<g>
+					<g>
+						<path
+							transform="matrix(1 0 0 1 164.41 204.122)"
+							d="M18.121 0.255L36.757 0.002C41.77 -0.066 46.662 1.855 50.356 5.344C54.051 8.833 56.246 13.603 56.457 18.605L56.657 23.319C56.763 25.82 55.869 28.233 54.171 30.025C52.474 31.818 50.112 32.844 47.605 32.879L14.792 33.324C12.931 33.348 11.072 33.008 9.322 32.321C7.572 31.633 5.965 30.612 4.593 29.317C3.221 28.021 2.11 26.476 1.325 24.769C0.54 23.063 0.096 21.229 0.017 19.371C-0.195 14.369 1.593 9.545 4.989 5.96C8.384 2.375 13.107 0.323 18.121 0.255Z"
+							fill="#FFFFFF"
+						/>
+					</g>
+				</g>
+				<g>
+					<g>
+						<g mask={`url(#${idPrefix}-mask12)`}>
+							<g class="avatar-pupil">
+								<g>
+									<path
+										transform="matrix(1 0 0 1 182.38 201.993)"
+										d="M27.909 13.728C27.583 6.043 21.075 -0.103 13.371 0.001C5.668 0.106 -0.313 6.421 0.013 14.107L0.396 23.162C0.721 30.847 7.23 36.993 14.933 36.89C22.636 36.784 28.617 30.469 28.292 22.783L27.909 13.728Z"
+										fill={`url(#${idPrefix}-paint13)`}
+									/>
+								</g>
+								<g>
+									<path
+										transform="matrix(0.978148 0.207912 -0.207912 0.978148 188.046 209.902)"
+										d="M6.459 5.382C6.459 8.355 5.013 10.765 3.229 10.765C1.446 10.765 0 8.355 0 5.382C0 2.41 1.446 0 3.229 0C5.013 0 6.459 2.41 6.459 5.382Z"
+										fill="#FFFFFF"
+										fill-opacity="0.25"
+									/>
+								</g>
+							</g>
+						</g>
+					</g>
+				</g>
+			</g>
+		</g>
+		<defs>
+			<linearGradient
+				id={`${idPrefix}-paint2`}
+				x1="219.596"
+				y1="0"
+				x2="219.596"
+				y2="456.726"
+				gradientUnits="userSpaceOnUse"
+			>
+				<stop offset="0.296" stop-color="#704B34" />
+				<stop offset="1" stop-color="#533A2A" />
+			</linearGradient>
+			<linearGradient
+				id={`${idPrefix}-paint5`}
+				x1="31.864"
+				y1="0"
+				x2="31.864"
+				y2="18.649"
+				gradientUnits="userSpaceOnUse"
+			>
+				<stop offset="0" stop-color="#704B34" />
+				<stop offset="1" stop-color="#66432E" />
+			</linearGradient>
+			<linearGradient
+				id={`${idPrefix}-paint7`}
+				x1="31.865"
+				y1="0"
+				x2="31.865"
+				y2="18.649"
+				gradientUnits="userSpaceOnUse"
+			>
+				<stop offset="0" stop-color="#704B34" />
+				<stop offset="1" stop-color="#66432E" />
+			</linearGradient>
+			<linearGradient
+				id={`${idPrefix}-paint9`}
+				x1="55.473"
+				y1="80.964"
+				x2="55.473"
+				y2="0"
+				gradientUnits="userSpaceOnUse"
+			>
+				<stop offset="0" stop-color="#533A2A" />
+				<stop offset="1" stop-color="#7C553D" />
+			</linearGradient>
+			<mask id={`${idPrefix}-mask10`} maskUnits="userSpaceOnUse" style="mask-type: alpha">
+				<g>
+					<path
+						transform="matrix(1 0 0 1 274.964 204.122)"
+						d="M38.544 0.255L19.908 0.002C14.896 -0.066 10.002 1.855 6.308 5.344C2.614 8.833 0.42 13.603 0.207 18.605L0.009 23.32C-0.099 25.82 0.797 28.233 2.493 30.025C4.192 31.818 6.554 32.844 9.06 32.879L41.872 33.324C43.734 33.348 45.592 33.008 47.342 32.321C49.093 31.633 50.701 30.612 52.072 29.317C53.444 28.021 54.555 26.476 55.341 24.769C56.124 23.063 56.57 21.229 56.647 19.371C56.86 14.369 55.071 9.545 51.676 5.96C48.281 2.375 43.558 0.323 38.544 0.255Z"
+						fill="#FFFFFF"
+					/>
+				</g>
+			</mask>
+			<linearGradient
+				id={`${idPrefix}-paint11`}
+				x1="14.934"
+				y1="0.001"
+				x2="14.433"
+				y2="36.904"
+				gradientUnits="userSpaceOnUse"
+			>
+				<stop offset="0" stop-color="#3A536C" />
+				<stop offset="1" stop-color="#708DA9" />
+			</linearGradient>
+			<mask id={`${idPrefix}-mask12`} maskUnits="userSpaceOnUse" style="mask-type: alpha">
+				<g>
+					<path
+						transform="matrix(1 0 0 1 164.41 204.122)"
+						d="M18.121 0.255L36.757 0.002C41.77 -0.066 46.662 1.855 50.356 5.344C54.051 8.833 56.246 13.603 56.457 18.605L56.657 23.319C56.763 25.82 55.869 28.233 54.171 30.025C52.474 31.818 50.112 32.844 47.605 32.879L14.792 33.324C12.931 33.348 11.072 33.008 9.322 32.321C7.572 31.633 5.965 30.612 4.593 29.317C3.221 28.021 2.11 26.476 1.325 24.769C0.54 23.063 0.096 21.229 0.017 19.371C-0.195 14.369 1.593 9.545 4.989 5.96C8.384 2.375 13.107 0.323 18.121 0.255Z"
+						fill="#FFFFFF"
+					/>
+				</g>
+			</mask>
+			<linearGradient
+				id={`${idPrefix}-paint13`}
+				x1="13.371"
+				y1="0.001"
+				x2="13.872"
+				y2="36.903"
+				gradientUnits="userSpaceOnUse"
+			>
+				<stop offset="0" stop-color="#3A536C" />
+				<stop offset="1" stop-color="#708DA9" />
+			</linearGradient>
+		</defs>
+	</svg>
+</div>
+
+<script>
+	import { initializeAvatars } from '@/components/avatar/script/eye-tracking';
+	initializeAvatars();
+</script>
+
+<style>
+	.avatar {
+		position: relative;
+		inline-size: min(100%, 27.5rem);
+		margin-inline: auto;
+	}
+	.avatar-art {
+		inline-size: 100%;
+		block-size: auto;
+		overflow: visible;
+	}
+	.avatar-head {
+		transform-origin: 50% 70%;
+		transform: rotate(var(--avatar-tilt, 0deg));
+		transition: transform var(--motion-duration-normal) var(--motion-easing);
+	}
+	.avatar-pupil {
+		transform: translate(var(--gaze-x, 0px), var(--gaze-y, 0px));
+	}
+	.avatar-eye {
+		transform-box: fill-box;
+		transform-origin: 50% 65%;
+	}
+	[data-blinking] .avatar-eye {
+		animation: blink 180ms ease-in-out;
+	}
+	[data-blinking='double'] .avatar-eye {
+		animation-name: double-blink;
+		animation-duration: 460ms;
+	}
+	[data-blinking] .avatar-eye--left {
+		animation-delay: 12ms;
+	}
+	.avatar-brow,
+	.avatar-moustache {
+		transform-box: fill-box;
+	}
+	.avatar-brow--left {
+		--brow-turn: -1.5deg;
+		transform-origin: 80% 75%;
+	}
+	.avatar-brow--right {
+		--brow-turn: 1.5deg;
+		transform-origin: 20% 75%;
+	}
+	[data-expression$='-brow'] .avatar-brow {
+		--brow-lift: -2.5px;
+		animation: brow-raise 1800ms ease-in-out;
+	}
+	[data-expression='left-brow'] .avatar-brow--left {
+		--brow-lift: -7.5px;
+		--brow-turn: -4deg;
+	}
+	[data-expression='right-brow'] .avatar-brow--right {
+		--brow-lift: -7.5px;
+		--brow-turn: 4deg;
+	}
+	.avatar-moustache--left {
+		--moustache-direction: 1;
+		transform-origin: 95% 15%;
+	}
+	.avatar-moustache--right {
+		--moustache-direction: -1;
+		transform-origin: 5% 15%;
+	}
+	[data-expression='moustache'] .avatar-moustache {
+		animation: moustache-twitch 1700ms ease-in-out;
+	}
+	@keyframes blink {
+		0%,
+		100% {
+			transform: scaleY(1);
+		}
+		30%,
+		45% {
+			transform: scaleY(0.045);
+		}
+	}
+	@keyframes double-blink {
+		0%,
+		38%,
+		48%,
+		100% {
+			transform: scaleY(1);
+		}
+		12%,
+		18%,
+		62%,
+		68% {
+			transform: scaleY(0.045);
+		}
+	}
+	@keyframes brow-raise {
+		0%,
+		100% {
+			transform: none;
+		}
+		25%,
+		62% {
+			transform: translateY(var(--brow-lift)) rotate(var(--brow-turn));
+		}
+	}
+	@keyframes moustache-twitch {
+		0%,
+		100% {
+			transform: none;
+		}
+		20%,
+		38% {
+			transform: rotate(calc(var(--moustache-direction) * 6deg));
+		}
+		54% {
+			transform: rotate(calc(var(--moustache-direction) * -1.5deg));
+		}
+		70%,
+		78% {
+			transform: rotate(calc(var(--moustache-direction) * 3deg));
+		}
+	}
+</style>

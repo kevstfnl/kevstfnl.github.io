@@ -1,17 +1,9 @@
-import type { APIRoute } from "astro";
+import type { APIRoute } from 'astro';
+import { site } from '@/config/site';
 
-const getRobotsTxt = (site: URL) => `User-agent: *
-Allow: /
-
-Sitemap: ${new URL("/sitemap-index.xml", site).href}
-`;
-
-export const GET: APIRoute = ({ site }) => {
-	if (!site) return new Response("Missing site config", { status: 500 });
-
-	return new Response(getRobotsTxt(site), {
-		headers: {
-			"Content-Type": "text/plain; charset=utf-8",
-		},
-	});
-};
+export const GET: APIRoute = () =>
+	new Response(
+		// Laisser explorer pour que les robots puissent lire les balises noindex.
+		`User-agent: *\nAllow: /\n${site.indexable ? `\nSitemap: ${site.url}/sitemap-index.xml\n` : ''}`,
+		{ headers: { 'Content-Type': 'text/plain; charset=utf-8' } },
+	);

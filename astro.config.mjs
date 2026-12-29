@@ -1,64 +1,38 @@
-import { readFileSync } from "node:fs";
-import sitemap from "@astrojs/sitemap";
-import seoGraph from "@jdevalk/astro-seo-graph/integration";
-import { defineConfig } from "astro/config";
+// @ts-check
+import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
+import { Features } from 'lightningcss';
+import { site, isIndexablePath } from './src/config/site.ts';
 
-const site = "https://kevstfnl.github.io";
-const seoGraphDist = "/node_modules/@jdevalk/astro-seo-graph/dist/";
-const stripSourcemapComment = (code) => code.replace(/\/\/# sourceMappingURL=.*$/gm, "");
+// Navigateurs modernes largement disponibles ; cible commune aux transformations JS/CSS.
+const browserTargets = ['chrome111', 'edge111', 'firefox114', 'safari16.4'];
 
+// https://docs.astro.build/en/reference/configuration-reference/
 export default defineConfig({
-	site,
-	output: "static",
-	base: "/",
-	build: {
-		inlineStylesheets: "always",
-	},
+	site: site.url,
+	output: 'static',
+	trailingSlash: 'ignore',
+	build: { format: 'directory' },
+	compressHTML: true,
 	vite: {
-		optimizeDeps: {
-			esbuildOptions: {
-				plugins: [
-					{
-						name: "ignore-astro-seo-graph-missing-sourcemaps",
-						setup(build) {
-							build.onLoad({ filter: /@jdevalk\/astro-seo-graph\/dist\/.*\.js$/ }, (args) => ({
-								contents: stripSourcemapComment(readFileSync(args.path, "utf8")),
-								loader: "js",
-							}));
-						},
-					},
-				],
+		css: {
+			transformer: 'lightningcss',
+			lightningcss: {
+				drafts: { customMedia: true },
+				include: Features.CustomMediaQueries,
 			},
 		},
-		plugins: [
-			{
-				name: "ignore-astro-seo-graph-missing-sourcemaps",
-				load(id) {
-					if (!id.includes(seoGraphDist)) {
-						return null;
-					}
-
-					return {
-						code: stripSourcemapComment(readFileSync(id, "utf8")),
-						map: null,
-					};
-				},
-			},
-		],
+		build: {
+			// Mettre en cache les styles partagés sans multiplier les petites feuilles externes.
+			assetsInlineLimit: (filePath, content) =>
+				filePath.endsWith('.css') ? content.byteLength < 2048 : undefined,
+			target: browserTargets,
+			cssTarget: browserTargets,
+			minify: 'oxc',
+			cssMinify: 'lightningcss',
+		},
 	},
-	integrations: [
-		sitemap(),
-		seoGraph({
-			validateH1: true,
-			validateUniqueMetadata: true,
-			validateImageAlt: true,
-			validateMetadataLength: true,
-			validateInternalLinks: true,
-			llmsTxt: {
-				title: "Kevin Stefanelli",
-				siteUrl: site,
-				summary: "Portfolio de Kevin Stefanelli, développeur TypeScript full-stack spécialisé en IA.",
-			},
-		}),
-	],
+	integrations: site.indexable
+		? [sitemap({ filter: (url) => isIndexablePath(new URL(url).pathname) })]
+		: [],
 });

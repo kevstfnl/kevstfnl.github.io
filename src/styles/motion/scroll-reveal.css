@@ -1,0 +1,241 @@
+@import url('../tokens/media.css');
+
+/* Résoudre les espacements fluides en longueur avant overflow-clip-margin. */
+@property --motion-clip-margin {
+	syntax: '<length>';
+	inherits: false;
+	initial-value: 0;
+}
+
+/* Aucune opacité réduite : les contrastes restent ceux du contenu statique. */
+@media screen and (prefers-reduced-motion: no-preference) {
+	@supports (animation-timeline: view()) and (animation-range: cover 0% cover 100%) {
+		:is([data-scroll-reveal], [data-motion-prose] > *) {
+			--reveal-depth: calc(var(--motion-depth-content) * var(--reveal-depth-factor));
+			--reveal-travel: calc(var(--motion-travel-content) * var(--reveal-travel-factor));
+			--reveal-depth-factor: var(--motion-mobile-depth-factor);
+			--reveal-travel-factor: var(--motion-mobile-travel-factor);
+			--reveal-x: 0;
+			--reveal-y: 1;
+
+			transform-origin: center;
+			animation:
+				scroll-page-origin auto linear both,
+				scroll-enter auto var(--motion-easing-scroll) backwards,
+				scroll-exit auto var(--motion-easing-scroll) forwards;
+			animation-timeline:
+				view(block -50vh), view(block var(--header-clearance) 0),
+				view(block var(--header-clearance) 0);
+			animation-range:
+				cover 0% cover 100%,
+				entry 0% entry 100%,
+				exit 0% exit 100%;
+		}
+
+		[data-scroll-reveal='title'],
+		[data-motion-prose] > :is(h2, h3, h4) {
+			--reveal-depth: calc(var(--motion-depth-title) * var(--reveal-depth-factor));
+			--reveal-travel: calc(var(--motion-travel-title) * var(--reveal-travel-factor));
+		}
+
+		[data-scroll-reveal='prose'],
+		[data-motion-prose] > * {
+			--reveal-depth: calc(var(--motion-depth-prose) * var(--reveal-depth-factor));
+			--reveal-travel: calc(var(--motion-travel-prose) * var(--reveal-travel-factor));
+		}
+
+		[data-scroll-reveal='panel'] {
+			--reveal-depth: calc(var(--motion-depth-panel) * var(--reveal-depth-factor));
+			--reveal-travel: calc(var(--motion-travel-panel) * var(--reveal-travel-factor));
+		}
+
+		[data-motion-shape] {
+			--shape-factor: var(--motion-mobile-depth-factor);
+			--shape-wide: calc(var(--radius-card) + var(--motion-radius-grow) * var(--shape-factor));
+			--shape-tight: max(
+				4px,
+				calc(var(--radius-card) - var(--motion-radius-tighten) * var(--shape-factor))
+			);
+
+			animation:
+				shape-enter auto var(--motion-easing-scroll) backwards,
+				shape-exit auto var(--motion-easing-scroll) forwards;
+			animation-timeline: view(block var(--header-clearance) 0);
+			animation-range:
+				entry 0% entry 100%,
+				exit 0% exit 100%;
+		}
+
+		[data-scroll-reveal][data-motion-shape] {
+			animation-name: scroll-page-origin, scroll-enter, scroll-exit, shape-enter, shape-exit;
+			animation-timing-function:
+				linear, var(--motion-easing-scroll), var(--motion-easing-scroll),
+				var(--motion-easing-scroll), var(--motion-easing-scroll);
+			animation-fill-mode: both, backwards, forwards, backwards, forwards;
+			animation-timeline:
+				view(block -50vh), view(block var(--header-clearance) 0),
+				view(block var(--header-clearance) 0), view(block var(--header-clearance) 0),
+				view(block var(--header-clearance) 0);
+			animation-range:
+				cover 0% cover 100%,
+				entry 0% entry 100%,
+				exit 0% exit 100%,
+				entry 0% entry 100%,
+				exit 0% exit 100%;
+		}
+
+		/* Une seule profondeur et une même progression pour toutes les cartes. */
+		[data-motion-group='bento'] {
+			view-timeline: --bento-reveal block;
+			view-timeline-inset: var(--header-clearance) 0;
+		}
+
+		[data-motion-group='bento'] > [data-motion-shape] {
+			animation-timeline: --bento-reveal;
+		}
+
+		@media (--tablet-up) {
+			:is([data-scroll-reveal], [data-motion-prose] > *) {
+				--reveal-depth-factor: 1;
+				--reveal-travel-factor: 1;
+			}
+
+			[data-motion-shape] {
+				--shape-factor: 1;
+			}
+
+			/* Les colonnes entrent depuis leur bord extérieur, jamais au hasard. */
+			[data-motion-direction='left'],
+			[data-motion-group='paired'] > [data-scroll-reveal]:nth-child(odd) {
+				--reveal-x: -1;
+				--reveal-y: 0;
+			}
+
+			[data-motion-direction='right'],
+			[data-motion-group='paired'] > [data-scroll-reveal]:nth-child(even) {
+				--reveal-x: 1;
+				--reveal-y: 0;
+			}
+		}
+
+		@media (--tablet-up) and (--sticky-media-height) {
+			/* Le maintien sticky allonge cover : suivre uniquement l’entrée et la sortie. */
+			[data-motion-sticky] {
+				transform-origin: var(--reveal-origin-x, 50%) calc(50vh - var(--header-clearance));
+				animation-name: sticky-origin-enter, sticky-origin-exit, scroll-enter, scroll-exit;
+				animation-timing-function:
+					linear, linear, var(--motion-easing-scroll), var(--motion-easing-scroll);
+				animation-fill-mode: backwards, forwards, backwards, forwards;
+				animation-timeline: view(block var(--header-clearance) 0);
+				animation-range:
+					entry -100vh entry 100%,
+					exit 0% exit calc(100% + 100vh),
+					entry 0% entry 100%,
+					exit 0% exit 100%;
+			}
+		}
+
+		/* Ne pas cumuler deux profondeurs sur un même bloc de lecture. */
+		[data-scroll-reveal] [data-scroll-reveal],
+		:is([data-scroll-reveal], [data-motion-prose] > *, [data-motion-shape]):is(
+			:focus-visible,
+			:has(:focus-visible)
+		),
+		[data-motion-group='bento']:has(:focus-visible) [data-motion-shape],
+		[data-tab-panel][inert] :is([data-scroll-reveal], [data-motion-shape]),
+		[data-tab-panel]:is(:focus-visible, :has(:focus-visible))
+			:is([data-scroll-reveal], [data-motion-prose] > *, [data-motion-shape]) {
+			animation: none;
+		}
+	}
+}
+
+@keyframes scroll-enter {
+	from {
+		filter: blur(calc(var(--reveal-depth) * var(--motion-blur-per-depth) / 2));
+
+		/* Compenser le pivot commun pour que le slide garde son sens visuel. */
+		transform: translate(
+				calc(
+					var(--reveal-x) * var(--reveal-travel) + (50% - var(--reveal-origin-x, 50%)) *
+						var(--reveal-depth) / 2
+				),
+				calc(var(--reveal-y) * var(--reveal-travel))
+			)
+			scale(calc(1 - var(--reveal-depth) / 2));
+	}
+
+	to {
+		filter: none;
+		transform: none;
+	}
+}
+
+@keyframes scroll-exit {
+	from {
+		filter: none;
+		transform: none;
+	}
+
+	to {
+		filter: blur(calc(var(--reveal-depth) * var(--motion-blur-per-depth)));
+		transform: scale(calc(1 - var(--reveal-depth)));
+	}
+}
+
+/* La plage élargie conserve le repère commun jusque sous la navigation. */
+@keyframes scroll-page-origin {
+	from {
+		transform-origin: var(--reveal-origin-x, 50%) -100vh;
+	}
+
+	to {
+		transform-origin: var(--reveal-origin-x, 50%) calc(100vh + 100%);
+	}
+}
+
+@keyframes sticky-origin-enter {
+	from {
+		transform-origin: var(--reveal-origin-x, 50%) -150vh;
+	}
+
+	to {
+		transform-origin: var(--reveal-origin-x, 50%) calc(-50vh + 100%);
+	}
+}
+
+@keyframes sticky-origin-exit {
+	from {
+		transform-origin: var(--reveal-origin-x, 50%) calc(50vh - var(--header-clearance));
+	}
+
+	to {
+		transform-origin: var(--reveal-origin-x, 50%) calc(150vh - var(--header-clearance) + 100%);
+	}
+}
+
+@keyframes shape-enter {
+	from {
+		border-radius: var(--shape-tight);
+	}
+
+	to {
+		border-radius: var(--radius-card);
+	}
+}
+
+@keyframes shape-exit {
+	from {
+		border-radius: var(--radius-card);
+	}
+
+	to {
+		border-radius: var(--shape-wide);
+	}
+}
+
+@media print {
+	:is([data-scroll-reveal], [data-motion-prose] > *, [data-motion-shape]) {
+		animation: none;
+	}
+}

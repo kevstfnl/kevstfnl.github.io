@@ -1,0 +1,145 @@
+---
+import { randomUUID } from 'node:crypto';
+import { Menu, X } from '@lucide/astro';
+import { navigation, type NavigationItem } from '@/data/navigation';
+import NavigationLinks from '@/components/navigation/navigation-links/NavigationLinks.astro';
+
+interface Props {
+	name: string;
+	links: readonly NavigationItem[];
+}
+const { name, links } = Astro.props;
+const menuId = `navigation-${randomUUID()}`;
+---
+
+<mobile-menu>
+	<button
+		class="menu-toggle"
+		type="button"
+		data-menu-toggle
+		aria-label={navigation.openLabel}
+		aria-controls={menuId}
+		aria-expanded="false"
+		hidden
+	>
+		<Menu size={24} aria-hidden="true" />
+	</button>
+	<details data-menu-fallback>
+		<summary class="menu-toggle" aria-label={navigation.openLabel}>
+			<Menu size={24} aria-hidden="true" />
+		</summary>
+		<div class="fallback-links">
+			<NavigationLinks label={navigation.label} items={links} variant="list" />
+		</div>
+	</details>
+	<dialog id={menuId} aria-labelledby={`${menuId}-title`}>
+		<div class="menu-header">
+			<p id={`${menuId}-title`}>{name}</p>
+			<button class="menu-toggle" type="button" data-menu-close aria-label={navigation.closeLabel}>
+				<X size={24} aria-hidden="true" />
+			</button>
+		</div>
+		<div class="menu-links">
+			<NavigationLinks label={navigation.label} items={links} variant="list" />
+		</div>
+	</dialog>
+</mobile-menu>
+
+<script>
+	import { MobileMenu } from './script/mobile-menu';
+	if (!customElements.get('mobile-menu')) customElements.define('mobile-menu', MobileMenu);
+</script>
+
+<style>
+	@import url('../../../styles/tokens/media.css');
+	mobile-menu {
+		display: block;
+	}
+	.menu-toggle {
+		display: grid;
+		place-items: center;
+		inline-size: 2.75rem;
+		block-size: 2.75rem;
+		padding: 0;
+		border: 1px solid var(--color-separator);
+		border-radius: var(--radius-field);
+		color: var(--color-text);
+		background: var(--color-menu-background);
+		cursor: pointer;
+		list-style: none;
+	}
+	.menu-toggle::-webkit-details-marker {
+		display: none;
+	}
+	.menu-toggle:where(:hover, :focus-visible) {
+		background: var(--color-announcement-background);
+	}
+	dialog {
+		position: fixed;
+		inset: 0;
+		inline-size: 100%;
+		max-inline-size: none;
+		block-size: 100%;
+		max-block-size: none;
+		margin: 0;
+		padding: max(var(--space-5), env(safe-area-inset-top))
+			max(var(--page-gutter), env(safe-area-inset-right))
+			max(var(--space-5), env(safe-area-inset-bottom))
+			max(var(--page-gutter), env(safe-area-inset-left));
+		border: 0;
+		overflow: auto;
+		overscroll-behavior: contain;
+		color: var(--color-text);
+		background: var(--color-menu-background);
+	}
+	dialog::backdrop {
+		background: var(--color-menu-background);
+	}
+	.menu-header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-4);
+	}
+	.menu-header p {
+		min-inline-size: 0;
+		margin: 0;
+		font-size: var(--text-brand);
+		font-weight: var(--font-weight-bold);
+		overflow-wrap: anywhere;
+	}
+	.menu-toggle {
+		flex: none;
+	}
+	.menu-links,
+	.fallback-links {
+		display: grid;
+	}
+	.menu-links {
+		max-inline-size: var(--content-width);
+		margin-block-start: var(--space-7);
+		margin-inline: auto;
+	}
+	.fallback-links {
+		position: absolute;
+		inset-inline-start: auto;
+		inset-inline-end: 0;
+		inset-block-start: 100%;
+		inline-size: calc(100vw - 2 * var(--page-gutter));
+		z-index: 1;
+		padding: var(--space-5);
+		border-radius: var(--radius-card);
+		background: var(--color-menu-background);
+		box-shadow: var(--shadow-panel);
+	}
+	@media (--desktop) {
+		mobile-menu {
+			display: none;
+		}
+	}
+	@media print {
+		mobile-menu {
+			display: none;
+		}
+	}
+</style>

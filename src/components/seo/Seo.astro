@@ -1,0 +1,61 @@
+---
+import { site } from '@/config/site';
+import { profile } from '@/content/shared/profile';
+import { buildMetadata, type PageMetadata } from '@/lib/seo/metadata';
+import { buildStructuredData, serializeStructuredData } from '@/lib/seo/structured-data';
+import { markdownUrl } from '@/lib/content/markdown';
+
+type Props = PageMetadata;
+const page = buildMetadata(Astro.props, Astro.url.pathname);
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{page.title}</title>
+<meta name="description" content={page.description} />
+<meta name="author" content={profile.name} />
+<meta
+	name="robots"
+	content={page.indexable ? 'index, follow, max-image-preview:large' : 'noindex, follow'}
+/>
+<link rel="canonical" href={page.canonical} />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+{site.indexable && <link rel="sitemap" href="/sitemap-index.xml" />}
+{page.indexable && (
+	<>
+		<link rel="alternate" type="text/markdown" href={markdownUrl(page.canonical)} />
+		<link rel="describedby" type="text/plain" href="/llms.txt" />
+	</>
+)}
+<meta property="og:type" content={page.article ? 'article' : 'website'} />
+<meta property="og:locale" content={site.locale} />
+<meta property="og:site_name" content={profile.name} />
+<meta property="og:title" content={page.title} />
+<meta property="og:description" content={page.description} />
+<meta property="og:url" content={page.canonical} />
+<meta name="twitter:card" content={page.image ? 'summary_large_image' : 'summary'} />
+<meta name="twitter:title" content={page.title} />
+<meta name="twitter:description" content={page.description} />
+{page.image && (
+	<>
+		<meta property="og:image" content={page.image.url} />
+		<meta property="og:image:alt" content={page.image.alt} />
+		<meta property="og:image:width" content={String(page.image.width)} />
+		<meta property="og:image:height" content={String(page.image.height)} />
+		<meta name="twitter:image" content={page.image.url} />
+		<meta name="twitter:image:alt" content={page.image.alt} />
+	</>
+)}
+{page.article && (
+	<>
+		<meta property="article:published_time" content={page.article.publishedAt.toISOString()} />
+		{page.article.updatedAt && (
+			<meta property="article:modified_time" content={page.article.updatedAt.toISOString()} />
+		)}
+	</>
+)}
+<script
+	type="application/ld+json"
+	is:inline
+	set:html={serializeStructuredData(buildStructuredData(page))}
+/>

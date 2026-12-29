@@ -1,33 +1,53 @@
 {
-	"name": "portfolio",
-	"description": "My personnal portfolio build with astro.",
-	"author": "Kevin Stefanelli",
+	"name": "kevstfnl.github.io",
 	"type": "module",
-	"private": true,
 	"version": "0.0.1",
+	"private": true,
+	"packageManager": "pnpm@12.31.0",
+	"engines": {
+		"node": "^24.20.0",
+		"pnpm": "^12.3.4"
+	},
 	"scripts": {
-		"dev": "astro dev",
+		"dev": "astro dev --background",
+		"dev:stop": "astro dev stop",
+		"dev:status": "astro dev status",
+		"dev:logs": "astro dev logs",
+		"check": "astro check",
+		"format": "oxfmt --write .",
+		"format:check": "oxfmt --check .",
+		"lint": "pnpm lint:code && pnpm lint:astro && pnpm lint:css",
+		"test": "node --test tests/*.test.ts",
 		"build": "astro build",
+		"audit:build": "node scripts/audit-build.mjs",
+		"audit:publication": "node scripts/audit-publication.mjs",
+		"audit:lighthouse": "lhci autorun",
+		"validate": "pnpm format:check && pnpm lint && pnpm check && pnpm test && pnpm build && pnpm audit:build && pnpm audit:publication",
 		"preview": "astro preview",
 		"astro": "astro",
-		"clean": "rm -rf dist .astro",
-		"postclean": "astro sync",
-		"check": "biome check --write"
+		"lint:code": "oxlint --deny-warnings .",
+		"lint:astro": "eslint \"src/**/*.astro\" --cache --cache-location node_modules/.cache/eslint",
+		"lint:css": "stylelint \"src/**/*.css\" --cache --cache-location node_modules/.cache/stylelint"
 	},
 	"dependencies": {
-		"@astrojs/sitemap": "^3.7.2",
-		"@jdevalk/astro-seo-graph": "^1.4.1",
-		"@jdevalk/seo-graph-core": "^0.6.2",
-		"@playform/compress": "^0.2.3",
-		"@tailwindcss/vite": "^4.3.0",
-		"astro": "^6.3.3",
-		"astro-compressor": "^1.3.0",
-		"astro-icon": "^1.1.5",
-		"shiki": "^3.23.0"
+		"@astrojs/sitemap": "3.7.8",
+		"@lucide/astro": "^1.96.0",
+		"astro": "^7.5.3"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "1.9.4",
-		"fs": "^0.0.1-security",
-		"lightningcss": "^1.32.0"
+		"@astrojs/check": "^0.9.12",
+		"@lhci/cli": "^0.18.0",
+		"@types/node": "^24.19.5",
+		"@typescript-eslint/parser": "^8.79.0",
+		"eslint": "^10.17.0",
+		"eslint-plugin-astro": "^3.2.3",
+		"eslint-plugin-jsx-a11y-x": "^0.2.1",
+		"lightningcss": "1.33.0",
+		"linkedom": "^0.18.15",
+		"oxfmt": "^0.84.0",
+		"oxlint": "^1.100.0",
+		"stylelint": "^18.3.0",
+		"stylelint-config-standard": "^41.1.0",
+		"typescript": "~6.0.3"
 	}
 }

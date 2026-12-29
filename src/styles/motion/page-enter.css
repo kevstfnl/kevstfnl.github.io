@@ -1,0 +1,47 @@
+/* L’entrée temporelle anime une boîte distincte des éléments liés au scroll. */
+@media screen and (prefers-reduced-motion: no-preference) {
+	[data-page-enter] {
+		animation: page-enter var(--motion-duration-entrance) var(--motion-easing) backwards;
+	}
+
+	[data-page-enter='after-hero'] {
+		animation-delay: var(--motion-stagger-entrance);
+	}
+
+	[data-page-enter]:is(:focus-visible, :has(:focus-visible)) {
+		animation: none;
+	}
+}
+
+@keyframes page-enter {
+	from {
+		translate: 0 var(--motion-enter-distance);
+	}
+
+	to {
+		translate: 0 0;
+	}
+}
+
+@media print {
+	[data-page-enter] {
+		animation: none;
+	}
+}
+
+/* L’entrée d’un onglet et la profondeur de ses cartes utilisent deux boîtes. */
+@media screen and (prefers-reduced-motion: no-preference) {
+	[data-tabs][data-enhanced] [data-tab-panel][aria-hidden='true'] [data-panel-enter] {
+		transform: translateY(calc(var(--motion-enter-distance) / 2));
+	}
+
+	[data-tabs][data-enhanced] [data-tab-panel][aria-hidden='false'] [data-panel-enter] {
+		transition: transform var(--motion-duration-normal) var(--motion-easing);
+	}
+
+	[data-tabs][data-enhanced]
+		[data-tab-panel]:is(:focus-visible, :has(:focus-visible))
+		[data-panel-enter] {
+		transition: none;
+	}
+}
