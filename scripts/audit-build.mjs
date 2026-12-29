@@ -189,9 +189,55 @@ for (const file of htmlFiles) {
 		);
 	}
 	const socialImage = document.querySelector('meta[property="og:image"]')?.getAttribute('content');
-	if (socialImage) {
-		const imageUrl = new URL(socialImage);
-		if (imageUrl.origin === url.origin) await access(fileForUrl(imageUrl));
+	assert.ok(socialImage, `${label} : image de partage manquante.`);
+	const imageUrl = new URL(socialImage);
+	if (imageUrl.origin === url.origin) await access(fileForUrl(imageUrl));
+	for (const [property, name, expected] of [
+		['og:title', 'twitter:title', title],
+		[
+			'og:description',
+			'twitter:description',
+			document.querySelector('meta[name="description"]').content,
+		],
+		['og:image', 'twitter:image', socialImage],
+		['og:image:alt', 'twitter:image:alt', undefined],
+	]) {
+		const value = document.querySelector(`meta[property="${property}"]`)?.getAttribute('content');
+		assert.ok(value?.trim(), `${label} : ${property} manquant.`);
+		if (expected !== undefined) assert.equal(value, expected, `${label} : ${property} incohérent.`);
+		assert.equal(
+			document.querySelector(`meta[name="${name}"]`)?.getAttribute('content'),
+			value,
+			`${label} : ${name} incohérent.`,
+		);
+	}
+	for (const dimension of ['width', 'height']) {
+		assert.ok(
+			Number(
+				document.querySelector(`meta[property="og:image:${dimension}"]`)?.getAttribute('content'),
+			) > 0,
+			`${label} : dimension sociale ${dimension} manquante.`,
+		);
+	}
+	if (imageUrl.origin === url.origin && imageUrl.pathname.endsWith('.png')) {
+		const image = await readFile(fileForUrl(imageUrl));
+		assert.equal(
+			image.subarray(0, 8).toString('hex'),
+			'89504e470d0a1a0a',
+			`${label} : PNG social invalide.`,
+		);
+		for (const [dimension, offset] of [
+			['width', 16],
+			['height', 20],
+		]) {
+			assert.equal(
+				image.readUInt32BE(offset),
+				Number(
+					document.querySelector(`meta[property="og:image:${dimension}"]`).getAttribute('content'),
+				),
+				`${label} : dimension sociale ${dimension} différente du fichier.`,
+			);
+		}
 	}
 }
 
