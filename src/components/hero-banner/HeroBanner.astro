@@ -14,6 +14,7 @@ const { title, description, label, scrollReveal = true } = Astro.props;
 <div class="hero-track">
 	<header class="hero-banner" data-scroll-reveal={scrollReveal ? 'panel' : undefined}>
 		<div class="copy" data-page-enter>
+			<slot name="meta" />
 			<div class="heading">
 				{label && <p class="label">{label}</p>}
 				<h1>{title}</h1>

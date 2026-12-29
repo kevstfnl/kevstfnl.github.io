@@ -9,6 +9,7 @@
 	--motion-easing: cubic-bezier(0.2, 0.7, 0.2, 1);
 	--motion-easing-scroll: cubic-bezier(0.4, 0, 0.6, 1);
 	--motion-enter-distance: 16px;
+	--motion-link-shift: 4px;
 	--motion-depth-panel: 0.2;
 	--motion-depth-title: 0.06;
 	--motion-depth-content: 0.08;

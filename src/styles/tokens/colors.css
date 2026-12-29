@@ -46,6 +46,12 @@
 	--color-field-border: var(--color-status);
 
 	/* États des actions dérivés de la palette. */
+	--color-card-hover-background: color-mix(
+		in srgb,
+		var(--color-card-background) 96%,
+		var(--color-text)
+	);
+	--color-card-hover-border: color-mix(in srgb, var(--color-card-border) 80%, var(--color-text));
 	--color-action-hover-background: color-mix(
 		in srgb,
 		var(--color-action-background) 86%,

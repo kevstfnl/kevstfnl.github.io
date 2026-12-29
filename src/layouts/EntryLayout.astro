@@ -1,9 +1,15 @@
 ---
+import { ArrowLeft } from '@lucide/astro';
 import Image from '@/components/image/Image.astro';
 import HeroBanner from '@/components/hero-banner/HeroBanner.astro';
+import Button from '@/components/button/Button.astro';
+import Section from '@/components/section/Section.astro';
+import ContactBanner from '@/components/contact-banner/ContactBanner.astro';
 import type { CollectionEntry } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { profile } from '@/content/shared/profile';
+import { contact } from '@/content/shared/contact';
+import { entryPages, entryMetadata } from '@/content/shared/entry-page';
 import { formatEditorialDate } from '@/lib/content/format-date';
 
 interface Props {
@@ -13,6 +19,7 @@ interface Props {
 
 const { entry, kind } = Astro.props;
 const { title, description, cover, publishedAt, updatedAt } = entry.data;
+const page = entryPages[kind];
 ---
 
 <BaseLayout
@@ -29,48 +36,87 @@ const { title, description, cover, publishedAt, updatedAt } = entry.data;
 			: undefined
 	}
 	article={kind === 'article' ? { publishedAt, updatedAt } : undefined}
-	contentWidth="page"
+	contentWidth="full"
 >
 	<article>
-		<HeroBanner title={title} description={description}>
-			<div class="metadata" slot="details">
-				<p>
-					Par{' '}
-					<a href="/" rel="author">
-						{profile.name}
-					</a>
-				</p>
-				<p>
-					Publié le{' '}
+		<div class="page-frame">
+			<HeroBanner title={title} description={description}>
+				<div class="entry-heading" slot="meta">
+					<Button href={page.backHref} variant="inverse-secondary" iconPosition="start">
+						{page.backLabel}
+						<ArrowLeft slot="icon" size={18} aria-hidden="true" />
+					</Button>
 					<time datetime={publishedAt.toISOString()}>{formatEditorialDate(publishedAt)}</time>
+				</div>
+				<div class="metadata" slot="details">
+					<p>
+						{entryMetadata.authorLabel}{' '}
+						<a href="/" rel="author">
+							{profile.name}
+						</a>
+					</p>
 					{updatedAt && (
-						<>
-							{' '}
-							· Mis à jour le{' '}
+						<p>
+							{entryMetadata.updatedLabel}{' '}
 							<time datetime={updatedAt.toISOString()}>{formatEditorialDate(updatedAt)}</time>
-						</>
+						</p>
 					)}
-				</p>
-			</div>
-		</HeroBanner>
-		<div class="entry-body" data-motion-prose>
-			<a href="/">Retour à l’accueil</a>
-			{cover && (
-				<Image
-					src={cover.src}
-					alt={cover.alt}
-					widths={[480, 960, 1440]}
-					sizes="(max-width: 48rem) 100vw, 70ch"
-					loading="eager"
-					decoding="async"
-				/>
-			)}
-			<slot />
+				</div>
+			</HeroBanner>
+		</div>
+		<div class="entry-section">
+			<Section id={page.section.id} label={page.section.label} tone="light" followingSurface="page">
+				<h2 class="sr-only" id={`${page.section.id}-title`}>
+					{page.section.label}
+				</h2>
+				<div class="entry-body">
+					<div class="prose" data-motion-prose>
+						{cover && (
+							<Image
+								src={cover.src}
+								alt={cover.alt}
+								widths={[480, 960, 1440]}
+								sizes="(max-width: 48rem) 100vw, 70ch"
+								loading="eager"
+								decoding="async"
+							/>
+						)}
+						<slot />
+					</div>
+					<div class="entry-return">
+						<Button href={page.backHref} variant="secondary" iconPosition="start">
+							{page.backLabel}
+							<ArrowLeft slot="icon" size={18} aria-hidden="true" />
+						</Button>
+					</div>
+				</div>
+			</Section>
 		</div>
 	</article>
+	<div class="contact-frame page-frame">
+		<ContactBanner
+			id="contact"
+			title={contact.title}
+			description={contact.description}
+			href={`mailto:${profile.email}`}
+			actionLabel={contact.actionLabel}
+		/>
+	</div>
 </BaseLayout>
 
 <style>
+	.entry-heading {
+		display: flex;
+		align-items: center;
+		justify-content: start;
+		flex-wrap: wrap;
+		gap: var(--space-4);
+		color: var(--color-inverse-introduction);
+		font-size: var(--text-small);
+	}
+	.entry-heading :global(.button) {
+		padding-inline: var(--space-4);
+	}
 	.metadata {
 		display: grid;
 		gap: var(--space-2);
@@ -84,6 +130,49 @@ const { title, description, cover, publishedAt, updatedAt } = entry.data;
 	.entry-body {
 		max-inline-size: var(--content-width);
 		margin-inline: auto;
+	}
+	.entry-section {
 		margin-block-start: var(--hero-section-gap);
+	}
+	.entry-return {
+		margin-block-start: var(--space-6);
+	}
+	.prose {
+		line-height: 1.65;
+	}
+	.prose :global(> :first-child) {
+		margin-block-start: 0;
+	}
+	.prose :global(> :last-child) {
+		margin-block-end: 0;
+	}
+	.prose :global(h2) {
+		margin-block: var(--space-7) var(--space-4);
+		font-size: var(--text-project);
+		line-height: 1.3;
+	}
+	.prose :global(h3) {
+		margin-block: var(--space-6) var(--space-3);
+		font-size: var(--text-step-title);
+		line-height: 1.4;
+	}
+	.prose :global(p),
+	.prose :global(ul),
+	.prose :global(ol) {
+		margin-block: var(--space-4);
+	}
+	.prose :global(li + li) {
+		margin-block-start: var(--space-2);
+	}
+	.prose :global(pre) {
+		max-inline-size: 100%;
+		padding: var(--space-5);
+		border-radius: var(--radius-field);
+		font-size: var(--text-technology);
+	}
+	.prose :global(img) {
+		max-inline-size: 100%;
+		block-size: auto;
+		border-radius: var(--radius-field);
 	}
 </style>

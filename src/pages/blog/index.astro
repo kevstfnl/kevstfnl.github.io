@@ -16,6 +16,7 @@ const articles = await getPublishedEntries('articles');
 			href={entryPath('articles', entry.id)}
 			publishedAt={entry.data.publishedAt}
 			cover={entry.data.cover}
+			icon={entry.data.icon}
 		/>
 	))}
 </CollectionLayout>
