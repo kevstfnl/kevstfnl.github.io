@@ -4,6 +4,7 @@ import Image from '@/components/image/Image.astro';
 import HeroBanner from '@/components/hero-banner/HeroBanner.astro';
 import Button from '@/components/button/Button.astro';
 import Section from '@/components/section/Section.astro';
+import Prose from '@/components/prose/Prose.astro';
 import ContactBanner from '@/components/contact-banner/ContactBanner.astro';
 import type { CollectionEntry } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -70,7 +71,7 @@ const page = entryPages[kind];
 					{page.section.label}
 				</h2>
 				<div class="entry-body">
-					<div class="prose" data-motion-prose>
+					<Prose>
 						{cover && (
 							<Image
 								src={cover.src}
@@ -82,7 +83,7 @@ const page = entryPages[kind];
 							/>
 						)}
 						<slot />
-					</div>
+					</Prose>
 					<div class="entry-return">
 						<Button href={page.backHref} variant="secondary" iconPosition="start">
 							{page.backLabel}
@@ -136,43 +137,5 @@ const page = entryPages[kind];
 	}
 	.entry-return {
 		margin-block-start: var(--space-6);
-	}
-	.prose {
-		line-height: 1.65;
-	}
-	.prose :global(> :first-child) {
-		margin-block-start: 0;
-	}
-	.prose :global(> :last-child) {
-		margin-block-end: 0;
-	}
-	.prose :global(h2) {
-		margin-block: var(--space-7) var(--space-4);
-		font-size: var(--text-project);
-		line-height: 1.3;
-	}
-	.prose :global(h3) {
-		margin-block: var(--space-6) var(--space-3);
-		font-size: var(--text-step-title);
-		line-height: 1.4;
-	}
-	.prose :global(p),
-	.prose :global(ul),
-	.prose :global(ol) {
-		margin-block: var(--space-4);
-	}
-	.prose :global(li + li) {
-		margin-block-start: var(--space-2);
-	}
-	.prose :global(pre) {
-		max-inline-size: 100%;
-		padding: var(--space-5);
-		border-radius: var(--radius-field);
-		font-size: var(--text-technology);
-	}
-	.prose :global(img) {
-		max-inline-size: 100%;
-		block-size: auto;
-		border-radius: var(--radius-field);
 	}
 </style>

@@ -12,7 +12,7 @@ interface Props {
 	socialLabel: string;
 	navigation: readonly NavigationItem[];
 	socialLinks: readonly NavigationItem[];
-	legalLink?: NavigationItem;
+	legalLinks: readonly NavigationItem[];
 	year: number;
 }
 const {
@@ -23,10 +23,11 @@ const {
 	socialLabel,
 	navigation,
 	socialLinks,
-	legalLink,
+	legalLinks,
 	year,
 } = Astro.props;
 const selected = currentNavigationIndex(navigation, Astro.url.pathname);
+const selectedLegal = currentNavigationIndex(legalLinks, Astro.url.pathname);
 ---
 
 <footer class="site-footer">
@@ -73,7 +74,13 @@ const selected = currentNavigationIndex(navigation, Astro.url.pathname);
 				<p>
 					© {year} {name}
 				</p>
-				{legalLink && <a href={legalLink.href}>{legalLink.label}</a>}
+				<div class="legal-links">
+					{legalLinks.map(({ href, label }, index) => (
+						<a href={href} aria-current={index === selectedLegal ? 'page' : undefined}>
+							{label}
+						</a>
+					))}
+				</div>
 			</div>
 		</div>
 	</div>
@@ -168,12 +175,15 @@ const selected = currentNavigationIndex(navigation, Astro.url.pathname);
 		color: var(--color-text);
 		text-decoration: underline;
 	}
-	.legal {
+	.legal,
+	.legal-links {
 		display: flex;
 		align-items: center;
-		justify-content: space-between;
 		flex-wrap: wrap;
 		gap: var(--space-2) var(--space-5);
+	}
+	.legal {
+		justify-content: space-between;
 		padding-block-start: var(--space-5);
 		border-block-start: 1px solid var(--color-separator);
 		color: var(--color-text-muted);

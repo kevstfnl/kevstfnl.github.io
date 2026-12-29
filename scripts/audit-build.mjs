@@ -6,6 +6,7 @@ import { parseHTML } from 'linkedom';
 import { site, isIndexablePath } from '../src/config/site.ts';
 import { markdownUrl, markdownText } from '../src/lib/content/markdown.ts';
 import { profile } from '../src/content/shared/profile.ts';
+import { legalPages } from '../src/content/legal/page.ts';
 
 const root = path.resolve('dist');
 
@@ -54,6 +55,12 @@ for (const file of htmlFiles) {
 			inlineSources['.js'].add(script.textContent);
 	}
 	const label = path.relative(root, file);
+	for (const page of legalPages) {
+		assert.ok(
+			document.querySelector(`footer a[href="${page.pathname}"]`),
+			`${label} : page légale inaccessible depuis le pied de page (${page.pathname}).`,
+		);
+	}
 	// Une seule profondeur par bloc, indépendante de l’entrée au chargement.
 	assert.equal(
 		document.querySelectorAll('[data-scroll-reveal] [data-scroll-reveal]').length,

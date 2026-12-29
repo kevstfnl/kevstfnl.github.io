@@ -10,3 +10,13 @@
 - Les index Blog et Projets affichent toutes les entrées publiées, ou leur état vide lorsqu’il n’y en a aucune. Garder les exemples de la maquette hors des collections ; une absence de contenu n’est pas un chargement en cours.
 - La date est évaluée au build : une publication future nécessite un rebuild. Les avertissements de collections vides sont attendus ; conserver leurs `.gitkeep`, sans faux contenu pour les supprimer.
 - Toute automatisation éditoriale propose une PR en brouillon (`draft: true`), avec source traçable et relecture humaine. Préserver les identifiants et modifications manuelles ; ne pas publier de contenu généré non vérifié.
+
+## Informations légales et confidentialité
+
+Les textes légaux doivent décrire le statut de l’éditeur, les services réellement utilisés et les pratiques effectives de traitement des données. Revoir ces informations avant toute modification de statut, d’hébergement, de messagerie, de stockage navigateur ou de collecte de données. Les versions HTML et Markdown partagent les mêmes contenus ; ne pas les éditer séparément.
+
+Pour un éditeur non professionnel qui préserve son adresse complète et son téléphone, vérifier avant publication que les éléments d’identification exigés par l’[article 1-1 de la LCEN](https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000049568614) ont bien été communiqués à l’hébergeur. Une ville seule ne remplace pas un domicile complet ; ne pas déduire que les informations d’un profil GitHub suffisent à satisfaire cette condition. Ces coordonnées privées ne doivent pas être ajoutées au dépôt.
+
+Une politique de conservation annoncée doit être appliquée dans la messagerie, y compris aux pièces jointes. Informer des traitements techniques de l’hébergeur et des prestataires sans inventer leurs durées de conservation ni garantir une localisation exclusivement européenne. Vérifier leurs politiques officielles lors des mises à jour.
+
+Sources : [information des personnes — CNIL](https://www.cnil.fr/fr/conformite-rgpd-information-des-personnes-et-transparence), [cookies et exemptions — CNIL](https://www.cnil.fr/fr/cookies-et-autres-traceurs/regles/cookies/comment-mettre-mon-site-web-en-conformite), [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages), [confidentialité GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement), [confidentialité Google](https://policies.google.com/privacy?hl=fr), [coordonnées GitHub — RIPE NCC](https://www.ripe.net/membership/member-support/list-of-members/us/github/).

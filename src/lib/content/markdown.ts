@@ -3,6 +3,7 @@ import { profile } from '../../content/shared/profile.ts';
 import { biography } from '../../content/biography/page.ts';
 import { blog } from '../../content/blog/page.ts';
 import { projectsPage } from '../../content/projects/page.ts';
+import { legalPages } from '../../content/legal/page.ts';
 import { canonicalUrl } from '../seo/metadata.ts';
 import { entryPath } from './entry-path.ts';
 
@@ -62,6 +63,11 @@ export function serializeLlmsIndex(
 			`- [${markdownText(blog.title)}](${markdownUrl('/blog/')}): ${markdownText(blog.description)}`,
 			`- [${markdownText(projectsPage.title)}](${markdownUrl('/projets/')}): ${markdownText(projectsPage.description)}`,
 			...sections,
+			'## Informations légales',
+			...legalPages.map(
+				(page) =>
+					`- [${markdownText(page.title)}](${markdownUrl(page.pathname)}): ${markdownText(page.description)}`,
+			),
 		].join('\n\n') + '\n'
 	);
 }

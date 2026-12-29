@@ -1,0 +1,57 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import HeroBanner from '@/components/hero-banner/HeroBanner.astro';
+import Section from '@/components/section/Section.astro';
+import Prose from '@/components/prose/Prose.astro';
+import type { LegalPage } from '@/content/legal/page';
+
+interface Props {
+	page: LegalPage;
+}
+
+const { page } = Astro.props;
+---
+
+<BaseLayout title={page.title} description={page.description} contentWidth="full">
+	<div class="page-frame">
+		<HeroBanner title={page.title} description={page.description} />
+	</div>
+	<div class="legal-section">
+		<Section id="informations" label={page.sectionLabel} tone="light" followingSurface="page">
+			<h2 class="sr-only" id="informations-title">
+				{page.sectionLabel}
+			</h2>
+			<div class="legal-body">
+				<Prose>
+					{page.sections.map((section) => (
+						<>
+							<h2 id={section.id}>{section.title}</h2>
+							{section.paragraphs.map((paragraph) => (
+								<p>{paragraph}</p>
+							))}
+							{section.links && (
+								<ul>
+									{section.links.map(({ href, label }) => (
+										<li>
+											<a href={href}>{label}</a>
+										</li>
+									))}
+								</ul>
+							)}
+						</>
+					))}
+				</Prose>
+			</div>
+		</Section>
+	</div>
+</BaseLayout>
+
+<style>
+	.legal-section {
+		margin-block-start: var(--hero-section-gap);
+	}
+	.legal-body {
+		max-inline-size: var(--content-width);
+		margin-inline: auto;
+	}
+</style>
