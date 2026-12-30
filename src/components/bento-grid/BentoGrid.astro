@@ -1,0 +1,48 @@
+---
+interface Props {
+	as?: 'div' | 'ol';
+}
+const { as: Tag = 'div' } = Astro.props;
+---
+
+<Tag class="bento-grid" data-scroll-reveal="panel" data-motion-group="bento">
+	<slot />
+</Tag>
+
+<style>
+	@import url('../../styles/tokens/media.css');
+	.bento-grid {
+		display: grid;
+		gap: var(--space-4);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.bento-grid > :global(*) {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-5);
+		min-inline-size: 0;
+		padding: var(--space-5);
+		border: 1px solid var(--color-expertise-border);
+		border-radius: var(--radius-card);
+		background: var(--color-expertise-background);
+	}
+	@media (--tablet-up) {
+		.bento-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	@media (--desktop) {
+		.bento-grid {
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+		}
+		.bento-grid > :global(*) {
+			grid-column: span 5;
+		}
+		.bento-grid > :global(:nth-child(4n + 1)),
+		.bento-grid > :global(:nth-child(4n)) {
+			grid-column: span 7;
+		}
+	}
+</style>

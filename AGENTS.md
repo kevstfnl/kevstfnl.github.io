@@ -10,7 +10,7 @@ Lire uniquement les guides utiles à la tâche, puis le code concerné :
 
 | Besoin                                          | Source                                 |
 | ----------------------------------------------- | -------------------------------------- |
-| Installation, commandes, livraison              | [README](README.md)                    |
+| Installation, commandes                         | [README](README.md)                    |
 | Structure, responsabilités, ressources, budgets | [Architecture](docs/architecture.md)   |
 | CSS, tokens, thèmes                             | [Design system](docs/design-system.md) |
 | Interactions et animations                      | [Mouvements](docs/motion.md)           |

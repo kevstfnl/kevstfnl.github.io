@@ -108,11 +108,9 @@ const selected = currentNavigationIndex(items, Astro.url.pathname);
 			background: var(--color-navigation-hover);
 		}
 	}
-	@media (prefers-reduced-motion: no-preference) {
-		[data-enhanced] .hover-indicator {
-			transition:
-				transform var(--motion-duration-normal) var(--motion-easing),
-				opacity var(--motion-duration-fast) var(--motion-easing);
-		}
+	[data-enhanced] .hover-indicator {
+		transition:
+			transform var(--motion-duration-normal) var(--motion-easing),
+			opacity var(--motion-duration-fast) var(--motion-easing);
 	}
 </style>

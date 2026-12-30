@@ -1,5 +1,6 @@
 ---
 import Badge from '@/components/badge/Badge.astro';
+import BentoGrid from '@/components/bento-grid/BentoGrid.astro';
 import type { TechnologyGroup } from '@/content/home/expertise';
 
 interface Props {
@@ -8,7 +9,7 @@ interface Props {
 const { groups } = Astro.props;
 ---
 
-<div class="technology-grid" data-scroll-reveal="panel" data-motion-group="bento">
+<BentoGrid>
 	{groups.map((group) => (
 		<div class="group" data-motion-shape>
 			<h4>{group.title}</h4>
@@ -21,24 +22,12 @@ const { groups } = Astro.props;
 			</ul>
 		</div>
 	))}
-</div>
+</BentoGrid>
 
 <style>
 	@import url('../../../../styles/tokens/media.css');
-	.technology-grid {
-		display: grid;
-		gap: var(--space-4);
-	}
 	.group {
-		display: flex;
-		flex-direction: column;
 		justify-content: space-between;
-		gap: var(--space-5);
-		min-inline-size: 0;
-		padding: var(--space-5);
-		border: 1px solid var(--color-expertise-border);
-		border-radius: var(--radius-card);
-		background: var(--color-expertise-background);
 	}
 	h4 {
 		margin: 0;
@@ -53,23 +42,8 @@ const { groups } = Astro.props;
 		list-style: none;
 	}
 	@media (--tablet-up) {
-		.technology-grid {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
 		.group:first-child:nth-last-child(3) {
 			grid-row: span 2;
-		}
-	}
-	@media (--desktop) {
-		.technology-grid {
-			grid-template-columns: repeat(12, minmax(0, 1fr));
-		}
-		.group {
-			grid-column: span 5;
-		}
-		.group:nth-child(4n + 1),
-		.group:nth-child(4n) {
-			grid-column: span 7;
 		}
 	}
 </style>

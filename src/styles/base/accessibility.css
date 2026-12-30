@@ -20,6 +20,8 @@
 	outline-offset: 4px;
 }
 
+/* Garde-fou pour les durées ; les effets qui déplacent ou masquent du contenu
+   restent conditionnés localement à no-preference, et le JS arrête ses effets. */
 @media (prefers-reduced-motion: reduce) {
 	*,
 	*::before,

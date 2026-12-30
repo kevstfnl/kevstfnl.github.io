@@ -1,5 +1,6 @@
 ---
 import type { EducationEntry } from '@/content/home/education';
+import { interfaceText } from '@/data/interface';
 
 interface Props {
 	entries: readonly EducationEntry[];
@@ -9,7 +10,22 @@ const { entries } = Astro.props;
 
 <ol class="education-timeline">
 	{entries.map((entry) => (
-		<li>
+		<li class:list={{ planned: entry.status === 'planned' }}>
+			{entry.status === 'planned' && (
+				<education-pending-marker
+					class="pending-marker"
+					data-pause-label={interfaceText.pauseEducationMarker}
+					data-resume-label={interfaceText.resumeEducationMarker}
+				>
+					<span class="pending-ring" aria-hidden="true" />
+					<button
+						type="button"
+						aria-label={interfaceText.pauseEducationMarker}
+						title={interfaceText.pauseEducationMarker}
+						hidden
+					/>
+				</education-pending-marker>
+			)}
 			<div data-scroll-reveal="content" data-motion-direction="right">
 				<h3>{entry.title}</h3>
 				<p>{entry.description}</p>
@@ -17,6 +33,12 @@ const { entries } = Astro.props;
 		</li>
 	))}
 </ol>
+
+<script>
+	import { EducationPendingMarker } from './script/education-pending-marker';
+	if (!customElements.get('education-pending-marker'))
+		customElements.define('education-pending-marker', EducationPendingMarker);
+</script>
 
 <style>
 	.education-timeline {
@@ -49,6 +71,54 @@ const { entries } = Astro.props;
 		inset-inline-start: 0.4rem;
 		inline-size: 1px;
 		background: var(--color-icon-accent);
+	}
+	.planned::before {
+		content: none;
+	}
+	.pending-marker {
+		position: absolute;
+		inset-block-start: 0.6rem;
+		inset-inline-start: 0;
+		inline-size: 0.875rem;
+		block-size: 0.875rem;
+	}
+	.pending-ring {
+		display: block;
+		inline-size: 100%;
+		block-size: 100%;
+		border: 2px solid var(--color-icon-accent);
+		border-block-start-color: transparent;
+		border-radius: var(--radius-pill);
+	}
+	button {
+		position: absolute;
+		inset-block-start: 50%;
+		inset-inline-start: 50%;
+		inline-size: 2.75rem;
+		block-size: 2.75rem;
+		padding: 0;
+		border: 0;
+		border-radius: var(--radius-pill);
+		background: transparent;
+		transform: translate(-50%, -50%);
+		cursor: pointer;
+	}
+	button:focus-visible {
+		outline-offset: 0;
+	}
+	@media screen and (prefers-reduced-motion: no-preference) {
+		.pending-ring {
+			animation: education-pending-spin var(--motion-duration-pending) linear infinite;
+			animation-play-state: paused;
+		}
+		[data-animate] .pending-ring {
+			animation-play-state: running;
+		}
+	}
+	@keyframes education-pending-spin {
+		to {
+			transform: rotate(1turn);
+		}
 	}
 	h3 {
 		margin: 0;

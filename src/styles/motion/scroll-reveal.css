@@ -233,9 +233,3 @@
 		border-radius: var(--shape-wide);
 	}
 }
-
-@media print {
-	:is([data-scroll-reveal], [data-motion-prose] > *, [data-motion-shape]) {
-		animation: none;
-	}
-}

@@ -1,43 +1,39 @@
-# Kevin Stefanelli — Portfolio
+# Kévin Stefanelli — Portfolio
 
-Portfolio Astro statique, CSS natif, publié sur [kevstfnl.github.io](https://kevstfnl.github.io/).
+Portfolio et blog personnels, développés avec Astro, TypeScript et CSS natif.
 
-## Développer
+[Consulter le site](https://kevstfnl.github.io/).
+
+## Développement local
 
 Versions requises : `.node-version` et `package.json`. Utiliser pnpm avec `pnpm-lock.yaml`.
 
 ```sh
-rtk proxy pnpm install --frozen-lockfile
-rtk proxy pnpm dev
+pnpm install --frozen-lockfile
+pnpm dev
 ```
 
-Le serveur démarre en arrière-plan sur `http://localhost:4321` (port suivant si occupé). Gestion : `pnpm dev:status`, `pnpm dev:logs`, `pnpm dev:stop`. L’atelier `/dev/composants/` est réservé au développement et exclu du build. Aucun secret n’est nécessaire au développement ou au build.
+Le serveur démarre en arrière-plan sur `http://localhost:4321` (port suivant si occupé). `pnpm dev:status` affiche son état et `pnpm dev:stop` l’arrête. L’atelier de composants est disponible sur `/dev/composants/` pendant le développement.
 
-| Commande pnpm             | Fonction                                                           |
-| ------------------------- | ------------------------------------------------------------------ |
-| `format` / `format:check` | Formatage / vérification Oxfmt                                     |
-| `lint`                    | Oxlint, ESLint Astro et Stylelint                                  |
-| `check`                   | TypeScript et diagnostics Astro                                    |
-| `test`                    | Tests des règles métier                                            |
-| `build` / `preview`       | Build statique dans `dist/` / prévisualisation                     |
-| `clean`                   | Arrêt des serveurs Astro, suppression des sorties et caches locaux |
-| `audit:build`             | HTML généré, liens, SEO et budgets                                 |
-| `audit:publication`       | Build indexable isolé avec article, projet et couvertures          |
-| `validate`                | Formatage, lint, typage, tests, build et audits                    |
-| `audit:lighthouse`        | Trois mesures mobiles et assertions sur le build                   |
+## Vérifications
 
-Lighthouse nécessite Chrome/Chromium (`CHROME_PATH` si non détecté). Les rapports restent dans `reports/lighthouse/`, hors Git et sans envoi externe. Il couvre aussi une fiche par collection dès que des entrées existent dans le build. Le contrôle de publication crée puis supprime une copie temporaire indexable ; ses contenus de test et ses réglages ne modifient jamais le site livré.
+```sh
+pnpm validate
+pnpm audit:lighthouse
+```
 
-`rtk proxy pnpm clean` arrête les serveurs Astro en arrière-plan, puis supprime le build, les fichiers de travail Astro, les rapports (aperçus compris), la couverture de tests et les caches locaux d’Astro, Vite et des linters. Il conserve les sources, les ressources de `public/` (bannières et favicons compris), les dépendances installées et les configurations locales. Les caches d’un `node_modules` lié à un autre dossier sont préservés. Les commandes de développement, validation et audit recréent leurs sorties au besoin ; les fichiers temporaires hors du dépôt ne sont pas concernés.
+La validation regroupe le formatage, les linters, le typage, les tests, le build et les audits du HTML généré. Lighthouse complète ces contrôles sur le build mobile et nécessite Chrome ou Chromium (`CHROME_PATH` si non détecté). Les rapports restent dans `reports/`, hors Git.
 
-## Livraison
+## Commandes utiles
 
-Développer sur `new`. `.github/workflows/ci.yml` valide les PR et les pushs sur `new` et `main` avec lockfile figé, validation et Lighthouse. Seul `main` validé est déployé via les actions officielles Astro/Pages ; aucun déploiement de PR ni droit d’écriture pour le job de build.
-
-Pour publier, ouvrir une PR de `new` vers `main`. Dans les réglages du dépôt, choisir **Pages → Build and deployment → Source: GitHub Actions**. Le site utilisateur est servi à la racine, sans `base` de sous-dossier. Les modifications locales ne déclenchent aucune publication distante.
-
-Dependabot suit pnpm via l'écosystème GitHub `npm`. Il regroupe les mises à jour mineures et correctives des dépendances de développement ; les autres mises à jour restent individuelles. Relire et valider chaque PR. Les exclusions motivées sont définies dans `.github/dependabot.yml` et doivent être réévaluées lors des migrations de l'outillage ou de Node.
+| Commande       | Fonction                                                       |
+| -------------- | -------------------------------------------------------------- |
+| `pnpm format`  | Formater les fichiers                                          |
+| `pnpm test`    | Exécuter les tests                                             |
+| `pnpm build`   | Générer le site statique dans `dist/`                          |
+| `pnpm preview` | Prévisualiser le build                                         |
+| `pnpm clean`   | Arrêter les serveurs et supprimer les sorties et caches locaux |
 
 ## Documentation
 
-[AGENTS.md](AGENTS.md) contient les consignes communes et l’index des guides à lire selon la tâche. Les versions, commandes et valeurs d’implémentation sont définies dans leurs fichiers de configuration.
+Les [guides techniques](docs/) décrivent l’architecture, le contenu, le design system, les interactions et le référencement.
