@@ -1,6 +1,7 @@
 export interface EducationEntry {
 	title: string;
 	description: string;
+	status: 'completed' | 'planned';
 }
 
 export interface EducationContent {
@@ -18,11 +19,20 @@ export const education: EducationContent = {
 	description:
 		'J’ai construit mon parcours entre formation, alternance et enseignement du développement web.',
 	entries: [
-		{ title: 'Développeur web et web mobile', description: 'Titre professionnel obtenu' },
+		{
+			title: 'Développeur web et web mobile',
+			description: 'Titre professionnel obtenu',
+			status: 'completed',
+		},
 		{
 			title: 'Concepteur développeur d’applications',
 			description: 'Titre professionnel obtenu en alternance',
+			status: 'completed',
 		},
-		{ title: 'Projet de master', description: 'Ingénierie avancée du logiciel, en alternance' },
+		{
+			title: 'Projet de master',
+			description: 'Ingénierie avancée du logiciel, en alternance',
+			status: 'planned',
+		},
 	],
 };

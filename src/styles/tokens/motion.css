@@ -6,6 +6,7 @@
 	--motion-stagger-entrance: 80ms;
 	--motion-stagger-navigation: 40ms;
 	--motion-duration-skeleton: 1800ms;
+	--motion-duration-pending: 1200ms;
 	--motion-easing: cubic-bezier(0.2, 0.7, 0.2, 1);
 	--motion-easing-scroll: cubic-bezier(0.4, 0, 0.6, 1);
 	--motion-enter-distance: 16px;
