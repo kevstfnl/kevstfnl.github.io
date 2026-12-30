@@ -2,8 +2,8 @@ export const site = {
 	url: 'https://kevstfnl.github.io',
 	language: 'fr',
 	locale: 'fr_FR',
-	// Activer après intégration du contenu Figcraft et validation (docs/seo.md).
-	indexable: false,
+	// La 404 reste exclue ; contrôles de lancement dans docs/seo.md.
+	indexable: true,
 };
 
 export function isIndexablePath(pathname: string): boolean {

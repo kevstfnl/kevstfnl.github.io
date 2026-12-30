@@ -20,22 +20,39 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      PAGES_ARTIFACT_NAME: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+    outputs:
+      pages-artifact-name: ${{ env.PAGES_ARTIFACT_NAME }}
     steps:
       - uses: actions/checkout@v7
-      - name: Validate, build and prepare Pages artifact
-        uses: withastro/action@v6
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
         with:
-          node-version: '24.20.0'
-          build-cmd: pnpm validate
+          node-version-file: .node-version
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Validate and build
+        run: pnpm validate
       - name: Audit production pages with Lighthouse
         run: pnpm audit:lighthouse
         env:
           CHROME_PATH: /usr/bin/google-chrome
+      - name: Prepare Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          name: ${{ env.PAGES_ARTIFACT_NAME }}
+          path: dist
+          include-hidden-files: true
       - name: Save audit reports
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: lighthouse
+          name: lighthouse-${{ github.run_attempt }}
           path: reports/lighthouse
           if-no-files-found: ignore
           retention-days: 7
@@ -55,3 +72,5 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: ${{ needs.build.outputs.pages-artifact-name }}

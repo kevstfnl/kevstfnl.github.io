@@ -23,6 +23,7 @@
 		"audit:build": "node scripts/audit-build.mjs",
 		"audit:publication": "node scripts/audit-publication.mjs",
 		"audit:lighthouse": "lhci autorun",
+		"audit:lighthouse:production": "lhci autorun --config=lighthouserc.production.mjs",
 		"images:social": "node scripts/generate-social-images.mjs",
 		"validate": "pnpm format:check && pnpm lint && pnpm check && pnpm test && pnpm build && pnpm audit:build && pnpm audit:publication",
 		"preview": "astro preview",
