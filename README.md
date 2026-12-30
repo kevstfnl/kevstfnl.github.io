@@ -33,11 +33,11 @@ Lighthouse nécessite Chrome/Chromium (`CHROME_PATH` si non détecté). Les rapp
 
 ## Livraison
 
-Développer sur `new`. `.github/workflows/ci.yml` valide les PR et les pushs sur `new` et `main` avec les versions Node/pnpm du dépôt, un lockfile figé, la validation et Lighthouse. L’artefact Pages n’est créé qu’après ces contrôles ; son nom distingue les tentatives et passe au déploiement via une sortie du job de build. Une relance du seul déploiement réutilise ainsi l’artefact du build réussi. Seul `main` validé est déployé via les actions officielles Pages ; aucun déploiement de PR ni droit d’écriture pour le job de build.
+Développer sur `dev`. `.github/workflows/ci.yml` valide les PR et les pushs sur `dev` et `main` avec les versions Node/pnpm du dépôt, un lockfile figé, la validation et Lighthouse. L’artefact Pages n’est créé qu’après ces contrôles ; son nom distingue les tentatives et passe au déploiement via une sortie du job de build. Une relance du seul déploiement réutilise ainsi l’artefact du build réussi. Seul `main` validé est déployé via les actions officielles Pages ; aucun déploiement de PR ni droit d’écriture pour le job de build.
 
 En cas d’artefacts homonymes dans une ancienne exécution, lancer une nouvelle exécution via **Actions → Validate and deploy → Run workflow → main**. Une relance de l’ancienne exécution conserve son ancien workflow et ses artefacts.
 
-Pour publier, ouvrir une PR de `new` vers `main`. Dans les réglages du dépôt, choisir **Pages → Build and deployment → Source: GitHub Actions**. Le site utilisateur est servi à la racine, sans `base` de sous-dossier. Les modifications locales ne déclenchent aucune publication distante.
+Pour publier, ouvrir une PR de `dev` vers `main`. Dans les réglages du dépôt, choisir **Pages → Build and deployment → Source: GitHub Actions**. Le site utilisateur est servi à la racine, sans `base` de sous-dossier. Les modifications locales ne déclenchent aucune publication distante.
 
 Dependabot suit pnpm via l'écosystème GitHub `npm`. Il regroupe les mises à jour mineures et correctives des dépendances de développement ; les autres mises à jour restent individuelles. Relire et valider chaque PR. Les exclusions motivées sont définies dans `.github/dependabot.yml` et doivent être réévaluées lors des migrations de l'outillage ou de Node.
 
