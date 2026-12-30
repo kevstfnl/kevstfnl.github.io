@@ -1,5 +1,6 @@
 import type { SchemaContext } from 'astro:content';
 import { z } from 'astro/zod';
+import { articleIconNames } from './article-icon';
 
 export function editorialSchema({ image }: SchemaContext) {
 	return z
@@ -10,6 +11,7 @@ export function editorialSchema({ image }: SchemaContext) {
 			updatedAt: z.coerce.date().optional(),
 			draft: z.boolean().default(true),
 			tags: z.array(z.string().trim().min(1)).default([]),
+			icon: z.enum(articleIconNames).optional(),
 			cover: z
 				.object({
 					src: image(),

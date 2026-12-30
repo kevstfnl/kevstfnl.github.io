@@ -1,5 +1,6 @@
 import { site, isIndexablePath } from '../../config/site.ts';
 import { profile } from '../../content/shared/profile.ts';
+import { socialImageForPath } from './social-image.ts';
 
 export interface SocialImage {
 	url: string;
@@ -27,6 +28,7 @@ export function canonicalUrl(pathname: string): string {
 }
 
 export function buildMetadata(page: PageMetadata, pathname: string) {
+	const image = page.image ?? socialImageForPath(new URL(pathname, site.url).pathname);
 	return {
 		...page,
 		title:
@@ -35,6 +37,7 @@ export function buildMetadata(page: PageMetadata, pathname: string) {
 				: `${page.title} | ${profile.name}`,
 		canonical: canonicalUrl(pathname),
 		indexable: isIndexablePath(new URL(pathname, site.url).pathname),
-		image: page.image ? { ...page.image, url: new URL(page.image.url, site.url).href } : undefined,
+		image: { ...image, url: new URL(image.url, site.url).href },
+		twitterCard: image.width > image.height ? 'summary_large_image' : 'summary',
 	};
 }

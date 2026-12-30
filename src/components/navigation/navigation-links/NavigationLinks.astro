@@ -21,6 +21,7 @@ const selected = currentNavigationIndex(items, Astro.url.pathname);
 				href={item.href}
 				aria-current={index === selected ? 'page' : undefined}
 				data-navigation-link
+				style={variant === 'list' ? `--navigation-index: ${index}` : undefined}
 			>
 				<span>{item.label}</span>
 				{variant === 'list' && <ChevronRight size={24} aria-hidden="true" />}

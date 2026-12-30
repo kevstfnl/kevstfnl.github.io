@@ -19,7 +19,9 @@ const page = buildMetadata(Astro.props, Astro.url.pathname);
 	content={page.indexable ? 'index, follow, max-image-preview:large' : 'noindex, follow'}
 />
 <link rel="canonical" href={page.canonical} />
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon.png" />
+<link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 {site.indexable && <link rel="sitemap" href="/sitemap-index.xml" />}
 {page.indexable && (
 	<>
@@ -33,19 +35,15 @@ const page = buildMetadata(Astro.props, Astro.url.pathname);
 <meta property="og:title" content={page.title} />
 <meta property="og:description" content={page.description} />
 <meta property="og:url" content={page.canonical} />
-<meta name="twitter:card" content={page.image ? 'summary_large_image' : 'summary'} />
+<meta name="twitter:card" content={page.twitterCard} />
 <meta name="twitter:title" content={page.title} />
 <meta name="twitter:description" content={page.description} />
-{page.image && (
-	<>
-		<meta property="og:image" content={page.image.url} />
-		<meta property="og:image:alt" content={page.image.alt} />
-		<meta property="og:image:width" content={String(page.image.width)} />
-		<meta property="og:image:height" content={String(page.image.height)} />
-		<meta name="twitter:image" content={page.image.url} />
-		<meta name="twitter:image:alt" content={page.image.alt} />
-	</>
-)}
+<meta property="og:image" content={page.image.url} />
+<meta property="og:image:alt" content={page.image.alt} />
+<meta property="og:image:width" content={String(page.image.width)} />
+<meta property="og:image:height" content={String(page.image.height)} />
+<meta name="twitter:image" content={page.image.url} />
+<meta name="twitter:image:alt" content={page.image.alt} />
 {page.article && (
 	<>
 		<meta property="article:published_time" content={page.article.publishedAt.toISOString()} />

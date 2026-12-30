@@ -1,4 +1,5 @@
 import { profile } from '@/content/shared/profile';
+import { legalPages } from '@/content/legal/page';
 
 export interface NavigationItem {
 	label: string;
@@ -23,6 +24,7 @@ export const footer = {
 	backToTopLabel: 'Retour en haut',
 	navigationLabel: 'Navigation',
 	socialLabel: 'Réseaux sociaux',
+	legalLinks: legalPages.map((page) => ({ label: page.title, href: page.pathname })),
 	navigation: [
 		{ label: 'Accueil', href: '/' },
 		{ label: 'Biographie', href: '/biographie/' },

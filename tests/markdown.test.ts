@@ -17,6 +17,8 @@ import { biography } from '../src/content/biography/page.ts';
 import { blog } from '../src/content/blog/page.ts';
 import { projectsPage } from '../src/content/projects/page.ts';
 import { serializeCollectionMarkdown } from '../src/lib/content/collection-markdown.ts';
+import { legalPages } from '../src/content/legal/page.ts';
+import { serializeLegalMarkdown } from '../src/lib/content/legal-markdown.ts';
 
 const project: CollectionEntry<'projects'> = {
 	id: 'projet-verifiable',
@@ -57,6 +59,22 @@ test('les URL Markdown sont absolues et débarrassées du suivi', () => {
 		markdownUrl('/blog/article?utm_source=agent#titre'),
 		`${site.url}/blog/article/index.md`,
 	);
+});
+
+test('les pages légales Markdown conservent les informations et les contacts du HTML', () => {
+	for (const page of legalPages) {
+		const markdown = serializeLegalMarkdown(page);
+		assert.ok(markdown.startsWith(`# ${page.title}\n`));
+		assert.ok(markdown.includes(`Source : ${site.url}${page.pathname}`));
+		for (const section of page.sections) {
+			assert.ok(markdown.includes(`## ${section.title}`));
+			for (const paragraph of section.paragraphs) assert.ok(markdown.includes(paragraph));
+			for (const link of section.links ?? []) {
+				assert.ok(markdown.includes(new URL(link.href, site.url).href));
+			}
+		}
+		assert.ok(serializeLlmsIndex([], []).includes(`(${site.url}${page.pathname}index.md)`));
+	}
 });
 
 test('l’index d’agents reste navigable avec ou sans contenu éditorial', () => {

@@ -21,6 +21,8 @@ export default {
 				'http://localhost/biographie/',
 				'http://localhost/blog/',
 				'http://localhost/projets/',
+				'http://localhost/mentions-legales/',
+				'http://localhost/confidentialite/',
 				...editorialUrls,
 			],
 			numberOfRuns: 3,

@@ -43,12 +43,14 @@ try {
 	await writeFile(configPath, config.replace(/\bindexable: (?:false|true),/, 'indexable: true,'));
 
 	// Ces contenus ne sortent jamais du répertoire temporaire, supprimé en fin de contrôle.
-	for (const [collection, title] of [
-		['articles', 'Article de contrôle de publication'],
-		['projects', 'Projet de contrôle de publication'],
+	for (const [collection, title, hasCover] of [
+		['articles', 'Article de contrôle de publication', true],
+		['projects', 'Projet de contrôle de publication', true],
+		['articles', 'Article de contrôle sans couverture', false],
 	]) {
+		const id = hasCover ? 'audit-publication' : 'audit-publication-no-cover';
 		await writeFile(
-			path.join(temporaryRoot, `src/content/${collection}/audit-publication.md`),
+			path.join(temporaryRoot, `src/content/${collection}/${id}.md`),
 			[
 				'---',
 				`title: ${title}`,
@@ -57,9 +59,14 @@ try {
 				'updatedAt: 2000-07-01T22:30:00Z',
 				'draft: false',
 				'tags: [Astro, TypeScript]',
-				'cover:',
-				'  src: ../../assets/images/avatar-preview.png',
-				'  alt: Avatar illustré utilisé pour le contrôle temporaire',
+				'icon: panels-top-left',
+				...(hasCover
+					? [
+							'cover:',
+							'  src: ../../assets/images/avatar-preview.png',
+							'  alt: Avatar illustré utilisé pour le contrôle temporaire',
+						]
+					: []),
 				'---',
 				'',
 				'## Vérification du gabarit',
@@ -87,8 +94,25 @@ try {
 			'La liste et l’article doivent afficher la même date française.',
 		);
 	}
+	const [listing, article] = documents;
+	const fallbackCard = listing
+		.querySelector('a[href="/blog/audit-publication-no-cover/"]')
+		?.closest('article');
+	assert.ok(
+		fallbackCard?.querySelector('[aria-hidden="true"] svg.lucide-panels-top-left'),
+		'La carte sans couverture doit afficher son icône éditoriale décorative.',
+	);
+	const coveredCard = listing
+		.querySelector('a[href="/blog/audit-publication/"]')
+		?.closest('article');
+	assert.ok(coveredCard?.querySelector('.preview img'), 'La couverture reste prioritaire.');
+	assert.equal(coveredCard?.querySelector('.icon-preview'), null);
+	assert.ok(article.querySelector('.hero-banner .avatar'), 'Le hero garde son avatar.');
+	assert.equal(article.querySelector('.hero-banner img'), null);
+	assert.equal(article.querySelectorAll('a.button[href="/blog/"]').length, 2);
+	assert.ok(article.querySelector('#contact a[href^="mailto:"]'), 'La fiche affiche le contact.');
 	console.log(
-		'Publication vérifiée avec article, projet, couvertures, sitemap et versions Markdown.',
+		'Publication vérifiée : fiches, couvertures et icônes, retours, contact, sitemap et Markdown.',
 	);
 } finally {
 	await rm(temporaryRoot, { recursive: true, force: true });

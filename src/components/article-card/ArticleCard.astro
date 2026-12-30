@@ -1,9 +1,11 @@
 ---
 import type { ImageMetadata } from 'astro';
+import { AppWindow, CodeXml, FileText, NotebookPen, PanelsTopLeft, Rss } from '@lucide/astro';
 import CardLink from '@/components/card-link/CardLink.astro';
 import Image from '@/components/image/Image.astro';
 import { interfaceText } from '@/data/interface';
 import { formatEditorialDate } from '@/lib/content/format-date';
+import type { ArticleIconName } from '@/lib/content/article-icon';
 
 interface Props {
 	title: string;
@@ -12,39 +14,64 @@ interface Props {
 	publishedAt: Date;
 	headingLevel?: 'h2' | 'h3';
 	cover?: { src: ImageMetadata; alt: string };
+	icon?: ArticleIconName;
 }
-const { title, description, href, publishedAt, headingLevel: Heading = 'h3', cover } = Astro.props;
+const {
+	title,
+	description,
+	href,
+	publishedAt,
+	headingLevel: Heading = 'h3',
+	cover,
+	icon = 'file-text',
+} = Astro.props;
+
+const icons = {
+	'file-text': FileText,
+	'panels-top-left': PanelsTopLeft,
+	'code-xml': CodeXml,
+	'notebook-pen': NotebookPen,
+	'app-window': AppWindow,
+	rss: Rss,
+} satisfies Record<ArticleIconName, typeof FileText>;
+const Icon = icons[icon];
 ---
 
 <article class="article-card" data-scroll-reveal="panel" data-motion-shape>
-	{(cover || Astro.slots.has('image')) && (
-		<div class="preview">
-			{cover ? (
-				<Image
-					src={cover.src}
-					alt={cover.alt}
-					width={800}
-					height={450}
-					widths={[400, 640, 800]}
-					sizes="(min-width: 64rem) 370px, (min-width: 48rem) 35vw, 85vw"
-					loading="lazy"
-					decoding="async"
-				/>
-			) : (
-				<slot name="image" />
-			)}
-		</div>
-	)}
+	<div class="preview">
+		{cover ? (
+			<Image
+				src={cover.src}
+				alt={cover.alt}
+				width={800}
+				height={450}
+				widths={[400, 640, 800]}
+				sizes="(min-width: 64rem) 370px, (min-width: 48rem) 35vw, 85vw"
+				loading="lazy"
+				decoding="async"
+			/>
+		) : Astro.slots.has('image') ? (
+			<slot name="image" />
+		) : (
+			<div class="icon-preview" aria-hidden="true">
+				<Icon size={80} stroke-width={1.5} />
+			</div>
+		)}
+	</div>
 	<div class="content">
 		<time datetime={publishedAt.toISOString()}>{formatEditorialDate(publishedAt)}</time>
 		<Heading>{title}</Heading>
 		<p>{description}</p>
-		<CardLink href={href} label={interfaceText.articleLink} title={title} />
+		<div class="action">
+			<CardLink href={href} label={interfaceText.articleLink} title={title} stretched />
+		</div>
 	</div>
 </article>
 
 <style>
 	.article-card {
+		position: relative;
+		isolation: isolate;
 		display: flex;
 		flex-wrap: wrap;
 		align-items: start;
@@ -54,11 +81,48 @@ const { title, description, href, publishedAt, headingLevel: Heading = 'h3', cov
 		border: 1px solid var(--color-card-border);
 		border-radius: var(--radius-card);
 		background: var(--color-card-background);
+		transition: border-color var(--motion-duration-normal) var(--motion-easing);
+	}
+	.article-card::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		border-radius: inherit;
+		background: var(--color-card-hover-background);
+		opacity: 0;
+		pointer-events: none;
+		transition: opacity var(--motion-duration-normal) var(--motion-easing);
+	}
+	.article-card:has(a:is(:focus-visible, :active)) {
+		border-color: var(--color-card-hover-border);
+	}
+	.article-card:has(a:is(:focus-visible, :active))::before {
+		opacity: 1;
+	}
+	.article-card:has(a:focus-visible),
+	.article-card:has(a:focus-visible)::before {
+		transition: none;
 	}
 	.preview {
 		flex: 1 1 16rem;
+		min-inline-size: 0;
 		overflow: hidden;
 		border-radius: var(--radius-field);
+	}
+	.icon-preview {
+		display: grid;
+		place-items: center;
+		aspect-ratio: 16 / 9;
+		color: var(--color-text-muted);
+		background: var(--color-projects-background);
+		transition: color var(--motion-duration-normal) var(--motion-easing);
+	}
+	.article-card:has(a:is(:focus-visible, :active)) .icon-preview {
+		color: var(--color-text);
+	}
+	.article-card:has(a:focus-visible) .icon-preview {
+		transition: none;
 	}
 	.preview :global(img) {
 		inline-size: 100%;
@@ -70,6 +134,10 @@ const { title, description, href, publishedAt, headingLevel: Heading = 'h3', cov
 		min-inline-size: 0;
 		flex: 2 1 18rem;
 		gap: var(--space-3);
+	}
+	.action {
+		display: flex;
+		justify-content: end;
 	}
 	h2,
 	h3,
@@ -87,5 +155,16 @@ const { title, description, href, publishedAt, headingLevel: Heading = 'h3', cov
 	}
 	time {
 		font-size: var(--text-small);
+	}
+	@media (hover: hover) and (pointer: fine) {
+		.article-card:hover {
+			border-color: var(--color-card-hover-border);
+		}
+		.article-card:hover::before {
+			opacity: 1;
+		}
+		.article-card:hover .icon-preview {
+			color: var(--color-text);
+		}
 	}
 </style>

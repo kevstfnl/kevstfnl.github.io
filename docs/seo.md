@@ -4,6 +4,9 @@
 
 - `site.url` dans `src/config/site.ts` est la source du domaine. `lib/seo/` construit les métadonnées ; `Seo.astro` les rend à partir des mêmes données que le contenu visible.
 - Titres et descriptions uniques, canoniques absolues sans query/hash, dates éditoriales réelles, images sociales existantes avec alt/dimensions. Aucun `keywords`, faux avis ou `lastmod` égal à la date du build.
+- Sans couverture, utiliser la bannière associée à la page dans `content/shared/social-pages.ts`, ou celle de l’accueil pour les autres routes. Une couverture éditoriale reste prioritaire. Les cartes X sont compactes pour une image carrée ou verticale, larges pour une image horizontale.
+- Les bannières dans `public/social/` sont des exports PNG versionnés. Après un changement des textes, des tokens, de l’encoche ou de l’avatar, les régénérer avec `pnpm images:social` (`CHROME_PATH` si Chromium n’est pas détecté). Le gabarit dans `scripts/templates/` reprend le thème sombre, les tokens locaux et le SVG de `SectionTab.astro`. La bannière apporte un titre complémentaire et l’avatar ; laisser la description, le domaine et l’identité complète aux métadonnées pour éviter de les afficher deux fois. Aucun navigateur ni service de génération n’est nécessaire au build ou à la consultation du site. Garder les textes et le visage loin des bords pour les recadrages des plateformes.
+- Le favicon SVG et ses replis PNG/iOS dans `public/` reprennent le dessin de `Avatar.astro` ; les réexporter si ce dessin change.
 - Injecter le JSON-LD uniquement via `serializeStructuredData`, qui échappe `<`. Ne déclarer que des données et relations justifiées par le contenu visible.
 - Partager les exclusions entre métadonnées et sitemap via `isIndexablePath`. La 404 reste en `noindex` et hors sitemap ; brouillons et dates futures sont exclus des routes.
 - Utiliser l’intégration officielle `@astrojs/sitemap`, sans service SEO payant ni paquet supplémentaire sans lacune démontrée.

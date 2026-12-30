@@ -5,12 +5,13 @@ interface Props {
 	href: string;
 	label: string;
 	title: string;
+	stretched?: boolean;
 }
-const { href, label, title } = Astro.props;
+const { href, label, title, stretched = false } = Astro.props;
 ---
 
-<a href={href} aria-label={`${label} : ${title}`}>
-	{label}
+<a href={href} aria-label={`${label} : ${title}`} class:list={{ stretched }}>
+	<span class="label">{label}</span>
 	<ArrowRight size={18} aria-hidden="true" />
 </a>
 
@@ -24,10 +25,68 @@ const { href, label, title } = Astro.props;
 		font-weight: var(--font-weight-bold);
 		text-decoration: none;
 	}
-	a :global(svg) {
-		transition: transform var(--motion-duration-fast);
+	.stretched::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+		border-radius: var(--radius-card);
 	}
-	a:where(:hover, :focus-visible) :global(svg) {
-		transform: translateX(3px);
+	.stretched:focus-visible {
+		outline: none;
+	}
+	.stretched:focus-visible::after {
+		outline: 3px solid var(--color-focus);
+		outline-offset: 4px;
+	}
+	.label {
+		position: relative;
+	}
+	.label::after {
+		content: '';
+		position: absolute;
+		inset-inline: 0;
+		inset-block-end: -0.2em;
+		block-size: 1px;
+		background: currentcolor;
+		opacity: 0;
+		pointer-events: none;
+	}
+	a:is(:focus-visible, :active) .label::after {
+		opacity: 1;
+	}
+	@media (hover: hover) and (pointer: fine) {
+		a:hover .label::after {
+			opacity: 1;
+		}
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.label::after {
+			transform: scaleX(0);
+			transform-origin: left center;
+			transition:
+				transform var(--motion-duration-normal) var(--motion-easing),
+				opacity var(--motion-duration-fast) var(--motion-easing);
+		}
+		a :global(svg) {
+			transition: transform var(--motion-duration-normal) var(--motion-easing);
+		}
+		a:is(:focus-visible, :active) .label::after {
+			transform: scaleX(1);
+		}
+		a:focus-visible .label::after {
+			transition: none;
+		}
+		a:focus-visible :global(svg) {
+			transition: none;
+		}
+		@media (hover: hover) and (pointer: fine) {
+			a:hover .label::after {
+				transform: scaleX(1);
+			}
+			a:hover:not(:focus-visible) :global(svg) {
+				transform: translateX(var(--motion-link-shift));
+			}
+		}
 	}
 </style>

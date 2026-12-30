@@ -1,17 +1,30 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
 
-type SharedProps = { variant?: 'primary' | 'secondary' | 'inverse' | 'inverse-secondary' };
+type SharedProps = {
+	variant?: 'primary' | 'secondary' | 'inverse' | 'inverse-secondary';
+	iconPosition?: 'start' | 'end';
+};
 type Props = SharedProps &
 	(
 		| (HTMLAttributes<'a'> & { href: string; type?: never; disabled?: never })
 		| (HTMLAttributes<'button'> & { href?: never })
 	);
-const { href, variant = 'primary', class: className, ...attributes } = Astro.props;
+const {
+	href,
+	variant = 'primary',
+	iconPosition = 'end',
+	class: className,
+	...attributes
+} = Astro.props;
 ---
 
 {href !== undefined ? (
-	<a href={href} class:list={['button', variant, className]} {...attributes}>
+	<a
+		href={href}
+		class:list={['button', variant, { 'icon-start': iconPosition === 'start' }, className]}
+		{...attributes}
+	>
 		<span class="button-label">
 			<slot />
 		</span>
@@ -22,7 +35,11 @@ const { href, variant = 'primary', class: className, ...attributes } = Astro.pro
 		)}
 	</a>
 ) : (
-	<button type="button" class:list={['button', variant, className]} {...attributes}>
+	<button
+		type="button"
+		class:list={['button', variant, { 'icon-start': iconPosition === 'start' }, className]}
+		{...attributes}
+	>
 		<span class="button-label">
 			<slot />
 		</span>
@@ -38,6 +55,7 @@ const { href, variant = 'primary', class: className, ...attributes } = Astro.pro
 	.button {
 		--button-fill-offset: 100%;
 		--button-fill-opacity: 0;
+		--button-icon-shift: 3px;
 
 		position: relative;
 		display: inline-flex;
@@ -84,6 +102,12 @@ const { href, variant = 'primary', class: className, ...attributes } = Astro.pro
 	.button-icon {
 		display: inline-flex;
 		flex: none;
+	}
+	.icon-start {
+		--button-icon-shift: -3px;
+	}
+	.icon-start .button-icon {
+		order: -1;
 	}
 	.primary {
 		--button-hover-background: var(--color-action-hover-background);
@@ -141,7 +165,7 @@ const { href, variant = 'primary', class: className, ...attributes } = Astro.pro
 		}
 		@media (hover: hover) and (pointer: fine) {
 			.button:not(:disabled):hover:not(:focus-visible) .button-icon {
-				transform: translateX(3px);
+				transform: translateX(var(--button-icon-shift));
 			}
 		}
 	}

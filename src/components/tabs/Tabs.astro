@@ -81,10 +81,14 @@ const { id, label, items } = Astro.props;
 		inline-size: max-content;
 		padding: var(--space-1);
 		overflow-x: auto;
+		scrollbar-width: none;
 		border: 1px solid var(--color-expertise-border);
 		border-radius: var(--radius-pill);
 		background: var(--color-expertise-background);
 		isolation: isolate;
+	}
+	.tab-list::-webkit-scrollbar {
+		display: none;
 	}
 	[data-tab] {
 		position: relative;

@@ -58,7 +58,12 @@ const maskId = `${iconName}-mask`;
 			cursor: default;
 		}
 
-		&:where(:hover, :focus-visible) {
+		&:focus-visible {
+			background: var(--color-announcement-background);
+		}
+	}
+	@media (hover: hover) and (pointer: fine) {
+		.theme-control:hover {
 			background: var(--color-announcement-background);
 		}
 	}
