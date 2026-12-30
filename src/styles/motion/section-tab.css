@@ -62,9 +62,3 @@
 		transform: none;
 	}
 }
-
-@media print {
-	.tab-track .section-tab {
-		animation: none;
-	}
-}

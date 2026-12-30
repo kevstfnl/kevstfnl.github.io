@@ -51,7 +51,7 @@ const { id, label, items } = Astro.props;
 		{items.map((item) => (
 			<section id={`${id}-${item.id}`} class="tab-panel" data-tab-panel>
 				<h3 class="panel-heading">{item.label}</h3>
-				<div class="panel-content" data-panel-enter>
+				<div class="panel-content">
 					<slot name={item.id} />
 				</div>
 			</section>
@@ -196,6 +196,18 @@ const { id, label, items } = Astro.props;
 		margin: -1px;
 		overflow: hidden;
 		clip-path: inset(50%);
+	}
+	/* L’entrée du panneau et la profondeur de ses cartes utilisent deux boîtes. */
+	@media screen and (prefers-reduced-motion: no-preference) {
+		[data-enhanced] .tab-panel[aria-hidden='true'] .panel-content {
+			transform: translateY(calc(var(--motion-enter-distance) / 2));
+		}
+		[data-enhanced] .tab-panel[aria-hidden='false'] .panel-content {
+			transition: transform var(--motion-duration-normal) var(--motion-easing);
+		}
+		[data-enhanced] .tab-panel:is(:focus-visible, :has(:focus-visible)) .panel-content {
+			transition: none;
+		}
 	}
 	@media print {
 		.tab-list {

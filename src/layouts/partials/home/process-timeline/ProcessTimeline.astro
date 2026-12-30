@@ -1,5 +1,6 @@
 ---
 import type { ExpertiseStep } from '@/content/home/expertise';
+import BentoGrid from '@/components/bento-grid/BentoGrid.astro';
 
 interface Props {
 	steps: readonly ExpertiseStep[];
@@ -7,7 +8,7 @@ interface Props {
 const { steps } = Astro.props;
 ---
 
-<ol class="process-timeline" data-scroll-reveal="panel" data-motion-group="bento">
+<BentoGrid as="ol">
 	{steps.map((step, index) => (
 		<li data-motion-shape>
 			<span class="marker" aria-hidden="true">
@@ -19,27 +20,9 @@ const { steps } = Astro.props;
 			</div>
 		</li>
 	))}
-</ol>
+</BentoGrid>
 
 <style>
-	@import url('../../../../styles/tokens/media.css');
-	.process-timeline {
-		display: grid;
-		gap: var(--space-4);
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
-	li {
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-5);
-		min-inline-size: 0;
-		padding: var(--space-5);
-		border: 1px solid var(--color-expertise-border);
-		border-radius: var(--radius-card);
-		background: var(--color-expertise-background);
-	}
 	.marker {
 		color: var(--color-inverse-text-muted);
 		font-size: var(--text-step);
@@ -55,22 +38,5 @@ const { steps } = Astro.props;
 		color: var(--color-inverse-text-muted);
 		font-size: var(--text-step);
 		line-height: 1.4375;
-	}
-	@media (--tablet-up) {
-		.process-timeline {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-	}
-	@media (--desktop) {
-		.process-timeline {
-			grid-template-columns: repeat(12, minmax(0, 1fr));
-		}
-		li {
-			grid-column: span 5;
-		}
-		li:nth-child(4n + 1),
-		li:nth-child(4n) {
-			grid-column: span 7;
-		}
 	}
 </style>

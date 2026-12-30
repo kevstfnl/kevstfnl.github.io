@@ -14,6 +14,7 @@ export default defineConfig({
 	trailingSlash: 'ignore',
 	build: { format: 'directory' },
 	compressHTML: true,
+	scopedStyleStrategy: 'class',
 	vite: {
 		css: {
 			transformer: 'lightningcss',
