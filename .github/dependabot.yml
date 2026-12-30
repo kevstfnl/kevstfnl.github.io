@@ -1,5 +1,6 @@
 version: 2
 updates:
+  # GitHub utilise l'écosystème npm aussi pour pnpm et son lockfile.
   - package-ecosystem: npm
     directory: /
     schedule:
@@ -7,6 +8,15 @@ updates:
     groups:
       development:
         dependency-type: development
+        update-types: [minor, patch]
+    ignore:
+      # L'outillage Astro/ESLint utilise encore l'API JavaScript de TypeScript 6.
+      # Réévaluer lors de sa prise en charge : https://github.com/typescript-eslint/typescript-eslint/issues/10940
+      - dependency-name: typescript
+        versions: ['>=7']
+      # Faire évoluer les types avec la version majeure de Node du projet.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
     directory: /
     schedule:
