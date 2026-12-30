@@ -34,7 +34,9 @@ Lighthouse nécessite Chrome/Chromium (`CHROME_PATH` si non détecté). Les rapp
 
 Développer sur `new`. `.github/workflows/ci.yml` valide les PR et les pushs sur `new` et `main` avec lockfile figé, validation et Lighthouse. Seul `main` validé est déployé via les actions officielles Astro/Pages ; aucun déploiement de PR ni droit d’écriture pour le job de build.
 
-Pour publier, ouvrir une PR de `new` vers `main`. Dans les réglages du dépôt, choisir **Pages → Build and deployment → Source: GitHub Actions**. Le site utilisateur est servi à la racine, sans `base` de sous-dossier. Les modifications locales ne déclenchent aucune publication distante. Relire et valider les mises à jour Dependabot, sans fusion automatique des changements majeurs.
+Pour publier, ouvrir une PR de `new` vers `main`. Dans les réglages du dépôt, choisir **Pages → Build and deployment → Source: GitHub Actions**. Le site utilisateur est servi à la racine, sans `base` de sous-dossier. Les modifications locales ne déclenchent aucune publication distante.
+
+Dependabot suit pnpm via l'écosystème GitHub `npm`. Il regroupe les mises à jour mineures et correctives des dépendances de développement ; les autres mises à jour restent individuelles. Relire et valider chaque PR. Les exclusions motivées sont définies dans `.github/dependabot.yml` et doivent être réévaluées lors des migrations de l'outillage ou de Node.
 
 ## Documentation
 
